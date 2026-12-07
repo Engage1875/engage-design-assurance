@@ -69,7 +69,7 @@ test('spec 10.7: an interface linked to two deliverables counts in both, each we
 test('the page works on project data: links, levels, stage rule, N/A and reopening', async () => {
   const a = await openApp(); const p = a.page;
   await goPage(p, 'dep');
-  await p.click('[data-dp="samples"]');
+  await p.evaluate(() => DEP.addSamples()); await p.waitForTimeout(100);
   const n = await p.evaluate(() => S.dep.items.length);
   assert.ok(n > 0 && n <= 10, `${n} sample deliverables (at most 10)`);
   const r = await p.evaluate(() => {
@@ -118,7 +118,7 @@ test('deliverables survive save, reload and an older project without them', asyn
 test('CSV export guards formulas and has one row per deliverable', async () => {
   const a = await openApp(); const p = a.page;
   await goPage(p, 'dep');
-  await p.click('[data-dp="samples"]');
+  await p.evaluate(() => DEP.addSamples()); await p.waitForTimeout(100);
   await p.evaluate(() => { S.dep.items[0].title = '=HYPERLINK("x")'; });
   const dl = p.waitForEvent('download');
   await p.click('[data-dp="csv"]');
@@ -182,53 +182,104 @@ test('AHR RT0 sample: DEP = D x I x M x G per asset, discipline and stage', asyn
   assert.equal(scope[1], await p.evaluate(SET_SCOPE, [A, STR, 'S2', '']));
   assert.equal(scope[2], await p.evaluate(SET_SCOPE, [A, MEP, 'S2', '']));
   assert.ok(scope[0] > scope[1] && scope[0] > scope[2] && scope[1] > 0);
-  // nothing started: I = 0, so DEP = 0 even with deliverables accepted
-  near((await roll('SD', 'Structures')).dep, 0, 'no interface progress');
-  // SD (S2): Structures' interfaces all submitted, signed off -> D 1 x I 0.8 x M 1 = 80%
+  // nothing started: I = 0, so DEP = 0 even with deliverables accepted (register SD loads as ENGAGE S2)
+  near((await roll('S2', 'Structures')).dep, 0, 'no interface progress');
+  // S2: Structures' interfaces all submitted, signed off -> D 1 x I 0.8 x M 1 = 80%
   await p.evaluate(SET_SCOPE, [A, STR, 'S2', 'SUB']);
-  await p.selectOption('[data-dp="stg"]', 'SD');
-  await p.check(`[data-dco="signed"][data-k="SD|${info.aid0}|Structures"]`);
-  near((await roll('SD', 'Structures')).dep, 0.8, 'Structures at SD');
-  // Architecture uses all interfaces: only Structures' are submitted, so its I is their share x 0.8; M = 1 of 2 signed off
-  const archDep = (await roll('SD', 'Architecture')).dep;
-  near(archDep, 0.8 * scope[1] / scope[0] * 0.5, 'Architecture at SD');
-  // DD (S3B): gate holds Structures at 0 while its SD interfaces are only submitted
+  await p.selectOption('[data-dp="stg"]', 'S2');
+  await p.evaluate(aid => { DEP.coSet('S2', aid, 'signoff:Structures').signed = true; }, info.aid0);
+  near((await roll('S2', 'Structures')).dep, 0.8, 'Structures at S2');
+  // Architecture uses all interfaces: only Structures' are submitted; M = share of interface owners signed off
+  const need = await p.evaluate(() => DEP.signersOf('S2', S.assets[0], 'Architecture'));
+  assert.ok(need.includes('Structures'), need.join());
+  // Architecture answers for all interfaces, so the S1 ones not yet approved hold its S2 at 0 (gate)
+  near((await roll('S2', 'Architecture')).dep, 0, 'Architecture held by S1 interfaces');
+  await p.evaluate(() => { S.dep.cfg.gate = false; });
+  near((await roll('S2', 'Architecture')).dep, 0.8 * scope[1] / scope[0] * (1 / need.length), 'Architecture at S2, gate off');
+  await p.evaluate(() => { S.dep.cfg.gate = true; });
+  // S3B: gate holds Structures at 0 while its S3A interfaces (previous ENGAGE stage) are only submitted
   await p.evaluate(SET_SCOPE, [A, STR, 'S3B', 'APP']);
-  await p.evaluate(SET_SCOPE, [A, STR, 'S2', 'SUB']);
-  await p.evaluate(aid => Object.assign(DEP.coSet('DD', aid, 'Structures'), { ref: 'CR-02', mat: 0, min: 3 }), info.aid0);
-  const held = await roll('DD', 'Structures');
+  await p.evaluate(SET_SCOPE, [A, STR, 'S3A', 'SUB']);
+  await p.evaluate(aid => Object.assign(DEP.coSet('S3B', aid, 'Structures'), { ref: 'CR-02', mat: 0, min: 3 }), info.aid0);
+  const held = await roll('S3B', 'Structures');
   near(held.dep, 0, 'held by the gate'); near(held.di, 0, 'gate applies before coordination too');
-  // carried over: the open SD interfaces also count in DD's I; approving them lifts the gate and I = 1
-  await p.evaluate(SET_SCOPE, [A, STR, 'S2', 'APP']);
-  near((await roll('DD', 'Structures')).dep, 0.8, 'D 1 x I 1 x M 0.8 (medium/low clashes) x G 1');
+  // carried over: approving the earlier interfaces lifts the gate and I = 1
+  await p.evaluate(SET_SCOPE, [A, STR, 'S3A', 'APP']);
+  near((await roll('S3B', 'Structures')).dep, 0.8, 'D 1 x I 1 x M 0.8 (medium/low clashes) x G 1');
   // switching the gate off releases a held stage
   await p.evaluate(SET_SCOPE, [A, STR, 'S2', 'IP']);
   await p.evaluate(() => { S.dep.cfg.gate = false; });
-  const off = await roll('DD', 'Structures');
+  const off = await roll('S3B', 'Structures');
   assert.ok(off.dep > 0 && off.dep < 0.8, `gate off: ${off.dep}`);
   await p.evaluate(() => { S.dep.cfg.gate = true; });
-  // bulk: MEP submissions at SD to submitted -> D = 0.8 for each
+  // bulk: MEP submissions at S2 to submitted -> D = 0.8 for each
   await p.evaluate(SET_SCOPE, [A, MEP, 'S2', 'APP']);
-  await p.check(`[data-dco="signed"][data-k="SD|${info.aid0}|MEP"]`).catch(async () => { await p.selectOption('[data-dp="stg"]', 'SD'); await p.check(`[data-dco="signed"][data-k="SD|${info.aid0}|MEP"]`); });
-  near((await roll('SD', 'MEP')).dep, 1, 'MEP at SD');
-  await p.selectOption(`[data-dbulk="SD|${info.aid0}|MEP"]`, 'SUB');
-  near((await roll('SD', 'MEP')).dep, 0.8, 'MEP submitted only');
+  await p.evaluate(aid => { DEP.signersOf('S2', S.assets[0], 'MEP').forEach(o => { DEP.coSet('S2', aid, 'signoff:' + o).signed = true; }); DEP.render(); }, info.aid0);
+  near((await roll('S2', 'MEP')).dep, 1, 'MEP at S2');
+  await p.selectOption('[data-dp="stg"]', 'S2');
+  await p.selectOption(`[data-dbulk="S2|${info.aid0}|MEP"]`, 'SUB');
+  near((await roll('S2', 'MEP')).dep, 0.8, 'MEP submitted only');
   // assets: moving MEP to the second asset splits the figures by asset
   const b = await p.evaluate(() => { const B = S.assets[1]; S.dep.items.filter(x => x.disc === 'MEP').forEach(x => { x.aid = B.id; }); DEP.render(); return B.id; });
   assert.equal(await p.evaluate(bid => S.dep.items.filter(x => x.aid === bid).length, b), SAMPLE.items.filter(x => x.disc === 'MEP').length);
-  near((await roll('SD', 'MEP')).dep, 0, 'MEP on the other asset: its interfaces not started');
+  near((await roll('S2', 'MEP')).dep, 0, 'MEP on the other asset: its interfaces not started');
   await p.selectOption('[data-dp="aid"]', b);
   assert.ok(await p.isVisible(`#pg-dep h3:has-text("Interfaces at")`));
   // the page draws the matrix, interface table and a deliverable's stage trace without errors
   await p.selectOption('[data-dp="aid"]', info.aid0);
-  await p.click('#pg-dep td[data-dp="cell"][data-s="IFC"][data-d="Structures"]');
-  assert.equal(await p.evaluate(() => S.dep.stg), 'IFC');
+  await p.click('#pg-dep td[data-dp="cell"][data-s="S4B"][data-d="Structures"]');
+  assert.equal(await p.evaluate(() => S.dep.stg), 'S4B');
   await p.click('#pg-dep tr.dp-row >> nth=0');
   assert.ok(await p.isVisible('#pg-dep h4:has-text("Every planned stage")'));
   await p.evaluate(() => DEP.loadRegSample());
   assert.equal(await p.evaluate(() => S.dep.items.length), SAMPLE.items.length);
   await p.click('[data-dp="rmsample"]'); await p.click('[data-dp="rmsample"]');
   assert.equal(await p.evaluate(() => S.dep.items.length), 0);
+  assert.deepEqual(a.errors, []);
+  await a.close();
+});
+
+test('Tower A Architectural sample: deliverables from Project definition components and zones, current stage from the Programme', async () => {
+  const a = await openApp(); const p = a.page;
+  await goPage(p, 'dep');
+  const info = await p.evaluate(() => {
+    const A = S.assets.find(x => x.code === 'A-01'); DEP.addArchSample(A.id); DEP.render();
+    const it = S.dep.items;
+    return { aid: A.id, stage: assetStage(A.id), n: it.length, aids: [...new Set(it.map(x => x.aid))],
+      comps: [...new Set(it.map(x => x.comp))].sort(), zones: [...new Set(it.filter(x => x.zone).map(x => x.zone))].length,
+      zoneIds: A.sel.flatMap(c => zonesOf(A, c).map(z => z.id)), gen: it.filter(x => x.gen).length, stg: S.dep.stg || '' };
+  });
+  assert.equal(info.stage, 'S1');
+  assert.equal(info.n, 17);
+  assert.deepEqual(info.aids, [info.aid]);
+  assert.deepEqual(info.comps, ['', 'Building Core', 'Residential Apartment']);
+  assert.equal(info.zones, info.zoneIds.length, 'every zone of Tower A has deliverables');
+  assert.equal(info.gen, 2);
+  // the stage select defaults to the asset's current Programme stage
+  assert.equal(await p.$eval('[data-dp="stg"]', e => e.value), 'S1');
+  // submissions: current stage submitted, later stages not issued
+  const subs = await p.evaluate(() => S.dep.items.flatMap(x => x.iss.map(i => i.m + ':' + i.st)));
+  assert.ok(subs.every(s => s.startsWith('S1:') ? s === 'S1:SUB' : s.endsWith(':')), subs.join());
+  // I is per zone: set the Typical residential zone's S1 interfaces to approved; only that zone's deliverable moves
+  const r = await p.evaluate(() => {
+    const A = S.assets.find(x => x.code === 'A-01'); const z = zonesOf(A, 'Residential Apartment').find(z => /Typical/.test(z.name));
+    cols(A, 'Residential Apartment').filter(c => c.z.id === z.id).forEach(col => REGS['Residential Apartment'].forEach(rw => { if (sIdx(rw.cb) <= sIdx('S1')) A.status[rw.id + '|' + col.key] = 'APP'; }));
+    DEP.render();
+    const f = x => DEP.calc(x, 'S1');
+    const typ = S.dep.items.find(x => x.zone === z.id && x.iss.some(i => i.m === 'S1'));
+    const pent = S.dep.items.find(x => x.comp === 'Residential Apartment' && x.zone !== z.id && x.iss.some(i => i.m === 'S1'));
+    return { typI: f(typ).I, typD: f(typ).D, pentI: f(pent).I, need: DEP.signersOf('S1', A, 'Architecture') };
+  });
+  near(r.typI, 1, 'typical zone interfaces approved'); near(r.typD, 0.8, 'submitted at S1');
+  near(r.pentI, 0, 'penthouse zone untouched');
+  assert.ok(r.need.length > 0 && !r.need.some(o => /^arch/i.test(o)), r.need.join());
+  // signing off by every interface owner gives M = 1 and DEP = D x I for the typical zone
+  const dep = await p.evaluate(aid => { const A = S.assets.find(x => x.id === aid);
+    DEP.signersOf('S1', A, 'Architecture').forEach(o => { DEP.coSet('S1', aid, 'signoff:' + o).signed = true; });
+    const z = zonesOf(A, 'Residential Apartment').find(z => /Typical/.test(z.name)); const x = S.dep.items.find(x => x.zone === z.id && x.iss.some(i => i.m === 'S1'));
+    return DEP.calc(x, 'S1').dep; }, info.aid);
+  near(dep, 0.8, 'D 0.8 x I 1 x M 1 x G 1');
+  assert.ok(await p.isVisible('#pg-dep h3:has-text("By component and zone")'));
   assert.deepEqual(a.errors, []);
   await a.close();
 });
