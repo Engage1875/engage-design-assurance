@@ -2920,7 +2920,7 @@ body.focusmode::after{inset:80px 0 0!important;left:var(--isbw)!important}
   </section>
   <section class="pg" id="pg-assets"></section>
   <section class="pg" id="pg-prog"></section>
-  <section class="pg" id="pg-brief"><details class="v128-release"><summary>Release notes · @@VERSION@@ · built @@BUILT@@</summary><ul><li><b>@@VERSION@@ (development line, not live):</b> New Design earned progress page for the DEP pilot: deliverables linked to interfaces, D × I × M per deliverable with a full calculation trace, a weighted roll-up, an exception queue, provisional settings, sample deliverables and CSV export.</li><li><b>v134:</b> Administrators see an Admin button in the toolbar, next to Reset, which opens the admin page (approved users, administrators and the sign-in log). Other users do not see it, and the admin page still checks every request on the server.</li><li><b>v133:</b> Open shows what the file contains before anything changes; the project in the browser is kept, and Restore previous brings it back. A file that fails to open or draw leaves the current project untouched.</li><li><b>v133:</b> A stored project that cannot be loaded is set aside and can be downloaded; ENGAGE still starts.</li><li><b>v133:</b> Text from project files is always shown as text, links open only when they are plain http(s) addresses, and a Content-Security-Policy stops anything else from running.</li><li><b>v133:</b> Every CSV export neutralises text that a spreadsheet would run as a formula.</li><li><b>v133:</b> Response import previews each row; imported responses arrive as Received with the text exactly as written, and reviewed items change only when ticked.</li><li><b>v133:</b> After a brief is frozen, every change to reviewed content asks for a reason and an authoriser and is listed on the Change flags page.</li><li><b>v133:</b> Request packs and brief issues keep a copy of what was issued and print from it; older ones are labelled as legacy records.</li><li><b>v133:</b> The Brief PDF prints every requirement, continuing long tables onto further pages.</li><li><b>v133:</b> A mixed-use asset carries the brief template of each of its uses.</li><li><b>v133:</b> Notices appear when browser storage is full or another tab changes the project.</li><li><b>v133:</b> One version constant, set in the VERSION file at build time.</li><li><b>v132 correction verification marker:</b> Height-aware request-pack pagination, bottom-anchored issued-record footnotes, normal-mode outer scrolling and one focused-pane scroller rebuilt from the actual v132 baseline · 17 Nov 2026 11:54 GST.</li><li><b>v132 issued request-pack PDF:</b> Rebuilt the Project Brief request-pack PDF as a static issued record aligned to the Power Apps response portal visual hierarchy. It now includes the ENGAGE header, request-pack reference, project and asset/group, addressee, issue and response dates, reference/status details and compact Project, Assets, Requested by, Respond by and Requirements cards.</li><li><b>Asset and Brief-section grouping:</b> Requirements are ordered first by asset and then by Brief section. Every requirement shows Brief ID above the item title, the full question, Typical input, Complete by S1/S2, and fixed Response / requirement and Supporting reference instructions.</li><li><b>Static record boundary:</b> Portal navigation, progress-entry indicators, editable fields, response-position choices, Save draft, Review responses and Submit responses are deliberately excluded from the PDF. The issued-record footer confirms that responses are submitted separately and remain subject to design-team review before controlled-brief incorporation.</li><li><b>Portal preserved:</b> The local Power Apps response layout preview and its v130 Previous/Next navigation correction remain unchanged.</li><li><b>v130 and earlier functionality retained:</b> Request-pack actions, focus modes, Scope toggle, Brief Issue navigation, manual CSV export/import, proposals, normal ENGAGE navigation and Save/Open/browser-reopen persistence remain in place.</li></ul></details><iframe id="briefFrame" class="v128-brief-frame" title="Project brief"></iframe></section>
+  <section class="pg" id="pg-brief"><details class="v128-release"><summary>Release notes · @@VERSION@@ · built @@BUILT@@</summary><ul><li><b>@@VERSION@@ (development line, not live):</b> Design earned progress can load a real sample: 135 deliverables for Residence Tower RT0 from the AHR drawing register (Architecture 48, Structures 40, MEP 47), each issue taken as accepted. Register deliverables earn I from their planned SD, DD, IFT and IFC issues; general notes, legends and typical details count at 5% (a setting); a Progress as at date and a Progress by milestone table show D × I and DEP at each milestone.</li><li><b>v135.0 (development line):</b> New Design earned progress page for the DEP pilot: deliverables linked to interfaces, D × I × M per deliverable with a full calculation trace, a weighted roll-up, an exception queue, provisional settings, sample deliverables and CSV export.</li><li><b>v134:</b> Administrators see an Admin button in the toolbar, next to Reset, which opens the admin page (approved users, administrators and the sign-in log). Other users do not see it, and the admin page still checks every request on the server.</li><li><b>v133:</b> Open shows what the file contains before anything changes; the project in the browser is kept, and Restore previous brings it back. A file that fails to open or draw leaves the current project untouched.</li><li><b>v133:</b> A stored project that cannot be loaded is set aside and can be downloaded; ENGAGE still starts.</li><li><b>v133:</b> Text from project files is always shown as text, links open only when they are plain http(s) addresses, and a Content-Security-Policy stops anything else from running.</li><li><b>v133:</b> Every CSV export neutralises text that a spreadsheet would run as a formula.</li><li><b>v133:</b> Response import previews each row; imported responses arrive as Received with the text exactly as written, and reviewed items change only when ticked.</li><li><b>v133:</b> After a brief is frozen, every change to reviewed content asks for a reason and an authoriser and is listed on the Change flags page.</li><li><b>v133:</b> Request packs and brief issues keep a copy of what was issued and print from it; older ones are labelled as legacy records.</li><li><b>v133:</b> The Brief PDF prints every requirement, continuing long tables onto further pages.</li><li><b>v133:</b> A mixed-use asset carries the brief template of each of its uses.</li><li><b>v133:</b> Notices appear when browser storage is full or another tab changes the project.</li><li><b>v133:</b> One version constant, set in the VERSION file at build time.</li><li><b>v132 correction verification marker:</b> Height-aware request-pack pagination, bottom-anchored issued-record footnotes, normal-mode outer scrolling and one focused-pane scroller rebuilt from the actual v132 baseline · 17 Nov 2026 11:54 GST.</li><li><b>v132 issued request-pack PDF:</b> Rebuilt the Project Brief request-pack PDF as a static issued record aligned to the Power Apps response portal visual hierarchy. It now includes the ENGAGE header, request-pack reference, project and asset/group, addressee, issue and response dates, reference/status details and compact Project, Assets, Requested by, Respond by and Requirements cards.</li><li><b>Asset and Brief-section grouping:</b> Requirements are ordered first by asset and then by Brief section. Every requirement shows Brief ID above the item title, the full question, Typical input, Complete by S1/S2, and fixed Response / requirement and Supporting reference instructions.</li><li><b>Static record boundary:</b> Portal navigation, progress-entry indicators, editable fields, response-position choices, Save draft, Review responses and Submit responses are deliberately excluded from the PDF. The issued-record footer confirms that responses are submitted separately and remain subject to design-team review before controlled-brief incorporation.</li><li><b>Portal preserved:</b> The local Power Apps response layout preview and its v130 Previous/Next navigation correction remain unchanged.</li><li><b>v130 and earlier functionality retained:</b> Request-pack actions, focus modes, Scope toggle, Brief Issue navigation, manual CSV export/import, proposals, normal ENGAGE navigation and Save/Open/browser-reopen persistence remain in place.</li></ul></details><iframe id="briefFrame" class="v128-brief-frame" title="Project brief"></iframe></section>
   <script>window.renderBriefPage=window.renderBriefPage||function(){};</script>
   <section class="pg" id="pg-sa"></section>
   <section class="pg" id="pg-crs"></section>
@@ -11497,15 +11497,23 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
       interface entries linked to the deliverable (interface x asset x level), counting only interfaces whose
       Complete by stage is at or before the deliverable's stage. N/A entries are excluded.
    M  model coordination factor, entered by hand from a provisional scale.
+   Register deliverables (loaded from a drawing register / MIDP, e.g. the AHR RT0 sample) have no interface
+   links; their I is read from their planned stage issues instead, with the same credits: each planned issue
+   (SD, DD, IFT, IFC) issued by the "as at" date earns 1.0 when accepted or the submission credit when only
+   submitted, over all planned issues. D = 1 once the sheet has a document number and has been issued.
+   General sheets (notes, legends, cover sheets, lists, typical / standard details) carry a reduced weight
+   (setting gw, 5% by default).
    The roll-up weights each deliverable once by its weight; deliverables that cannot be assessed are left out
    and listed. All provisional values are settings in S.dep.cfg. Data lives in S.dep; nothing else in the
    project is changed by this page. */
 (function(){
-  const DEP_DEF_CFG=()=>({sub:0.8,awc:0.8,method:"mult",m:{"":0,iss:0.5,minor:0.8,acc:1,na:1}});
+  const DEP_DEF_CFG=()=>({sub:0.8,awc:0.8,gw:0.05,method:"mult",m:{"":0,iss:0.5,minor:0.8,acc:1,na:1}});
+  const DEP_SAMPLE=/*@@DATA dep-sample.json@@*/;
+  const MS_ORDER=["SD","DD","IFT","IFC"];
   const M_ST=[["","Not checked"],["iss","Checked – material issues remain"],["minor","Coordinated – minor accepted issues remain"],["acc","Coordination accepted"],["na","Not applicable"]];
   const M_N=Object.fromEntries(M_ST);
   const DEF_DISC=["Architecture","Structures","MEP"];
-  const UI={sel:null,cfg:false,pick:false,q:"",due:true};
+  const UI={sel:null,cfg:false,pick:false,q:"",due:true,disc:""};
   const num=(v,d)=>{const x=parseFloat(v);return isFinite(x)?x:d};
   const clamp01=x=>Math.max(0,Math.min(1,x));
 
@@ -11524,8 +11532,8 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
   }
   /* weighted roll-up: each deliverable counted once by its weight; not-assessable ones are left out */
   function rollup(list,method){
-    let w=0,e=0,ec=0,n=0,nx=0; list.forEach(x=>{ if(!x.r.assessable){nx++;return} const wt=Math.max(0,num(x.w,1)); w+=wt; e+=wt*x.r.dep; ec+=wt*x.r.ceil; n++ });
-    return {n,nx,w,dep:w?e/w:null,ceil:w?ec/w:null,head:w?(method==="ceil"?ec:e)/w:null};
+    let w=0,e=0,ec=0,ed=0,n=0,nx=0; list.forEach(x=>{ if(!x.r.assessable){nx++;return} const wt=Math.max(0,num(x.w,1)); w+=wt; e+=wt*x.r.dep; ec+=wt*x.r.ceil; ed+=wt*x.r.D*x.r.I; n++ });
+    return {n,nx,w,dep:w?e/w:null,ceil:w?ec/w:null,di:w?ed/w:null,head:w?(method==="ceil"?ec:e)/w:null};
   }
 
   /* ---------- project data ---------- */
@@ -11535,16 +11543,26 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
     d.log=Array.isArray(d.log)?d.log:[];
     d.disc=Array.isArray(d.disc)&&d.disc.length?d.disc.map(String):DEF_DISC.slice();
     const c=Object.assign(DEP_DEF_CFG(),d.cfg||{}); c.m=Object.assign(DEP_DEF_CFG().m,(d.cfg&&d.cfg.m)||{});
-    c.sub=clamp01(num(c.sub,0.8)); c.awc=clamp01(num(c.awc,0.8)); c.method=c.method==="ceil"?"ceil":"mult"; Object.keys(c.m).forEach(k=>c.m[k]=clamp01(num(c.m[k],0))); d.cfg=c;
+    c.sub=clamp01(num(c.sub,0.8)); c.awc=clamp01(num(c.awc,0.8)); c.gw=clamp01(num(c.gw,0.05));
+    d.asAt=/^\d{4}-\d{2}-\d{2}$/.test(d.asAt||"")?d.asAt:"";
+    d.samples=(d.samples&&typeof d.samples==="object"&&!Array.isArray(d.samples))?d.samples:{}; c.method=c.method==="ceil"?"ceil":"mult"; Object.keys(c.m).forEach(k=>c.m[k]=clamp01(num(c.m[k],0))); d.cfg=c;
     d.items.forEach(x=>{ x.uid=x.uid||uid(); x.id=String(x.id||""); x.title=String(x.title||""); x.disc=String(x.disc||"");
       x.lv=Array.isArray(x.lv)?x.lv.map(String):[]; x.links=Array.isArray(x.links)?x.links.filter(i=>BYID[i]):[];
       x.w=Math.max(0,num(x.w,1)); x.stage=STAGES.includes(x.stage)?x.stage:""; x.m=Object.assign({st:"",ref:"",note:""},x.m||{}); if(!(x.m.st in M_N))x.m.st="";
-      ["owner","due","docNo","rev","suit","aid"].forEach(k=>x[k]=String(x[k]||"")) });
+      ["owner","due","docNo","rev","suit","aid","sub","fac","lvc","src","set"].forEach(k=>x[k]=String(x[k]||""));
+      x.gen=!!x.gen; x.iss=Array.isArray(x.iss)?x.iss.filter(i=>i&&MS_ORDER.includes(i.m)).map(i=>({m:i.m,rev:String(i.rev||""),date:/^\d{4}-\d{2}-\d{2}$/.test(i.date||"")?i.date:"",st:["SUB","AWC","APP","CLS"].includes(i.st)?i.st:"APP"})):[] });
     S.dep=d; return d;
   }
   const D=()=>S.dep&&S.dep.v===1?S.dep:norm();
   const assetOf=x=>S.assets.find(a=>a.id===x.aid);
   const stageOf=x=>x.stage||(x.aid?assetStage(x.aid):S.stage);
+  const isReg=x=>Array.isArray(x.iss)&&x.iss.length>0&&!x.links.length;
+  const today=()=>{const t=new Date();return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+  const asAtOf=()=>D().asAt||today();
+  const effW=x=>x.w*(x.gen?D().cfg.gw:1);
+  /* a register deliverable's planned issues as they stand on date "at": issued ones carry their status, later ones earn nothing yet */
+  const issuesAt=(x,at)=>x.iss.map(i=>({i,s:i.date&&i.date<=at?i.st:"",due:true}));
+  const lastIssue=(x,at)=>{const L=x.iss.filter(i=>i.date&&i.date<=at);return L[L.length-1]||null};
   const exists=x=>!!(x.docNo.trim()&&x.suit);
   function mOf(x){ const c=D().cfg; if(x.m.st==="na"&&!x.m.note.trim())return 0; return c.m[x.m.st]??0 }
   /* level names available on an asset, across its components, in order */
@@ -11563,7 +11581,15 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
         out.push({r,c,key,s,due,cr:due?credit(s,cfg):undefined,naWhy:why,ev:hasEv(a,r.id,c.key),flag:!!a.flags[key]}) }) });
     return {out,linkNotes,a,st};
   }
-  function calc(x){
+  function calc(x,at){
+    if(isReg(x)){ at=at||asAtOf(); const iss=issuesAt(x,at), ex=[];
+      const r=core({D:!!(x.docNo.trim()&&lastIssue(x,at)),statuses:iss.map(e=>e.s),M:mOf(x),cfg:D().cfg});
+      if(x.m.st==="na"&&!x.m.note.trim())ex.push("Coordination marked N/A without a reason (M taken as 0)");
+      if(x.m.st&&x.m.st!=="na"&&!x.m.ref.trim())ex.push("Coordination status has no review reference");
+      if(!x.docNo.trim())ex.push("No document number");
+      if(x.id.trim()&&D().items.filter(y=>y.id.trim().toLowerCase()===x.id.trim().toLowerCase()).length>1)ex.push(`Deliverable ID ${x.id} is used more than once`);
+      return Object.assign(r,{reg:true,at,iss,E:{out:[],linkNotes:[],a:assetOf(x),st:stageOf(x)},counted:iss,ex,notDue:0,last:lastIssue(x,at)});
+    }
     const E=entries(x), counted=E.out.filter(e=>e.due);
     const r=core({D:exists(x),statuses:counted.map(e=>e.s),M:mOf(x),cfg:D().cfg});
     const ex=[];
@@ -11612,40 +11638,104 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
   }
   function alert0(t){ try{ engageNotice({id:"dep",title:"Design earned progress",text:t}) }catch(e){} }
 
+  /* ---------- register sample (data/dep-sample.json, made by tools/dep/import_register.py) ---------- */
+  const regSample=()=>DEP_SAMPLE&&Array.isArray(DEP_SAMPLE.items)&&DEP_SAMPLE.items.length?DEP_SAMPLE:null;
+  function loadRegSample(){
+    const P=regSample(); if(!P)return; const d=D(), key=P.key||"sample", have=new Set(d.items.map(y=>y.id.trim().toLowerCase())); let n=0,skip=0;
+    P.items.forEach(it=>{ if(have.has(String(it.id).toLowerCase())){skip++;return}
+      const last=it.iss[it.iss.length-1]||{};
+      const x={uid:uid(),id:it.id,title:it.title,disc:it.disc,sub:it.sub||"",fac:it.fac||"",lvc:it.lvc||"",gen:!!it.gen,iss:it.iss,src:it.src||"",set:key,
+        aid:"",lv:[],stage:"",owner:"",due:last.date||"",w:1,docNo:it.id,rev:last.rev||"",suit:"",links:[],m:{st:"",ref:"",note:""}};
+      if(x.disc&&!d.disc.includes(x.disc))d.disc.push(x.disc); d.items.push(x); n++ });
+    d.samples[key]={name:P.name,source:P.source,project:P.project,facility:P.facility,accepted:!!P.accepted,ms:P.milestones||[],rules:P.rules||{},notes:P.notes||[],loaded:Date.now()};
+    logIt(null,`${P.name}: ${n} deliverables loaded from ${P.source}${skip?` (${skip} already in the project)`:""}`); UI.sel=null; save(); render();
+    alert0(n?`${n} deliverables loaded from the ${P.project} register (${P.facility}).${skip?` ${skip} were already here.`:""} Every issue is taken as accepted; model coordination (M) is not yet assessed.`:"These deliverables are already in this project.");
+  }
+  let rmArm=0;
+  function removeRegSample(key,btn){
+    if(Date.now()-rmArm>4000){rmArm=Date.now(); if(btn)btn.textContent="Click again to remove"; return}
+    rmArm=0; const d=D(), n=d.items.filter(x=>x.set===key).length; d.items=d.items.filter(x=>x.set!==key); delete d.samples[key];
+    logIt(null,`Sample ${key} removed (${n} deliverables)`); UI.sel=null; save(); render();
+  }
+  /* the milestone dates the page can report at: the loaded samples' milestones, in date order */
+  function milestones(){ const out=[]; Object.values(D().samples).forEach(s=>(s.ms||[]).forEach(m=>{ if(m.date&&!out.some(o=>o.date===m.date))out.push({m:m.m,label:m.label||m.m,date:m.date}) })); return out.sort((a,b)=>a.date<b.date?-1:1) }
+
   /* ---------- page ---------- */
   const el=()=>document.getElementById("pg-dep");
   const opt=(L,v)=>L.map(o=>{const [k,l]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}" ${String(k)===String(v)?"selected":""}>${esc(l)}</option>`}).join("");
   const chip=(s,cr,due)=>{ if(!due)return `<span class="dp-chip x">not due</span>`; if(cr===null)return `<span class="dp-chip x">excluded</span>`; return `<span class="dp-chip ${cr>=1?"acc":cr>0?"sub":"zero"}">${f2(cr)}</span>` };
   function render(){
     const host=el(); if(!host)return; const d=D(), cfg=d.cfg;
-    const rows=d.items.map(x=>({x,r:calc(x),w:x.w}));
+    const rows=d.items.map(x=>({x,r:calc(x),w:effW(x)}));
     if(UI.sel&&!d.items.some(x=>x.uid===UI.sel))UI.sel=null;
     const ru=rollup(rows,cfg.method), nEx=rows.reduce((n,y)=>n+y.r.ex.length,0);
     const mname=cfg.method==="ceil"?"coordination ceiling D × min(I, M)":"multiplication D × I × M";
     let h=`<p class="dp-desc"><b>Design earned progress</b><span class="dp-dev">Development line · pilot</span><br>Each deliverable earns progress from its linked interface decisions: nothing before formal submission, ${f2(cfg.sub)} on submission and 1.0 on approval, multiplied by whether the deliverable exists (D) and its model coordination factor (M). The figures read the Interface matrix as it stands; this page never changes interface statuses.</p>`;
-    h+=`<div class="dp-kpis"><div class="dp-kpi"><b>${pct(ru.head)}</b><span>Overall DEP · ${cfg.method==="ceil"?"ceiling":"multiplication"}</span></div><div class="dp-kpi"><b>${pct(cfg.method==="ceil"?ru.dep:ru.ceil)}</b><span>For comparison · ${cfg.method==="ceil"?"multiplication":"ceiling"}</span></div><div class="dp-kpi"><b>${rows.length}</b><span>Deliverables · ${ru.n} assessable</span></div><div class="dp-kpi"><b>${nf(ru.w)}</b><span>Total weight assessed</span></div><div class="dp-kpi"><b class="${nEx?"dp-ex":""}">${nEx}</b><span>Exceptions to review</span></div></div>`;
-    h+=`<div class="dp-bar"><button class="btn sm dp-pri" data-dp="add">＋ Add deliverable</button><button class="btn sm" data-dp="samples" title="Adds Architectural, Structural and MEP general arrangements for ground, typical and roof levels on the first asset">Add sample deliverables</button><button class="btn sm" data-dp="csv">Export CSV</button><span class="sp"></span><button class="btn sm" data-dp="cfg">${UI.cfg?"Hide":"Show"} settings and assumptions</button></div>`;
+    const nReg=rows.filter(y=>y.r.reg).length, MS=milestones(), at=asAtOf();
+    if(nReg)h+=`<p class="dp-desc">${Object.values(d.samples).map(s=>`<b>${esc(s.name)}</b> from <i>${esc(s.source)}</i>. `).join("")}Register deliverables have no interface links: their I is the share of their planned stage issues (SD, DD, IFT, IFC) made by the <b>as at</b> date${Object.values(d.samples).some(s=>s.accepted)?", with every issue taken as accepted":""}. General sheets (notes, legends, cover sheets, lists and typical or standard details) count at ${f2(cfg.gw*100)}% of a normal deliverable's weight. ${rows.some(y=>y.r.reg&&!y.x.m.st)?`<b>Model coordination (M) has not been assessed</b>, so DEP stays at 0 until it is; <b>Before coordination (D × I)</b> shows the issue progress on its own.`:""}</p>`;
+    h+=`<div class="dp-kpis"><div class="dp-kpi"><b>${pct(ru.head)}</b><span>Overall DEP · ${cfg.method==="ceil"?"ceiling":"multiplication"}</span></div><div class="dp-kpi"><b>${pct(ru.di)}</b><span>Before coordination (D × I)</span></div><div class="dp-kpi"><b>${pct(cfg.method==="ceil"?ru.dep:ru.ceil)}</b><span>For comparison · ${cfg.method==="ceil"?"multiplication":"ceiling"}</span></div><div class="dp-kpi"><b>${rows.length}</b><span>Deliverables · ${ru.n} assessable</span></div><div class="dp-kpi"><b>${nf(ru.w)}</b><span>Total weight assessed</span></div><div class="dp-kpi"><b class="${nEx?"dp-ex":""}">${nEx}</b><span>Exceptions to review</span></div></div>`;
+    h+=`<div class="dp-bar"><button class="btn sm dp-pri" data-dp="add">＋ Add deliverable</button><button class="btn sm" data-dp="samples" title="Adds Architectural, Structural and MEP general arrangements for ground, typical and roof levels on the first asset">Add sample deliverables</button>${regSample()?(d.samples[regSample().key]?`<button class="btn sm" data-dp="rmsample" data-k="${esc(regSample().key)}" title="Removes the ${esc(regSample().name)} deliverables from this project">Remove ${esc(regSample().project)} ${esc(regSample().facility)} sample</button>`:`<button class="btn sm" data-dp="regsample" title="${esc(regSample().items.length)} deliverables from ${esc(regSample().source)}">Load ${esc(regSample().project)} ${esc(regSample().facility)} sample (${regSample().items.length})</button>`):""}<button class="btn sm" data-dp="csv">Export CSV</button><span class="sp"></span><label class="sm" style="display:flex;gap:6px;align-items:center">Progress as at <select data-dp="asat">${opt([["","Today ("+fmtD(today())+")"]].concat(MS.map(m=>[m.date,`${m.label} · ${fmtD(m.date)}`])).concat(d.asAt&&!MS.some(m=>m.date===d.asAt)?[[d.asAt,fmtD(d.asAt)]]:[]).concat([["custom","Other date…"]]),d.asAt)}</select>${UI.custom?`<input type="date" data-dp="asatd" value="${esc(d.asAt)}" style="font:inherit;padding:2px 4px">`:""}</label><button class="btn sm" data-dp="cfg">${UI.cfg?"Hide":"Show"} settings and assumptions</button></div>`;
     if(UI.cfg)h+=cfgCard(d);
-    h+=`<div class="dp-card"><h3>Deliverables</h3>${rows.length?tableHtml(rows):`<p class="mut">No deliverables yet. Use <b>Add sample deliverables</b> to start with nine general arrangement layouts, or <b>Add deliverable</b>.</p>`}
+    if(nReg&&MS.length)h+=msHtml(d,cfg);
+    const ds=[...new Set(rows.map(y=>y.x.disc).filter(Boolean))], shown=UI.disc?rows.filter(y=>y.x.disc===UI.disc):rows;
+    h+=`<div class="dp-card"><div class="dp-bar" style="margin:0 0 8px"><h3 style="margin:0">Deliverables</h3>${ds.length>1?`<select data-dp="disc" style="font:inherit;font-size:12px;padding:2px 4px">${opt([["","All disciplines ("+rows.length+")"]].concat(ds.map(x=>[x,`${x} (${rows.filter(y=>y.x.disc===x).length})`])),UI.disc)}</select>`:""}<span class="sp"></span>${nReg?`<span class="mut sm">As at ${esc(fmtD(at))}</span>`:""}</div>${rows.length?tableHtml(shown):`<p class="mut">No deliverables yet. Use <b>Add sample deliverables</b> to start with nine general arrangement layouts, or <b>Add deliverable</b>.</p>`}
       ${ru.nx?`<p class="mut sm" style="margin:8px 0 0">${ru.nx} deliverable${ru.nx===1?" is":"s are"} not assessable and left out of the overall figure.</p>`:""}</div>`;
     const sx=d.items.find(x=>x.uid===UI.sel); if(sx)h+=detailHtml(sx,rows.find(y=>y.x===sx).r);
     if(rows.length)h+=`<div class="dp-two">${discHtml(rows,cfg)}${excHtml(rows)}</div>`;
+    Object.entries(d.samples).forEach(([k,s])=>{ h+=`<div class="dp-card"><h3>${esc(s.name)}: how it was built</h3><ul class="dp-exl">${Object.entries(s.rules||{}).map(([dn,t])=>`<li><b>${esc(dn)}:</b> ${esc(t)}.</li>`).join("")}<li>Loaded ${esc(fmtDT(s.loaded))} from ${esc(s.source)}.</li></ul>${(s.notes||[]).length?`<h4>Register clean-up notes</h4><ul class="dp-exl mut">${s.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>` });
     host.innerHTML=h;
   }
   function tableHtml(rows){
-    return `<table class="dp-t"><thead><tr><th>ID</th><th>Deliverable</th><th>Discipline</th><th>Asset · levels</th><th>Stage</th><th class="n">Weight</th><th class="n">D</th><th class="n">I</th><th class="n">M</th><th class="n">DEP</th><th class="n">Ceiling</th><th class="n">Entries</th><th class="n">Exceptions</th></tr></thead><tbody>${rows.map(({x,r})=>{const a=assetOf(x);
-      return `<tr class="dp-row ${UI.sel===x.uid?"sel":""}" data-dp="sel" data-u="${x.uid}" tabindex="0"><td class="id"><b>${esc(x.id)||"<span class='mut'>–</span>"}</b></td><td>${esc(x.title)}</td><td>${esc(x.disc)}</td><td>${a?esc(a.name):"<span class='dp-ex'>none</span>"}${x.lv.length?` <span class="mut">· ${esc(x.lv.join(", "))}</span>`:` <span class="mut">· all levels</span>`}</td><td>${esc(stageOf(x))}</td><td class="n">${nf(x.w)}</td><td class="n">${r.D}</td><td class="n">${r.assessable?pct(r.I):"–"}</td><td class="n">${f2(r.M)}</td><td class="n dp-pct">${r.assessable?pct(r.dep):`<span class="dp-na">not assessable</span>`}</td><td class="n mut">${r.assessable?pct(r.ceil):"–"}</td><td class="n">${r.napp}${r.notDue?` <span class="mut sm">+${r.notDue} not due</span>`:""}</td><td class="n ${r.ex.length?"dp-ex":"mut"}">${r.ex.length||"–"}</td></tr>`}).join("")}</tbody></table>`;
+    return `<table class="dp-t"><thead><tr><th>ID</th><th>Deliverable</th><th>Discipline</th><th>Asset · levels</th><th>Stage</th><th class="n">Weight</th><th class="n">D</th><th class="n">I</th><th class="n">M</th><th class="n">D × I</th><th class="n">DEP</th><th class="n">Ceiling</th><th class="n">Entries</th><th class="n">Exceptions</th></tr></thead><tbody>${rows.map(({x,r})=>{const a=assetOf(x);
+      return `<tr class="dp-row ${UI.sel===x.uid?"sel":""}" data-dp="sel" data-u="${x.uid}" tabindex="0"><td class="id"><b>${esc(x.id)||"<span class='mut'>–</span>"}</b></td><td>${esc(x.title)}</td><td>${esc(x.disc)}${x.sub&&x.sub!==x.disc?`<div class="mut sm">${esc(x.sub)}</div>`:""}</td><td>${r.reg?`${esc(x.fac||"–")} <span class="mut">· ${esc(x.lvc||"")}</span>`:`${a?esc(a.name):"<span class='dp-ex'>none</span>"}${x.lv.length?` <span class="mut">· ${esc(x.lv.join(", "))}</span>`:` <span class="mut">· all levels</span>`}`}</td><td>${r.reg?(r.last?`${esc(r.last.m)} <span class="mut">· ${esc(r.last.rev)}</span>`:`<span class="mut">not issued</span>`):esc(stageOf(x))}</td><td class="n">${nf(+effW(x).toFixed(3))}${x.gen?` <span class="dp-chip" title="General sheet: weighted at ${f2(D().cfg.gw*100)}% of a normal deliverable">general</span>`:""}</td><td class="n">${r.D}</td><td class="n">${r.assessable?pct(r.I):"–"}</td><td class="n">${f2(r.M)}</td><td class="n">${r.assessable?pct(r.D*r.I):"–"}</td><td class="n dp-pct">${r.assessable?pct(r.dep):`<span class="dp-na">not assessable</span>`}</td><td class="n mut">${r.assessable?pct(r.ceil):"–"}</td><td class="n">${r.reg?`${r.nacc+r.nsub+r.nawc}/${r.napp} issues`:r.napp}${r.notDue?` <span class="mut sm">+${r.notDue} not due</span>`:""}</td><td class="n ${r.ex.length?"dp-ex":"mut"}">${r.ex.length||"–"}</td></tr>`}).join("")}</tbody></table>`;
   }
   function cfgCard(d){ const c=d.cfg;
     return `<div class="dp-card"><h3>Settings and assumptions</h3><p class="mut sm" style="margin:0 0 8px">Values marked <span class="dp-prov">PROVISIONAL</span> are pilot assumptions from the DEP specification, not settled policy.</p><div class="dp-grid">
       <label>Disciplines (comma separated)<input data-dpc="disc" value="${esc(d.disc.join(", "))}"></label>
       <label>Credit on submission <span class="dp-prov">PROVISIONAL</span><input type="number" step="0.05" min="0" max="1" data-dpc="sub" value="${c.sub}"></label>
       <label>Credit while approved with comments <span class="dp-prov">PROVISIONAL</span><input type="number" step="0.05" min="0" max="1" data-dpc="awc" value="${c.awc}"></label>
+      <label>Weight of a general sheet (share of a normal deliverable)<input type="number" step="0.01" min="0" max="1" data-dpc="gw" value="${c.gw}"></label>
       <label>Headline method <span class="dp-prov">PROVISIONAL</span><select data-dpc="method">${opt([["mult","Multiplication D × I × M"],["ceil","Coordination ceiling D × min(I, M)"]],c.method)}</select></label>
       ${M_ST.map(([k,l])=>`<label>M when “${esc(l)}” <span class="dp-prov">PROVISIONAL</span><input type="number" step="0.05" min="0" max="1" data-dpc="m" data-k="${k}" value="${c.m[k]}"></label>`).join("")}
       </div><p class="mut sm" style="margin:8px 0 0">Approved and Closed always earn 1.0; Not started, In progress and Work complete earn 0; N/A entries are excluded. Only interfaces whose Complete by stage is at or before the deliverable's stage are counted.</p></div>`;
   }
+  function regDetailHtml(x,r){
+    const d=D(), cfg=d.cfg, s=d.samples[x.set];
+    const form=`<div class="dp-grid">
+      <label>Deliverable ID<input data-dpf="id" value="${esc(x.id)}"></label>
+      <label>Title<input data-dpf="title" value="${esc(x.title)}"></label>
+      <label>Discipline<select data-dpf="disc">${opt([""].concat(d.disc.includes(x.disc)||!x.disc?d.disc:d.disc.concat([x.disc])),x.disc)}</select></label>
+      <label>Sub-discipline<input data-dpf="sub" value="${esc(x.sub)}"></label>
+      <label>Facility · level code<input value="${esc(x.fac)} · ${esc(x.lvc)}" disabled></label>
+      <label>Owner<input data-dpf="owner" value="${esc(x.owner)}"></label>
+      <label>Weight<input type="number" min="0" step="0.5" data-dpf="w" value="${x.w}"></label>
+      <label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" data-dpf="gen" ${x.gen?"checked":""}>General sheet (weighted at ${f2(cfg.gw*100)}%)</label>
+      <label>Document number<input data-dpf="docNo" value="${esc(x.docNo)}"></label>
+      <label>Model coordination<select data-dpf="m.st">${opt(M_ST,x.m.st)}</select></label>
+      <label>Coordination review reference<input data-dpf="m.ref" value="${esc(x.m.ref)}"></label>
+      <label>${x.m.st==="na"?"Reason coordination is not applicable":"Coordination note"}<input data-dpf="m.note" value="${esc(x.m.note)}"></label>
+    </div>`;
+    const tr=r.iss.map(e=>`<tr class="${e.s?"":"dp-x"}"><td>${esc(e.i.m)}</td><td>${esc(e.i.rev)}</td><td class="id">${esc(fmtD(e.i.date))}</td><td>${e.s?esc(ST[e.s]?ST[e.s].n:e.s):"Not issued by "+esc(fmtD(r.at))}</td><td class="n">${chip(e.s,credit(e.s,cfg),true)}</td></tr>`).join("");
+    const ew=effW(x);
+    const calcTxt=`Planned issues  ${r.napp}  (stages with a revision in the register)
+Issued by date  ${r.nacc+r.nsub+r.nawc}  (accepted ${r.nacc}, submitted ${r.nsub+r.nawc}; as at ${esc(fmtD(r.at))})
+I   = ${f2(r.earned)} / ${r.napp} = ${pct(r.I)}
+D   = ${r.D}   ${r.D?"(document number, issued)":"(not issued yet)"}
+M   = ${f2(r.M)}   (${esc(M_N[x.m.st])})
+D × I = ${pct(r.D*r.I)}   (before coordination)
+DEP = D × I × M = ${r.D} × ${f2(r.I)} × ${f2(r.M)} = ${pct(r.dep)}
+Ceiling D × min(I, M) = ${pct(r.ceil)}
+Weight ${nf(x.w)}${x.gen?` × ${f2(cfg.gw)} (general sheet) = ${f2(ew)}`:""} → earned ${f2(ew*r.dep)} (D × I: ${f2(ew*r.D*r.I)})`;
+    const hist=d.log.filter(l=>l.uid===x.uid).slice(-6).reverse().map(l=>`<li>${esc(fmtDT(l.ts))} · ${esc(l.what)}${l.by?" · "+esc(l.by):""}</li>`).join("");
+    return `<div class="dp-card"><div class="dp-bar" style="margin:0 0 6px"><h3 style="margin:0">${esc(x.id)} · ${esc(x.title||"untitled")}</h3><span class="sp"></span><button class="btn sm danger" data-dp="del">Delete deliverable</button></div>
+      <p class="mut sm" style="margin:0 0 8px">From ${s?esc(s.source):"a drawing register"}${x.src?`, ${esc(x.src)}`:""}.${s&&s.accepted?" Each issue is taken as accepted.":""}</p>${form}
+      <h4>Calculation</h4><div class="dp-calc">${calcTxt}</div>
+      ${r.ex.length?`<h4>Exceptions</h4><ul class="dp-exl">${r.ex.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+      <h4>Calculation trace (${r.iss.length} planned issue${r.iss.length===1?"":"s"})</h4><table class="dp-t"><thead><tr><th>Stage</th><th>Revision</th><th>Milestone date</th><th>Status as at ${esc(fmtD(r.at))}</th><th class="n">Credit</th></tr></thead><tbody>${tr}</tbody></table>
+      ${hist?`<h4>History</h4><ul class="dp-exl mut">${hist}</ul>`:""}</div>`;
+  }
   function detailHtml(x,r){
+    if(r.reg)return regDetailHtml(x,r);
     const d=D(), A=S.assets, a=assetOf(x), L=levelNames(a);
     const form=`<div class="dp-grid">
       <label>Deliverable ID<input data-dpf="id" value="${esc(x.id)}" placeholder="free text"></label>
@@ -11694,20 +11784,29 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
     return `${sh.map(r=>`<label><input type="checkbox" data-dpk="${esc(r.id)}" ${x.links.includes(r.id)?"checked":""}><span><b>${esc(r.id)}</b> ${esc(r.text)}<br><span class="mut sm">${esc(r.comp)} › ${esc(r.group)} · ${esc(r.owner)} · Complete by ${esc(r.cb)}</span></span></label>`).join("")||"<p class='mut' style='padding:6px 8px'>No interfaces match.</p>"}${R.length>sh.length?`<p class="mut sm" style="padding:6px 8px">Showing 150 of ${R.length}. Narrow the search to see more.</p>`:""}`; }
   function pickHtml(x){ const a=assetOf(x); if(!a)return `<p class="mut">Choose an asset first.</p>`;
     return `<div class="dp-card" style="margin:6px 0 0;background:var(--n50)"><div class="dp-bar" style="margin:0"><input data-dp="q" placeholder="Search ID, text, owner or group" value="${esc(UI.q)}" style="flex:1;min-width:220px;font:inherit;padding:4px 8px;border:1px solid var(--n400);border-radius:5px"><label class="sm" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-dp="due" ${UI.due?"checked":""}>Only interfaces due by ${esc(stageOf(x))}</label></div><div class="dp-pick" id="dpPick">${pickList(x)}</div><p class="mut sm" style="margin:6px 0 0">Interfaces from the components set up on ${esc(a.name)}. Ticking links the interface on every level this deliverable covers.</p></div>`; }
+  /* progress at each milestone date, by discipline: D x I (issue progress) and DEP (with M) */
+  function msHtml(d,cfg){
+    const MS=milestones(), at=asAtOf(), pts=MS.slice(); if(!pts.some(m=>m.date===at))pts.push({label:"As at",date:at,cur:true}); pts.sort((a,b)=>a.date<b.date?-1:1);
+    const ds=[...new Set(d.items.map(x=>x.disc||"(no discipline)"))];
+    const cell=(L,date)=>{ const u=rollup(L.map(x=>({x,r:calc(x,date),w:effW(x)})),cfg.method); return `<td class="n dp-pct">${pct(u.di)}</td><td class="n mut">${pct(u.head)}</td>` };
+    const body=pts.map(m=>`<tr${m.date===at?' style="background:var(--selbg)"':""}><td>${esc(m.label)}${m.date===at&&!m.cur?' <span class="mut sm">(as at)</span>':""}</td><td class="id">${esc(fmtD(m.date))}</td>${ds.map(dn=>cell(d.items.filter(x=>(x.disc||"(no discipline)")===dn),m.date)).join("")}${cell(d.items,m.date)}</tr>`).join("");
+    return `<div class="dp-card"><h3>Progress by milestone</h3><table class="dp-t"><thead><tr><th rowspan="2">Milestone</th><th rowspan="2">Date</th>${ds.map(dn=>`<th colspan="2" style="text-align:center">${esc(dn)}</th>`).join("")}<th colspan="2" style="text-align:center">All disciplines</th></tr><tr>${ds.concat(["all"]).map(()=>`<th class="n">D × I</th><th class="n">DEP</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>
+      <p class="mut sm" style="margin:8px 0 0">Weighted by deliverable within each discipline (general sheets at ${f2(cfg.gw*100)}%). “All disciplines” weights every deliverable the same way, so a discipline with more deliverables counts for more. Interface-linked deliverables use today's interface statuses at every date.</p></div>`;
+  }
   function discHtml(rows,cfg){
     const ds=[...new Set(rows.map(y=>y.x.disc||"(no discipline)"))];
     const tr=ds.map(dn=>{const L=rows.filter(y=>(y.x.disc||"(no discipline)")===dn), u=rollup(L,cfg.method); const sub=L.reduce((n,y)=>n+y.r.nsub+y.r.nawc,0), acc=L.reduce((n,y)=>n+y.r.nacc,0), app=L.reduce((n,y)=>n+y.r.napp,0);
-      return `<tr><td>${esc(dn)}</td><td class="n">${L.length}</td><td class="n dp-pct">${pct(u.head)}</td><td class="n">${app}</td><td class="n">${sub}</td><td class="n">${acc}</td><td class="n">${u.nx||"–"}</td></tr>`}).join("");
-    return `<div class="dp-card"><h3>By discipline</h3><table class="dp-t"><thead><tr><th>Discipline</th><th class="n">Deliverables</th><th class="n">DEP</th><th class="n">Applicable entries</th><th class="n">Submitted</th><th class="n">Accepted</th><th class="n">Not assessable</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+      return `<tr><td>${esc(dn)}</td><td class="n">${L.length}</td><td class="n">${pct(u.di)}</td><td class="n dp-pct">${pct(u.head)}</td><td class="n">${app}</td><td class="n">${sub}</td><td class="n">${acc}</td><td class="n">${u.nx||"–"}</td></tr>`}).join("");
+    return `<div class="dp-card"><h3>By discipline</h3><table class="dp-t"><thead><tr><th>Discipline</th><th class="n">Deliverables</th><th class="n">D × I</th><th class="n">DEP</th><th class="n">Applicable entries</th><th class="n">Submitted</th><th class="n">Accepted</th><th class="n">Not assessable</th></tr></thead><tbody>${tr}</tbody></table></div>`;
   }
   function excHtml(rows){
     const L=rows.filter(y=>y.r.ex.length);
     return `<div class="dp-card"><h3>Exception queue</h3>${L.length?L.map(({x,r})=>`<div style="margin:0 0 8px"><a href="#" data-dp="sel" data-u="${x.uid}"><b>${esc(x.id||"(no ID)")}</b></a> <span class="mut">${esc(x.title)}</span><ul class="dp-exl">${r.ex.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join(""):"<p class='mut'>Nothing to review.</p>"}</div>`;
   }
   function exportCsv(){
-    const d=D(), H=["Project","Deliverable ID","Title","Discipline","Asset","Levels","Stage","Owner","Planned issue","Weight","Document number","Revision","Suitability","D","Applicable entries","Submitted","Approved with comments","Accepted","N/A excluded","Not yet due","I","Coordination status","M","DEP","DEP (ceiling)","Weighted earned","Linked interfaces","Exceptions","Method","Submission credit","Calculated"];
+    const d=D(), H=["Project","Deliverable ID","Title","Discipline","Sub-discipline","Facility","Level code","General sheet","Effective weight","As at","Issues (planned / made)","D x I","Asset","Levels","Stage","Owner","Planned issue","Weight","Document number","Revision","Suitability","D","Applicable entries","Submitted","Approved with comments","Accepted","N/A excluded","Not yet due","I","Coordination status","M","DEP","DEP (ceiling)","Weighted earned","Linked interfaces","Exceptions","Method","Submission credit","Calculated"];
     const now=new Date().toISOString(), out=[H.map(csvq).join(",")];
-    d.items.forEach(x=>{const r=calc(x), a=assetOf(x); out.push([S.project,x.id,x.title,x.disc,a?a.name:"",x.lv.join("; ")||"All",stageOf(x),x.owner,x.due,x.w,x.docNo,x.rev,x.suit,r.D,r.napp,r.nsub,r.nawc,r.nacc,r.nna,r.notDue,r.assessable?r.I.toFixed(4):"Not assessable",M_N[x.m.st],r.M,r.assessable?r.dep.toFixed(4):"Not assessable",r.assessable?r.ceil.toFixed(4):"",r.assessable?(x.w*r.dep).toFixed(4):"",x.links.join("; "),r.ex.join(" | "),d.cfg.method,d.cfg.sub,now].map(csvq).join(","))});
+    d.items.forEach(x=>{const r=calc(x), a=assetOf(x); out.push([S.project,x.id,x.title,x.disc,x.sub,x.fac,x.lvc,x.gen?"Yes":"",effW(x),r.reg?r.at:"",r.reg?`${r.napp} / ${r.nacc+r.nsub+r.nawc}`:"",r.assessable?(r.D*r.I).toFixed(4):"",a?a.name:"",x.lv.join("; ")||"All",stageOf(x),x.owner,x.due,x.w,x.docNo,x.rev,x.suit,r.D,r.napp,r.nsub,r.nawc,r.nacc,r.nna,r.notDue,r.assessable?r.I.toFixed(4):"Not assessable",M_N[x.m.st],r.M,r.assessable?r.dep.toFixed(4):"Not assessable",r.assessable?r.ceil.toFixed(4):"",r.assessable?(x.w*r.dep).toFixed(4):"",x.links.join("; "),r.ex.join(" | "),d.cfg.method,d.cfg.sub,now].map(csvq).join(","))});
     download(`${safe(S.project)}_design_earned_progress.csv`,"﻿"+out.join("\r\n"),"text/csv");
   }
 
@@ -11715,10 +11814,12 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
   function cur(){ return D().items.find(x=>x.uid===UI.sel) }
   function onClick(e){
     const t=e.target.closest("[data-dp]"); if(!t||!el().contains(t))return; const k=t.dataset.dp;
-    if(k==="q"||k==="due")return;
+    if(k==="q"||k==="due"||k==="asat"||k==="asatd"||k==="disc")return;
     e.preventDefault(); const d=D();
     if(k==="add"){ const a=S.assets[0]; const x={uid:uid(),id:"",title:"",disc:d.disc[0]||"",aid:a?a.id:"",lv:[],stage:"",owner:"",due:"",w:1,docNo:"",rev:"",suit:"",links:[],m:{st:"",ref:"",note:""}}; d.items.push(x); UI.sel=x.uid; UI.pick=false; logIt(x,"Deliverable added"); save(); render(); const i=el().querySelector('[data-dpf="id"]'); if(i)i.focus(); return }
     if(k==="samples")return addSamples();
+    if(k==="regsample")return loadRegSample();
+    if(k==="rmsample")return removeRegSample(t.dataset.k,t);
     if(k==="csv")return exportCsv();
     if(k==="cfg"){UI.cfg=!UI.cfg;return render()}
     if(k==="sel"){ UI.sel=UI.sel===t.dataset.u&&t.tagName==="TR"?null:t.dataset.u; UI.pick=false; render(); const c=el().querySelector(".dp-card h3"); return }
@@ -11732,6 +11833,9 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
   function confirmDel(x){ const b=el().querySelector('[data-dp="del"]'); if(Date.now()-delArm<4000){delArm=0;return true} delArm=Date.now(); if(b)b.textContent="Click again to delete"; return false }
   function onChange(e){
     const t=e.target, d=D(); if(!el().contains(t))return;
+    if(t.dataset.dp==="asat"){ if(t.value==="custom"){UI.custom=true;return render()} UI.custom=false; d.asAt=t.value; save(); return render() }
+    if(t.dataset.dp==="asatd"){ if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){d.asAt=t.value; save(); render()} return }
+    if(t.dataset.dp==="disc"){ UI.disc=t.value; return render() }
     if(t.dataset.dpc){ const k=t.dataset.dpc;
       if(k==="disc")d.disc=t.value.split(",").map(s=>s.trim()).filter(Boolean).filter((v,i,A)=>A.indexOf(v)===i);
       else if(k==="method")d.cfg.method=t.value==="ceil"?"ceil":"mult";
@@ -11740,7 +11844,7 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
       logIt(null,`Setting changed: ${k}${t.dataset.k?" "+t.dataset.k:""} = ${t.value}`); save(); return render() }
     const x=cur(); if(!x)return;
     if(t.dataset.dpf){ const f=t.dataset.dpf, v=t.value;
-      if(f.startsWith("m."))x.m[f.slice(2)]=v; else if(f==="w")x.w=Math.max(0,num(v,1)); else x[f]=v;
+      if(f.startsWith("m."))x.m[f.slice(2)]=v; else if(f==="w")x.w=Math.max(0,num(v,1)); else if(f==="gen")x.gen=t.checked; else x[f]=v;
       if(f==="aid"){x.lv=[];x.stage=""}
       logIt(x,`${f} changed`); save(); return render() }
     if(t.dataset.dpl!==undefined){ const l=t.dataset.dpl; x.lv=t.checked?[...new Set(x.lv.concat([l]))]:x.lv.filter(y=>y!==l); logIt(x,"Levels changed"); save(); return render() }
@@ -11753,7 +11857,7 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
   function wire(){ const h=el(); if(!h||h.dataset.dpw)return; h.dataset.dpw="1"; h.addEventListener("click",onClick); h.addEventListener("change",onChange); h.addEventListener("input",onInput); h.addEventListener("keydown",onKey) }
   function renderPage(){ wire(); render() }
 
-  window.DEP={core,credit,rollup,norm,calc,render:renderPage,exportCsv,addSamples,defaults:DEP_DEF_CFG};
+  window.DEP={core,credit,rollup,norm,calc,render:renderPage,exportCsv,addSamples,loadRegSample,sample:()=>DEP_SAMPLE,effW,milestones,defaults:DEP_DEF_CFG};
   try{norm()}catch(e){console.error("ENGAGE DEP: could not prepare deliverables",e)}
   if(S.page==="dep")try{renderPage()}catch(e){console.error(e)}
 })();

@@ -1,0 +1,4439 @@
+{
+ "v": 1,
+ "key": "ahr-rt0",
+ "name": "AHR Residence Tower RT0 sample",
+ "project": "AHR",
+ "facility": "RT0",
+ "source": "AHR-ACM-ZZZ-XX-ZZ-BM-000004 - RESIDENTIAL - Drawing Register - MIDP - IFC SUBMISSION.xlsx",
+ "rules": {
+  "Architecture": "Reflected ceiling plans (0122xx) and area/parking calculations (008xxx) left out to keep the sample at 50 or fewer",
+  "Structures": "All RT0 drawings and schedules",
+  "MEP": "Each MEP system's RT0 layouts at four representative levels: the first typical floor sheet, level 19 (4BR), level 28 (penthouse) and the roof"
+ },
+ "accepted": true,
+ "milestones": [
+  {
+   "m": "SD",
+   "label": "100% SD",
+   "date": "2025-09-05"
+  },
+  {
+   "m": "DD",
+   "label": "100% DD",
+   "date": "2025-12-25"
+  },
+  {
+   "m": "IFT",
+   "label": "IFT",
+   "date": "2026-04-24"
+  },
+  {
+   "m": "IFC",
+   "label": "IFC",
+   "date": "2026-11-30"
+  }
+ ],
+ "notes": [
+  "Workbook: tab '05.03 - ELV - FIRE ALARM & BMS' gives project number 60722912 (AECOM job number) instead of AHR; the reference numbers use AHR",
+  "Workbook: tab '05.04 - PHE -GAS' gives project number 60722912 (AECOM job number) instead of AHR; the reference numbers use AHR",
+  "Workbook: tab '08. VERTICAL TRANSPORT - RBA' gives project number 60722912 (AECOM job number) instead of AHR; the reference numbers use AHR",
+  "Workbook: tab '12. SUSTAINABILITY' gives project number 60722912 (AECOM job number) instead of AHR; the reference numbers use AHR",
+  "Workbook: tab '19. IRONMONGERY - BRIMAXX' gives project number 60722912 (AECOM job number) instead of AHR; the reference numbers use AHR",
+  "Workbook: AHR-TRC-RSV-ZZ-DR-KI-050000 appears 2 times (13. KITCHEN & LAUNDRY - TRICON row 21; 13. KITCHEN & LAUNDRY - TRICON row 23)",
+  "AHR-ACM-RT0-19-DR-MF-050032 replaces AHR-ACM-ZZZ-19-DR-MF-050032, which is marked VOID in the register"
+ ],
+ "items": [
+  {
+   "id": "AHR-ACM-ZZZ-XX-DR-AR-000001",
+   "title": "COVER SHEET",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "ZZZ",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 18"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-XX-DR-AR-000002",
+   "title": "LIST OF DRAWINGS",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "ZZZ",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 19"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-XX-DR-AR-000003",
+   "title": "GENERAL NOTES, SYMBOLS & ABBREVIATIONS",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "ZZZ",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 20"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-010201",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 49"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-010202",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 05, 07, 09, 11, 13, 15, 17 (FLOOR 06, 08, 10, 12, 15, 17, 19) - 2BR&3BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 50"
+  },
+  {
+   "id": "AHR-ACM-RT0-07-DR-AR-010203",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 07 (FLOOR 21) - 2BR&4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "07",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 51"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-010204",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 18, 20, 22, 24, 26 (FLOOR 20, 22, 24, 26, 28) - 5BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 52"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-AR-010205",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 53"
+  },
+  {
+   "id": "AHR-ACM-RT0-21-DR-AR-010206",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 21 (FLOOR 23) - 4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "21",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 54"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-010207",
+   "title": "RESIDENCES TOWER 1 & 2 - LEVEL 23, 25, 27 (FLOOR 25, 27, 29) - 4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 55"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-AR-010208",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 28 (FLOOR 30) - PH",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 56"
+  },
+  {
+   "id": "AHR-ACM-RT0-29-DR-AR-010209",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 29 (FLOOR 31) - PH",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "29",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 57"
+  },
+  {
+   "id": "AHR-ACM-RT0-30-DR-AR-010210",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 30 (FLOOR 31M) - MECHANICAL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "30",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 58"
+  },
+  {
+   "id": "AHR-ACM-RT0-31-DR-AR-010211",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 31 (FLOOR 32) - PH",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "31",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 59"
+  },
+  {
+   "id": "AHR-ACM-RT0-32-DR-AR-010212",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 32 (FLOOR 33) - MECHANICAL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "32",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 60"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-AR-010213",
+   "title": "RESIDENCES TOWER 1 & 2-ROOF LEVEL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 61"
+  },
+  {
+   "id": "AHR-ACM-RT0-TR-DR-AR-010214",
+   "title": "RESIDENCES TOWER 1 & 2-TOP OF ROOF LEVEL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "TR",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 62"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-011201",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18)- 2BR&3BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 84"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-011202",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 05, 09, 11, 13, 15, 17 (FLOOR 06, 10, 12, 15, 17, 19) - 2BR&3BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 85"
+  },
+  {
+   "id": "AHR-ACM-RT0-07-DR-AR-011203",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 07 (FLOOR 08) - 3BR&4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "07",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 86"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-011204",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 18, 20, 22, 24, 26 (FLOOR 20, 22, 24, 26, 28) - 5BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 87"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-AR-011205",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 88"
+  },
+  {
+   "id": "AHR-ACM-RT0-21-DR-AR-011206",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 21 (FLOOR 23) - 4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "21",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 89"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-011207",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 23, 25, 27 (FLOOR 25, 27, 29) - 4BR",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 90"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-AR-011208",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 28 (FLOOR 30) - PH",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 91"
+  },
+  {
+   "id": "AHR-ACM-RT0-29-DR-AR-011209",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 29 (FLOOR 31) - PH",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "29",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 92"
+  },
+  {
+   "id": "AHR-ACM-RT0-30-DR-AR-011210",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 30 (FLOOR 31M) - MECHANICAL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "30",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 93"
+  },
+  {
+   "id": "AHR-ACM-RT0-31-DR-AR-011211",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 31 (FLOOR 32) - PH",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "31",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 94"
+  },
+  {
+   "id": "AHR-ACM-RT0-32-DR-AR-011212",
+   "title": "RESIDENCES TOWER 1 & 2-LEVEL 32 (FLOOR 33) - MECHANICAL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "32",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 95"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-AR-011213",
+   "title": "RESIDENCES TOWER 1 & 2-ROOF LEVEL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 96"
+  },
+  {
+   "id": "AHR-ACM-RT0-TR-DR-AR-011214",
+   "title": "RESIDENCES TOWER 1 & 2-TOP OF ROOF LEVEL",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "TR",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 97"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-040102",
+   "title": "STAIR DETAILS - T1&T2-ST01",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 155"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-AR-040203",
+   "title": "LIFT DETAILS - T1,T2 - LT -R1,2",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 166"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060001",
+   "title": "TYPICAL ARCHITECTURE DETAILS",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 205"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060002",
+   "title": "TYPICAL FLOOR BUILDUPS",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 206"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060003",
+   "title": "TYPICAL ROOF BUILDUPS",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 207"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060004",
+   "title": "TYPICAL ROOF DETAIL PART 1",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 208"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060005",
+   "title": "TYPICAL ROOF DETAIL PART 2",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 209"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060006",
+   "title": "TYPICAL ROOF DETAIL PART 3",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 210"
+  },
+  {
+   "id": "AHR-ACM-XXX-ZZ-DR-AR-060007",
+   "title": "TYPICAL ROOF DETAIL PART 4",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "XXX",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 211"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080401",
+   "title": "CURTAIN SYSTEM RESI TOWER-1 SCHEDULE-1 & DUPLICATED FOR TOWER-2 SHEET 1",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 272"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080402",
+   "title": "CURTAIN SYSTEM RESI TOWER-1 SCHEDULE-2 & DUPLICATED FOR TOWER-2 SHEET2",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 273"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080505",
+   "title": "TOWER1 @ GF TO RF - DOORS SCHEDULE 1 of 3",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 279"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080506",
+   "title": "TOWER1 @ GF TO RF - DOORS SCHEDULE 2 of 3",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 280"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080507",
+   "title": "TOWER1 @ GF TO RF - DOORS SCHEDULE 3 of 3",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 281"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080508",
+   "title": "TOWER2 @ GF TO LV03 - DOORS SCHEDULE 1 of 2",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 282"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080509",
+   "title": "TOWER2 @ GF TO LV03 - DOORS SCHEDULE 2 of 2",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 283"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-SH-AR-080552",
+   "title": "TOWER 1,2 RAILING SCHEDULE",
+   "disc": "Architecture",
+   "sub": "Architecture",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "02. ARCHITECTURE - AECOM row 293"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000000",
+   "title": "COVER SHEET",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 13"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000101",
+   "title": "DRAWING LIST",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 16"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000102",
+   "title": "GENERAL NOTES - SHEET 1",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 17"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000103",
+   "title": "GENERAL NOTES - SHEET 2",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 18"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000201",
+   "title": "STANDARD DETAILS - SHEET 1",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 19"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000202",
+   "title": "STANDARD DETAILS - SHEET 2",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 20"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000203",
+   "title": "STANDARD DETAILS - SHEET 3",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 21"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000204",
+   "title": "STANDARD DETAILS - SHEET 4",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 22"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000205",
+   "title": "STANDARD DETAILS - SHEET 5",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 23"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000206",
+   "title": "STANDARD DETAILS - SHEET 6",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 24"
+  },
+  {
+   "id": "AHR-ACM-XXX-XX-DR-SE-000207",
+   "title": "STANDARD DETAILS - SHEET 7",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "XXX",
+   "lvc": "XX",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 25"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-011401",
+   "title": "RESIDENCE TOWERS 1 & 2 - COLUMNS AND WALLS SETTING OUT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 34"
+  },
+  {
+   "id": "AHR-ACM-RT0-03-DR-SE-031601",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 03 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "03",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 61"
+  },
+  {
+   "id": "AHR-ACM-RT0-04-DR-SE-031602",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 04 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "04",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 62"
+  },
+  {
+   "id": "AHR-ACM-RT0-05-DR-SE-031603",
+   "title": "RESIDENCE TOWERS 1& 2 - LEVEL 05 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "05",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 63"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-031604",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVELS 06, 08, 10, 12, 14, 16 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 64"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-031605",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVELS 07, 09, 11, 13, 15 & 17 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 65"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-031606",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVELS 18, 20, 22, 24, 26 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 66"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-031607",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVELS 19 & 21 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 67"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-031608",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVELS 23, 25, 27 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 68"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-SE-031609",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 28 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 69"
+  },
+  {
+   "id": "AHR-ACM-RT0-29-DR-SE-031610",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 29 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "29",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 70"
+  },
+  {
+   "id": "AHR-ACM-RT0-30-DR-SE-031611",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 30 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "30",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 71"
+  },
+  {
+   "id": "AHR-ACM-RT0-31-DR-SE-031612",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 31 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "31",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 72"
+  },
+  {
+   "id": "AHR-ACM-RT0-32-DR-SE-031613",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 32 - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "32",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 73"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-SE-031614",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL ROOF - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 74"
+  },
+  {
+   "id": "AHR-ACM-RT0-TR-DR-SE-031615",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL TOP OF ROOF - GENERAL ARRANGEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "TR",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 75"
+  },
+  {
+   "id": "AHR-ACM-RT0-30-DR-SE-040050",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 30 - ADDITIONAL TOP AND BOTTOM REINFORCEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "30",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 93"
+  },
+  {
+   "id": "AHR-ACM-RT0-31-DR-SE-040052",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL 31 - ADDITIONAL TOP AND BOTTOM REINFORCEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "31",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 94"
+  },
+  {
+   "id": "AHR-ACM-RT0-TR-DR-SE-040054",
+   "title": "RESIDENCE TOWERS 1 & 2 - LEVEL TOP OF ROOF - ADDITIONAL TOP AND BOTTOM REINFORCEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "TR",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 95"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-040055",
+   "title": "RESIDENCE TOWERS 1 & 2 - TYPICAL LEVELS - DROPPED SLABS - ADDITIONAL REINFORCEMENT PLAN",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 96"
+  },
+  {
+   "id": "AHR-ACM-RT0-XX-DR-SE-050101",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING SCHEDULE",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "XX",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 106"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050102",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 1",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 107"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050103",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 2",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 108"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050104",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 3",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 109"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050105",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 4",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 110"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050106",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 5",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 111"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050107",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 6",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 112"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050108",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 7",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 113"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-SE-050109",
+   "title": "RESIDENCE TOWERS 1 & 2 - LOADING PLAN - SHEET 8",
+   "disc": "Structures",
+   "sub": "Structure",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "04. STRUCTURE row 114"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-ZZ-DR-HV-000003",
+   "title": "SYMBOLS, NOTES, LEGENDS AND ABBREVIATION",
+   "disc": "MEP",
+   "sub": "HVAC",
+   "fac": "ZZZ",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 15"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-HV-012100",
+   "title": "HVAC DUCTING LAYOUT LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) 2BR&3BR",
+   "disc": "MEP",
+   "sub": "HVAC",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 78"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-HV-012103",
+   "title": "HVAC DUCTING LAYOUT LEVEL 19 (FLOOR 21) 4BR",
+   "disc": "MEP",
+   "sub": "HVAC",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 81"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-HV-012107",
+   "title": "HVAC DUCTING LAYOUT LEVEL 28 (FLOOR 30) PENTHOUSE FIRST LEVEL",
+   "disc": "MEP",
+   "sub": "HVAC",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 85"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-HV-012112",
+   "title": "HVAC DUCTING LAYOUT ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "HVAC",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 90"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-HP-012200",
+   "title": "HVAC PIPING LAYOUT LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) 2BR&3BR",
+   "disc": "MEP",
+   "sub": "HVAC piping",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 121"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-HP-012203",
+   "title": "HVAC PIPING LAYOUT LEVEL 19 (FLOOR 21) 4BR",
+   "disc": "MEP",
+   "sub": "HVAC piping",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 124"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-HP-012207",
+   "title": "HVAC PIPING LAYOUT LEVEL 28 (FLOOR 30) PENTHOUSE FIRST LEVEL",
+   "disc": "MEP",
+   "sub": "HVAC piping",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 128"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-HP-012212",
+   "title": "HVAC PIPING LAYOUT ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "HVAC piping",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.01 RESI - MECHANICAL row 133"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-ZZ-DR-EA-000011",
+   "title": "GENERAL NOTES",
+   "disc": "MEP",
+   "sub": "Electrical",
+   "fac": "ZZZ",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 14"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-EL-012100",
+   "title": "LIGHTING LAYOUT LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Lighting",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 48"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-EL-012103",
+   "title": "LIGHTING LAYOUT LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Lighting",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 51"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-EL-012106",
+   "title": "LIGHTING LAYOUT LEVEL 28 (FLOOR 30) - PH",
+   "disc": "MEP",
+   "sub": "Lighting",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 54"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-EL-012111",
+   "title": "LIGHTING LAYOUT ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Lighting",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 59"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-EP-012200",
+   "title": "SMALL POWER LAYOUT LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Small power",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 87"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-EP-012203",
+   "title": "SMALL POWER LAYOUT LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Small power",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 90"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-EP-012206",
+   "title": "SMALL POWER LAYOUT LEVEL 28 (FLOOR 30) - PH",
+   "disc": "MEP",
+   "sub": "Small power",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 93"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-EP-012211",
+   "title": "SMALL POWER LAYOUT ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Small power",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 98"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-EC-012300",
+   "title": "CONTAINMENT LAYOUT LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Containment",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 124"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-EC-012303",
+   "title": "CONTAINMENT LAYOUT LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Containment",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 127"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-EC-012306",
+   "title": "CONTAINMENT LAYOUT LEVEL 28 (FLOOR 30) - PH",
+   "disc": "MEP",
+   "sub": "Containment",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 130"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-EC-012311",
+   "title": "CONTAINMENT LAYOUT ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Containment",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 135"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-EE-012400",
+   "title": "EARTHING AND LIGHTNING PROTECTION LAYOUT LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Earthing and lightning protection",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 159"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-EE-012403",
+   "title": "EARTHING AND LIGHTNING PROTECTION LAYOUT LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Earthing and lightning protection",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 162"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-EE-012406",
+   "title": "EARTHING AND LIGHTNING PROTECTION LAYOUT LEVEL 28 (FLOOR 30) - PH",
+   "disc": "MEP",
+   "sub": "Earthing and lightning protection",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 165"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-EE-012411",
+   "title": "EARTHING AND LIGHTNING PROTECTION LAYOUT ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Earthing and lightning protection",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.02 - RESI - ELECTRICAL row 170"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-ZZ-DR-MW-000003",
+   "title": "SYMBOLS, NOTES, LEGENDS & ABBREVIATION",
+   "disc": "MEP",
+   "sub": "Water supply",
+   "fac": "ZZZ",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -WATER SUPPLY row 14"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-MW-012300",
+   "title": "WATER SUPPLY LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Water supply",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -WATER SUPPLY row 61"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-MW-012303",
+   "title": "WATER SUPPLY LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Water supply",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -WATER SUPPLY row 64"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-MW-012306",
+   "title": "WATER SUPPLY LEVEL 28 (FLOOR 30) -PENTHOUSE FIRST LEVEL",
+   "disc": "MEP",
+   "sub": "Water supply",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -WATER SUPPLY row 67"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-MW-012311",
+   "title": "WATER SUPPLY ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Water supply",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -WATER SUPPLY row 72"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-ZZ-DR-DR-000002",
+   "title": "SYMBOLS, NOTES, LEGENDS & ABBREVIATION",
+   "disc": "MEP",
+   "sub": "Drainage",
+   "fac": "ZZZ",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-DRAINAGE row 14"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-DR-012200",
+   "title": "DRAINAGE LEVEL 06, 08, 10, 12, 14, 16 (FLOOR 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Drainage",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-DRAINAGE row 59"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-DR-012203",
+   "title": "DRAINAGE LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Drainage",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-DRAINAGE row 62"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-DR-012206",
+   "title": "DRAINAGE LEVEL 28 (FLOOR 30) - PENTHOUSE FIRST LEVEL",
+   "disc": "MEP",
+   "sub": "Drainage",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-DRAINAGE row 65"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-DR-012211",
+   "title": "DRAINAGE ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Drainage",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-DRAINAGE row 70"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-ZZ-DR-MF-000003",
+   "title": "SYMBOLS, NOTES, LEGENDS & ABBREVIATION",
+   "disc": "MEP",
+   "sub": "Fire protection",
+   "fac": "ZZZ",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-FIRE PROTECTION row 14"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-MF-050032",
+   "title": "FIRE PROTECTION PUMP ROOM LEVEL19",
+   "disc": "MEP",
+   "sub": "Fire protection",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-FIRE PROTECTION row 33"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-MF-012100",
+   "title": "FIRE PROTECTION LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Fire protection",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-FIRE PROTECTION row 56"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-MF-012103",
+   "title": "FIRE PROTECTION LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Fire protection",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-FIRE PROTECTION row 59"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-MF-012106",
+   "title": "FIRE PROTECTION LEVEL 28 (FLOOR 30) -PENTHOUSE FIRST LEVEL",
+   "disc": "MEP",
+   "sub": "Fire protection",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-FIRE PROTECTION row 62"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-MF-012111",
+   "title": "FIRE PROTECTION ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Fire protection",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 PHE-FIRE PROTECTION row 67"
+  },
+  {
+   "id": "AHR-ACM-ZZZ-ZZ-DR-MG-000003",
+   "title": "SYMBOLS, NOTES, LEGENDS & ABBREVIATION",
+   "disc": "MEP",
+   "sub": "Gas",
+   "fac": "ZZZ",
+   "lvc": "ZZ",
+   "gen": true,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -GAS row 14"
+  },
+  {
+   "id": "AHR-ACM-RT0-ZZ-DR-MG-012400",
+   "title": "GAS SUPPLY LEVEL 04, 06, 08, 10, 12, 14, 16 (FLOOR 05, 07, 09, 11, 14, 16, 18) - 2BR&3BR",
+   "disc": "MEP",
+   "sub": "Gas",
+   "fac": "RT0",
+   "lvc": "ZZ",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -GAS row 49"
+  },
+  {
+   "id": "AHR-ACM-RT0-19-DR-MG-012403",
+   "title": "GAS SUPPLY LEVEL 19 (FLOOR 21) - 4BR",
+   "disc": "MEP",
+   "sub": "Gas",
+   "fac": "RT0",
+   "lvc": "19",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -GAS row 52"
+  },
+  {
+   "id": "AHR-ACM-RT0-28-DR-MG-012406",
+   "title": "GAS SUPPLY LEVEL 28 (FLOOR 30) -PENTHOUSE FIRST LEVEL",
+   "disc": "MEP",
+   "sub": "Gas",
+   "fac": "RT0",
+   "lvc": "28",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -GAS row 55"
+  },
+  {
+   "id": "AHR-ACM-RT0-RF-DR-MG-012411",
+   "title": "GAS SUPPLY ROOF LEVEL",
+   "disc": "MEP",
+   "sub": "Gas",
+   "fac": "RT0",
+   "lvc": "RF",
+   "gen": false,
+   "iss": [
+    {
+     "m": "SD",
+     "rev": "S00",
+     "date": "2025-09-05",
+     "st": "APP"
+    },
+    {
+     "m": "DD",
+     "rev": "D00",
+     "date": "2025-12-25",
+     "st": "APP"
+    },
+    {
+     "m": "IFT",
+     "rev": "T00",
+     "date": "2026-04-24",
+     "st": "APP"
+    },
+    {
+     "m": "IFC",
+     "rev": "K00",
+     "date": "2026-11-30",
+     "st": "APP"
+    }
+   ],
+   "src": "05.04 - PHE -GAS row 60"
+  }
+ ]
+}

@@ -130,3 +130,62 @@ test('CSV export guards formulas and has one row per deliverable', async () => {
 });
 
 after(async () => { if (shared) await shared.close(); });
+
+// ---------- the AHR Residence Tower RT0 sample, loaded from data/dep-sample.json ----------
+const SAMPLE = JSON.parse(fs.readFileSync(new URL('../data/dep-sample.json', import.meta.url), 'utf8'));
+// independent hand-check: equal weights per deliverable, general sheets at 5%, I = issued / planned
+function expectDI(disc, date, gw = 0.05) {
+  let w = 0, e = 0;
+  SAMPLE.items.filter(x => !disc || x.disc === disc).forEach(x => {
+    const wt = x.gen ? gw : 1, made = x.iss.filter(i => i.date <= date).length;
+    w += wt; e += wt * (made ? made / x.iss.length : 0);
+  });
+  return e / w;
+}
+
+test('AHR RT0 sample: 30 to 50 deliverables each for Architecture, Structures and MEP', () => {
+  const n = d => SAMPLE.items.filter(x => x.disc === d).length;
+  for (const d of ['Architecture', 'Structures', 'MEP']) assert.ok(n(d) >= 30 && n(d) <= 50, `${d}: ${n(d)}`);
+  assert.equal(new Set(SAMPLE.items.map(x => x.id)).size, SAMPLE.items.length, 'no duplicate reference numbers');
+  assert.ok(SAMPLE.items.every(x => x.id.startsWith('AHR-') && x.iss.length && x.iss.every(i => i.st === 'APP' && i.date)));
+  assert.ok(SAMPLE.items.filter(x => x.gen).every(x => /COVER|LIST|DRAWING LIST|NOTES|LEGEND|SYMBOL|STANDARD DETAIL|TYPICAL/.test(x.title)));
+  assert.ok(SAMPLE.items.filter(x => !x.gen && x.disc !== 'Architecture').every(x => x.fac === 'RT0'));
+});
+
+test('AHR RT0 sample loads and its milestone figures match a hand check', async () => {
+  const a = await openApp(); const p = a.page;
+  await goPage(p, 'dep');
+  await p.click('[data-dp="regsample"]');
+  assert.equal(await p.evaluate(() => S.dep.items.length), SAMPLE.items.length);
+  const ms = SAMPLE.milestones.map(m => m.date);
+  const got = await p.evaluate(ms => {
+    const ru = (disc, at) => DEP.rollup(S.dep.items.filter(x => !disc || x.disc === disc).map(x => ({ x, r: DEP.calc(x, at), w: DEP.effW(x) })), 'mult');
+    return ms.map(at => ['Architecture', 'Structures', 'MEP', ''].map(d => { const u = ru(d, at); return [u.di, u.dep]; }));
+  }, ms);
+  ms.forEach((date, i) => ['Architecture', 'Structures', 'MEP', ''].forEach((d, j) => {
+    near(got[i][j][0], expectDI(d, date), `${d || 'all'} D x I at ${date}`);
+    near(got[i][j][1], 0, `${d || 'all'} DEP is 0 while M is not assessed`);
+  }));
+  near(got[3][3][0], 1, 'everything issued by IFC');
+  // a general sheet weighs 5% of a normal one; the setting changes it
+  const w = await p.evaluate(() => { const g = S.dep.items.find(x => x.gen), n = S.dep.items.find(x => !x.gen); return [DEP.effW(g), DEP.effW(n)]; });
+  assert.deepEqual(w, [0.05, 1]);
+  // with coordination accepted everywhere, DEP equals D x I
+  const dd = await p.evaluate(at => { S.dep.items.forEach(x => { x.m = { st: 'acc', ref: 'R1', note: '' }; });
+    const u = DEP.rollup(S.dep.items.map(x => ({ x, r: DEP.calc(x, at), w: DEP.effW(x) })), 'mult'); return [u.dep, u.di]; }, ms[1]);
+  near(dd[0], dd[1], 'DEP = D x I when M = 1'); near(dd[1], expectDI('', ms[1]), 'D x I at DD');
+  // the page draws the milestone table, a register deliverable's trace and the as-at choice
+  await p.evaluate(() => DEP.render());
+  assert.ok(await p.isVisible('#pg-dep h3:has-text("Progress by milestone")'));
+  await p.selectOption('[data-dp="asat"]', ms[0]);
+  assert.equal(await p.evaluate(() => S.dep.asAt), ms[0]);
+  await p.click('#pg-dep tr.dp-row >> nth=0');
+  assert.ok(await p.isVisible('#pg-dep h4:has-text("planned issue")'));
+  // loading twice adds nothing; remove takes the sample out again
+  await p.evaluate(() => DEP.loadRegSample());
+  assert.equal(await p.evaluate(() => S.dep.items.length), SAMPLE.items.length);
+  await p.click('[data-dp="rmsample"]'); await p.click('[data-dp="rmsample"]');
+  assert.equal(await p.evaluate(() => S.dep.items.length), 0);
+  assert.deepEqual(a.errors, []);
+  await a.close();
+});
