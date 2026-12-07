@@ -2920,7 +2920,7 @@ body.focusmode::after{inset:80px 0 0!important;left:var(--isbw)!important}
   </section>
   <section class="pg" id="pg-assets"></section>
   <section class="pg" id="pg-prog"></section>
-  <section class="pg" id="pg-brief"><details class="v128-release"><summary>Release notes · @@VERSION@@ · built @@BUILT@@</summary><ul><li><b>@@VERSION@@ (development line, not live):</b> Design earned progress can load a real sample: 135 deliverables for Residence Tower RT0 from the AHR drawing register (Architecture 48, Structures 40, MEP 47), each issue taken as accepted. Register deliverables earn I from their planned SD, DD, IFT and IFC issues; general notes, legends and typical details count at 5% (a setting); a Progress as at date and a Progress by milestone table show D × I and DEP at each milestone.</li><li><b>v135.0 (development line):</b> New Design earned progress page for the DEP pilot: deliverables linked to interfaces, D × I × M per deliverable with a full calculation trace, a weighted roll-up, an exception queue, provisional settings, sample deliverables and CSV export.</li><li><b>v134:</b> Administrators see an Admin button in the toolbar, next to Reset, which opens the admin page (approved users, administrators and the sign-in log). Other users do not see it, and the admin page still checks every request on the server.</li><li><b>v133:</b> Open shows what the file contains before anything changes; the project in the browser is kept, and Restore previous brings it back. A file that fails to open or draw leaves the current project untouched.</li><li><b>v133:</b> A stored project that cannot be loaded is set aside and can be downloaded; ENGAGE still starts.</li><li><b>v133:</b> Text from project files is always shown as text, links open only when they are plain http(s) addresses, and a Content-Security-Policy stops anything else from running.</li><li><b>v133:</b> Every CSV export neutralises text that a spreadsheet would run as a formula.</li><li><b>v133:</b> Response import previews each row; imported responses arrive as Received with the text exactly as written, and reviewed items change only when ticked.</li><li><b>v133:</b> After a brief is frozen, every change to reviewed content asks for a reason and an authoriser and is listed on the Change flags page.</li><li><b>v133:</b> Request packs and brief issues keep a copy of what was issued and print from it; older ones are labelled as legacy records.</li><li><b>v133:</b> The Brief PDF prints every requirement, continuing long tables onto further pages.</li><li><b>v133:</b> A mixed-use asset carries the brief template of each of its uses.</li><li><b>v133:</b> Notices appear when browser storage is full or another tab changes the project.</li><li><b>v133:</b> One version constant, set in the VERSION file at build time.</li><li><b>v132 correction verification marker:</b> Height-aware request-pack pagination, bottom-anchored issued-record footnotes, normal-mode outer scrolling and one focused-pane scroller rebuilt from the actual v132 baseline · 17 Nov 2026 11:54 GST.</li><li><b>v132 issued request-pack PDF:</b> Rebuilt the Project Brief request-pack PDF as a static issued record aligned to the Power Apps response portal visual hierarchy. It now includes the ENGAGE header, request-pack reference, project and asset/group, addressee, issue and response dates, reference/status details and compact Project, Assets, Requested by, Respond by and Requirements cards.</li><li><b>Asset and Brief-section grouping:</b> Requirements are ordered first by asset and then by Brief section. Every requirement shows Brief ID above the item title, the full question, Typical input, Complete by S1/S2, and fixed Response / requirement and Supporting reference instructions.</li><li><b>Static record boundary:</b> Portal navigation, progress-entry indicators, editable fields, response-position choices, Save draft, Review responses and Submit responses are deliberately excluded from the PDF. The issued-record footer confirms that responses are submitted separately and remain subject to design-team review before controlled-brief incorporation.</li><li><b>Portal preserved:</b> The local Power Apps response layout preview and its v130 Previous/Next navigation correction remain unchanged.</li><li><b>v130 and earlier functionality retained:</b> Request-pack actions, focus modes, Scope toggle, Brief Issue navigation, manual CSV export/import, proposals, normal ENGAGE navigation and Save/Open/browser-reopen persistence remain in place.</li></ul></details><iframe id="briefFrame" class="v128-brief-frame" title="Project brief"></iframe></section>
+  <section class="pg" id="pg-brief"><details class="v128-release"><summary>Release notes · @@VERSION@@ · built @@BUILT@@</summary><ul><li><b>@@VERSION@@ (development line, not live):</b> Design earned progress can load a real sample: 135 deliverables for Residence Tower RT0 from the AHR drawing register (Architecture 48, Structures 40, MEP 47), each issue loaded as accepted. Register deliverables are assessed stage by stage, 0–100% within SD, DD, IFT and IFC. Coordination is entered once per stage and discipline: before Stage 3A, sign-off of the architectural layouts; from 3A, a clash report summary (open material and minor issues). Submissions can be set in bulk per stage and discipline. General notes, legends and typical details count at 5% (a setting).</li><li><b>v135.0 (development line):</b> New Design earned progress page for the DEP pilot: deliverables linked to interfaces, D × I × M per deliverable with a full calculation trace, a weighted roll-up, an exception queue, provisional settings, sample deliverables and CSV export.</li><li><b>v134:</b> Administrators see an Admin button in the toolbar, next to Reset, which opens the admin page (approved users, administrators and the sign-in log). Other users do not see it, and the admin page still checks every request on the server.</li><li><b>v133:</b> Open shows what the file contains before anything changes; the project in the browser is kept, and Restore previous brings it back. A file that fails to open or draw leaves the current project untouched.</li><li><b>v133:</b> A stored project that cannot be loaded is set aside and can be downloaded; ENGAGE still starts.</li><li><b>v133:</b> Text from project files is always shown as text, links open only when they are plain http(s) addresses, and a Content-Security-Policy stops anything else from running.</li><li><b>v133:</b> Every CSV export neutralises text that a spreadsheet would run as a formula.</li><li><b>v133:</b> Response import previews each row; imported responses arrive as Received with the text exactly as written, and reviewed items change only when ticked.</li><li><b>v133:</b> After a brief is frozen, every change to reviewed content asks for a reason and an authoriser and is listed on the Change flags page.</li><li><b>v133:</b> Request packs and brief issues keep a copy of what was issued and print from it; older ones are labelled as legacy records.</li><li><b>v133:</b> The Brief PDF prints every requirement, continuing long tables onto further pages.</li><li><b>v133:</b> A mixed-use asset carries the brief template of each of its uses.</li><li><b>v133:</b> Notices appear when browser storage is full or another tab changes the project.</li><li><b>v133:</b> One version constant, set in the VERSION file at build time.</li><li><b>v132 correction verification marker:</b> Height-aware request-pack pagination, bottom-anchored issued-record footnotes, normal-mode outer scrolling and one focused-pane scroller rebuilt from the actual v132 baseline · 17 Nov 2026 11:54 GST.</li><li><b>v132 issued request-pack PDF:</b> Rebuilt the Project Brief request-pack PDF as a static issued record aligned to the Power Apps response portal visual hierarchy. It now includes the ENGAGE header, request-pack reference, project and asset/group, addressee, issue and response dates, reference/status details and compact Project, Assets, Requested by, Respond by and Requirements cards.</li><li><b>Asset and Brief-section grouping:</b> Requirements are ordered first by asset and then by Brief section. Every requirement shows Brief ID above the item title, the full question, Typical input, Complete by S1/S2, and fixed Response / requirement and Supporting reference instructions.</li><li><b>Static record boundary:</b> Portal navigation, progress-entry indicators, editable fields, response-position choices, Save draft, Review responses and Submit responses are deliberately excluded from the PDF. The issued-record footer confirms that responses are submitted separately and remain subject to design-team review before controlled-brief incorporation.</li><li><b>Portal preserved:</b> The local Power Apps response layout preview and its v130 Previous/Next navigation correction remain unchanged.</li><li><b>v130 and earlier functionality retained:</b> Request-pack actions, focus modes, Scope toggle, Brief Issue navigation, manual CSV export/import, proposals, normal ENGAGE navigation and Save/Open/browser-reopen persistence remain in place.</li></ul></details><iframe id="briefFrame" class="v128-brief-frame" title="Project brief"></iframe></section>
   <script>window.renderBriefPage=window.renderBriefPage||function(){};</script>
   <section class="pg" id="pg-sa"></section>
   <section class="pg" id="pg-crs"></section>
@@ -11497,23 +11497,28 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
       interface entries linked to the deliverable (interface x asset x level), counting only interfaces whose
       Complete by stage is at or before the deliverable's stage. N/A entries are excluded.
    M  model coordination factor, entered by hand from a provisional scale.
-   Register deliverables (loaded from a drawing register / MIDP, e.g. the AHR RT0 sample) have no interface
-   links; their I is read from their planned stage issues instead, with the same credits: each planned issue
-   (SD, DD, IFT, IFC) issued by the "as at" date earns 1.0 when accepted or the submission credit when only
-   submitted, over all planned issues. D = 1 once the sheet has a document number and has been issued.
-   General sheets (notes, legends, cover sheets, lists, typical / standard details) carry a reduced weight
-   (setting gw, 5% by default).
+   Register deliverables (loaded from a drawing register / MIDP, e.g. the AHR RT0 sample) are assessed STAGE
+   BY STAGE: at each register stage (SD, DD, IFT, IFC) a deliverable planned at that stage scores 0-100%
+   within the stage. D = 1 once issued at the stage; I = the credit of its stage submission (accepted 1.0,
+   submitted 0.8); M = the coordination evidence for its discipline at that stage, set in bulk per stage and
+   discipline. Before ENGAGE Stage 3A (setting smap maps register stages to ENGAGE stages) coordination is
+   each discipline's sign-off of the architectural layouts (architecture earns the share of disciplines that
+   signed off); from 3A it is a clash report summary per discipline (no report 0, open material issues
+   "material", open minor issues only "minor", clear "accepted", using the M scale). A discipline without
+   models can use sign-off at any stage. General sheets carry a reduced weight (setting gw, 5%).
    The roll-up weights each deliverable once by its weight; deliverables that cannot be assessed are left out
    and listed. All provisional values are settings in S.dep.cfg. Data lives in S.dep; nothing else in the
    project is changed by this page. */
 (function(){
-  const DEP_DEF_CFG=()=>({sub:0.8,awc:0.8,gw:0.05,method:"mult",m:{"":0,iss:0.5,minor:0.8,acc:1,na:1}});
+  const DEP_DEF_CFG=()=>({sub:0.8,awc:0.8,gw:0.05,method:"mult",smap:Object.assign({},MS_ENG),m:{"":0,iss:0.5,minor:0.8,acc:1,na:1}});
   const DEP_SAMPLE=/*@@DATA dep-sample.json@@*/;
   const MS_ORDER=["SD","DD","IFT","IFC"];
+  const MS_ENG={SD:"S2",DD:"S3A",IFT:"S4A",IFC:"S4B"};
+  const CO_DEF=()=>({method:"",signed:false,ref:"",date:"",mat:0,min:0});
   const M_ST=[["","Not checked"],["iss","Checked – material issues remain"],["minor","Coordinated – minor accepted issues remain"],["acc","Coordination accepted"],["na","Not applicable"]];
   const M_N=Object.fromEntries(M_ST);
   const DEF_DISC=["Architecture","Structures","MEP"];
-  const UI={sel:null,cfg:false,pick:false,q:"",due:true,disc:""};
+  const UI={sel:null,cfg:false,pick:false,q:"",due:true,disc:"",about:false};
   const num=(v,d)=>{const x=parseFloat(v);return isFinite(x)?x:d};
   const clamp01=x=>Math.max(0,Math.min(1,x));
 
@@ -11544,25 +11549,52 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
     d.disc=Array.isArray(d.disc)&&d.disc.length?d.disc.map(String):DEF_DISC.slice();
     const c=Object.assign(DEP_DEF_CFG(),d.cfg||{}); c.m=Object.assign(DEP_DEF_CFG().m,(d.cfg&&d.cfg.m)||{});
     c.sub=clamp01(num(c.sub,0.8)); c.awc=clamp01(num(c.awc,0.8)); c.gw=clamp01(num(c.gw,0.05));
-    d.asAt=/^\d{4}-\d{2}-\d{2}$/.test(d.asAt||"")?d.asAt:"";
+    c.smap=Object.assign({},MS_ENG,(d.cfg&&d.cfg.smap)||{}); MS_ORDER.forEach(k=>{ if(!STAGES.includes(c.smap[k]))c.smap[k]=MS_ENG[k] });
+    d.stg=MS_ORDER.includes(d.stg)?d.stg:"";
+    d.coord=(d.coord&&typeof d.coord==="object"&&!Array.isArray(d.coord))?d.coord:{};
+    Object.keys(d.coord).forEach(k=>{ const o=Object.assign(CO_DEF(),d.coord[k]||{}); o.method=["signoff","clash"].includes(o.method)?o.method:""; o.signed=!!o.signed; o.ref=String(o.ref||""); o.date=String(o.date||""); o.mat=Math.max(0,Math.round(num(o.mat,0))); o.min=Math.max(0,Math.round(num(o.min,0))); d.coord[k]=o });
     d.samples=(d.samples&&typeof d.samples==="object"&&!Array.isArray(d.samples))?d.samples:{}; c.method=c.method==="ceil"?"ceil":"mult"; Object.keys(c.m).forEach(k=>c.m[k]=clamp01(num(c.m[k],0))); d.cfg=c;
     d.items.forEach(x=>{ x.uid=x.uid||uid(); x.id=String(x.id||""); x.title=String(x.title||""); x.disc=String(x.disc||"");
       x.lv=Array.isArray(x.lv)?x.lv.map(String):[]; x.links=Array.isArray(x.links)?x.links.filter(i=>BYID[i]):[];
       x.w=Math.max(0,num(x.w,1)); x.stage=STAGES.includes(x.stage)?x.stage:""; x.m=Object.assign({st:"",ref:"",note:""},x.m||{}); if(!(x.m.st in M_N))x.m.st="";
       ["owner","due","docNo","rev","suit","aid","sub","fac","lvc","src","set"].forEach(k=>x[k]=String(x[k]||""));
-      x.gen=!!x.gen; x.iss=Array.isArray(x.iss)?x.iss.filter(i=>i&&MS_ORDER.includes(i.m)).map(i=>({m:i.m,rev:String(i.rev||""),date:/^\d{4}-\d{2}-\d{2}$/.test(i.date||"")?i.date:"",st:["SUB","AWC","APP","CLS"].includes(i.st)?i.st:"APP"})):[] });
+      x.gen=!!x.gen; x.iss=Array.isArray(x.iss)?x.iss.filter(i=>i&&MS_ORDER.includes(i.m)).map(i=>({m:i.m,rev:String(i.rev||""),date:/^\d{4}-\d{2}-\d{2}$/.test(i.date||"")?i.date:"",st:["","SUB","AWC","APP","CLS"].includes(i.st)?i.st:"APP"})):[] });
     S.dep=d; return d;
   }
   const D=()=>S.dep&&S.dep.v===1?S.dep:norm();
   const assetOf=x=>S.assets.find(a=>a.id===x.aid);
   const stageOf=x=>x.stage||(x.aid?assetStage(x.aid):S.stage);
   const isReg=x=>Array.isArray(x.iss)&&x.iss.length>0&&!x.links.length;
-  const today=()=>{const t=new Date();return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-  const asAtOf=()=>D().asAt||today();
   const effW=x=>x.w*(x.gen?D().cfg.gw:1);
-  /* a register deliverable's planned issues as they stand on date "at": issued ones carry their status, later ones earn nothing yet */
-  const issuesAt=(x,at)=>x.iss.map(i=>({i,s:i.date&&i.date<=at?i.st:"",due:true}));
-  const lastIssue=(x,at)=>{const L=x.iss.filter(i=>i.date&&i.date<=at);return L[L.length-1]||null};
+  const isArch=dn=>/^arch/i.test(dn||"");
+  /* register stages in use (from the loaded samples and the deliverables), in order, with their dates */
+  function regStages(){ const d=D(), out=[];
+    MS_ORDER.forEach(k=>{ let m=null; Object.values(d.samples).forEach(sm=>(sm.ms||[]).forEach(x=>{ if(x.m===k&&!m)m=x }));
+      if(m||d.items.some(x=>isReg(x)&&x.iss.some(i=>i.m===k)))out.push({m:k,label:m&&m.label||k,date:m&&m.date||""}) });
+    return out }
+  const curStage=()=>{ const L=regStages(), d=D(); return L.some(m=>m.m===d.stg)?d.stg:(L.length?L[L.length-1].m:"SD") };
+  const engOf=st=>D().cfg.smap[st]||MS_ENG[st]||"S2";
+  const early=st=>sIdx(engOf(st))<sIdx("S3A");
+  const coKey=(st,dn)=>st+"|"+dn;
+  const coRec=(st,dn)=>D().coord[coKey(st,dn)]||CO_DEF();
+  const coSet=(st,dn)=>{ const d=D(), k=coKey(st,dn); if(!d.coord[k])d.coord[k]=CO_DEF(); return d.coord[k] };
+  const methodOf=(st,dn)=>{ const o=coRec(st,dn); return o.method||(early(st)?"signoff":"clash") };
+  /* disciplines with register deliverables planned at a stage */
+  const discAt=st=>[...new Set(D().items.filter(x=>isReg(x)&&x.iss.some(i=>i.m===st)).map(x=>x.disc||"(no discipline)"))];
+  /* coordination factor M for a discipline at a register stage, with the reason */
+  function coordM(st,dn){
+    const cfg=D().cfg, o=coRec(st,dn), meth=methodOf(st,dn);
+    if(meth==="signoff"){
+      if(isArch(dn)){ const others=discAt(st).filter(x=>!isArch(x)&&methodOf(st,x)==="signoff");
+        if(!others.length)return {M:cfg.m.acc,meth,why:"no other discipline signs off at this stage",lab:"accepted"};
+        const n=others.filter(x=>coRec(st,x).signed).length;
+        return {M:n/others.length,meth,why:`${n} of ${others.length} disciplines signed off the architectural layouts`,lab:`${n}/${others.length} signed off`} }
+      return o.signed?{M:1,meth,why:`signed off the architectural layouts${o.ref?" ("+o.ref+")":""}`,lab:"signed off"}:{M:0,meth,why:"has not signed off the architectural layouts",lab:"not signed off"} }
+    if(!o.ref.trim())return {M:cfg.m[""],meth,why:"no clash report recorded",lab:"no report"};
+    if(o.mat>0)return {M:cfg.m.iss,meth,why:`clash report ${o.ref}: ${o.mat} open material issue${o.mat===1?"":"s"}`,lab:"material issues"};
+    if(o.min>0)return {M:cfg.m.minor,meth,why:`clash report ${o.ref}: ${o.min} open minor issue${o.min===1?"":"s"} only`,lab:"minor issues"};
+    return {M:cfg.m.acc,meth,why:`clash report ${o.ref}: no open issues`,lab:"clear"};
+  }
   const exists=x=>!!(x.docNo.trim()&&x.suit);
   function mOf(x){ const c=D().cfg; if(x.m.st==="na"&&!x.m.note.trim())return 0; return c.m[x.m.st]??0 }
   /* level names available on an asset, across its components, in order */
@@ -11581,14 +11613,15 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
         out.push({r,c,key,s,due,cr:due?credit(s,cfg):undefined,naWhy:why,ev:hasEv(a,r.id,c.key),flag:!!a.flags[key]}) }) });
     return {out,linkNotes,a,st};
   }
-  function calc(x,at){
-    if(isReg(x)){ at=at||asAtOf(); const iss=issuesAt(x,at), ex=[];
-      const r=core({D:!!(x.docNo.trim()&&lastIssue(x,at)),statuses:iss.map(e=>e.s),M:mOf(x),cfg:D().cfg});
-      if(x.m.st==="na"&&!x.m.note.trim())ex.push("Coordination marked N/A without a reason (M taken as 0)");
-      if(x.m.st&&x.m.st!=="na"&&!x.m.ref.trim())ex.push("Coordination status has no review reference");
+  /* calc(x, st): st is a register stage (SD/DD/IFT/IFC) for register deliverables, ignored otherwise */
+  function calc(x,st){
+    if(isReg(x)){ st=st||curStage(); const i=x.iss.find(y=>y.m===st), E={out:[],linkNotes:[],a:null,st};
+      if(!i)return {reg:true,na:true,stage:st,assessable:false,D:0,M:0,I:null,dep:null,ceil:null,napp:0,nsub:0,nawc:0,nacc:0,nna:0,earned:0,E,counted:[],ex:[],notDue:0};
+      const cm=coordM(st,x.disc||"(no discipline)"), ex=[];
+      const r=core({D:!!(x.docNo.trim()&&i.st),statuses:[i.st],M:cm.M,cfg:D().cfg});
       if(!x.docNo.trim())ex.push("No document number");
       if(x.id.trim()&&D().items.filter(y=>y.id.trim().toLowerCase()===x.id.trim().toLowerCase()).length>1)ex.push(`Deliverable ID ${x.id} is used more than once`);
-      return Object.assign(r,{reg:true,at,iss,E:{out:[],linkNotes:[],a:assetOf(x),st:stageOf(x)},counted:iss,ex,notDue:0,last:lastIssue(x,at)});
+      return Object.assign(r,{reg:true,stage:st,iss:i,cm,E,counted:[i],ex,notDue:0});
     }
     const E=entries(x), counted=E.out.filter(e=>e.due);
     const r=core({D:exists(x),statuses:counted.map(e=>e.s),M:mOf(x),cfg:D().cfg});
@@ -11649,7 +11682,7 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
       if(x.disc&&!d.disc.includes(x.disc))d.disc.push(x.disc); d.items.push(x); n++ });
     d.samples[key]={name:P.name,source:P.source,project:P.project,facility:P.facility,accepted:!!P.accepted,ms:P.milestones||[],rules:P.rules||{},notes:P.notes||[],loaded:Date.now()};
     logIt(null,`${P.name}: ${n} deliverables loaded from ${P.source}${skip?` (${skip} already in the project)`:""}`); UI.sel=null; save(); render();
-    alert0(n?`${n} deliverables loaded from the ${P.project} register (${P.facility}).${skip?` ${skip} were already here.`:""} Every issue is taken as accepted; model coordination (M) is not yet assessed.`:"These deliverables are already in this project.");
+    alert0(n?`${n} deliverables loaded from the ${P.project} register (${P.facility}).${skip?` ${skip} were already here.`:""} Every issue is taken as accepted; record coordination for each stage and discipline to earn DEP.`:"These deliverables are already in this project.");
   }
   let rmArm=0;
   function removeRegSample(key,btn){
@@ -11657,43 +11690,43 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
     rmArm=0; const d=D(), n=d.items.filter(x=>x.set===key).length; d.items=d.items.filter(x=>x.set!==key); delete d.samples[key];
     logIt(null,`Sample ${key} removed (${n} deliverables)`); UI.sel=null; save(); render();
   }
-  /* the milestone dates the page can report at: the loaded samples' milestones, in date order */
-  function milestones(){ const out=[]; Object.values(D().samples).forEach(s=>(s.ms||[]).forEach(m=>{ if(m.date&&!out.some(o=>o.date===m.date))out.push({m:m.m,label:m.label||m.m,date:m.date}) })); return out.sort((a,b)=>a.date<b.date?-1:1) }
 
   /* ---------- page ---------- */
   const el=()=>document.getElementById("pg-dep");
   const opt=(L,v)=>L.map(o=>{const [k,l]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}" ${String(k)===String(v)?"selected":""}>${esc(l)}</option>`}).join("");
   const chip=(s,cr,due)=>{ if(!due)return `<span class="dp-chip x">not due</span>`; if(cr===null)return `<span class="dp-chip x">excluded</span>`; return `<span class="dp-chip ${cr>=1?"acc":cr>0?"sub":"zero"}">${f2(cr)}</span>` };
   function render(){
-    const host=el(); if(!host)return; const d=D(), cfg=d.cfg;
-    const rows=d.items.map(x=>({x,r:calc(x),w:effW(x)}));
-    if(UI.sel&&!d.items.some(x=>x.uid===UI.sel))UI.sel=null;
-    const ru=rollup(rows,cfg.method), nEx=rows.reduce((n,y)=>n+y.r.ex.length,0);
-    const mname=cfg.method==="ceil"?"coordination ceiling D × min(I, M)":"multiplication D × I × M";
-    let h=`<p class="dp-desc"><b>Design earned progress</b><span class="dp-dev">Development line · pilot</span><br>Each deliverable earns progress from its linked interface decisions: nothing before formal submission, ${f2(cfg.sub)} on submission and 1.0 on approval, multiplied by whether the deliverable exists (D) and its model coordination factor (M). The figures read the Interface matrix as it stands; this page never changes interface statuses.</p>`;
-    const nReg=rows.filter(y=>y.r.reg).length, MS=milestones(), at=asAtOf();
-    if(nReg)h+=`<p class="dp-desc">${Object.values(d.samples).map(s=>`<b>${esc(s.name)}</b> from <i>${esc(s.source)}</i>. `).join("")}Register deliverables have no interface links: their I is the share of their planned stage issues (SD, DD, IFT, IFC) made by the <b>as at</b> date${Object.values(d.samples).some(s=>s.accepted)?", with every issue taken as accepted":""}. General sheets (notes, legends, cover sheets, lists and typical or standard details) count at ${f2(cfg.gw*100)}% of a normal deliverable's weight. ${rows.some(y=>y.r.reg&&!y.x.m.st)?`<b>Model coordination (M) has not been assessed</b>, so DEP stays at 0 until it is; <b>Before coordination (D × I)</b> shows the issue progress on its own.`:""}</p>`;
-    h+=`<div class="dp-kpis"><div class="dp-kpi"><b>${pct(ru.head)}</b><span>Overall DEP · ${cfg.method==="ceil"?"ceiling":"multiplication"}</span></div><div class="dp-kpi"><b>${pct(ru.di)}</b><span>Before coordination (D × I)</span></div><div class="dp-kpi"><b>${pct(cfg.method==="ceil"?ru.dep:ru.ceil)}</b><span>For comparison · ${cfg.method==="ceil"?"multiplication":"ceiling"}</span></div><div class="dp-kpi"><b>${rows.length}</b><span>Deliverables · ${ru.n} assessable</span></div><div class="dp-kpi"><b>${nf(ru.w)}</b><span>Total weight assessed</span></div><div class="dp-kpi"><b class="${nEx?"dp-ex":""}">${nEx}</b><span>Exceptions to review</span></div></div>`;
-    h+=`<div class="dp-bar"><button class="btn sm dp-pri" data-dp="add">＋ Add deliverable</button><button class="btn sm" data-dp="samples" title="Adds Architectural, Structural and MEP general arrangements for ground, typical and roof levels on the first asset">Add sample deliverables</button>${regSample()?(d.samples[regSample().key]?`<button class="btn sm" data-dp="rmsample" data-k="${esc(regSample().key)}" title="Removes the ${esc(regSample().name)} deliverables from this project">Remove ${esc(regSample().project)} ${esc(regSample().facility)} sample</button>`:`<button class="btn sm" data-dp="regsample" title="${esc(regSample().items.length)} deliverables from ${esc(regSample().source)}">Load ${esc(regSample().project)} ${esc(regSample().facility)} sample (${regSample().items.length})</button>`):""}<button class="btn sm" data-dp="csv">Export CSV</button><span class="sp"></span><label class="sm" style="display:flex;gap:6px;align-items:center">Progress as at <select data-dp="asat">${opt([["","Today ("+fmtD(today())+")"]].concat(MS.map(m=>[m.date,`${m.label} · ${fmtD(m.date)}`])).concat(d.asAt&&!MS.some(m=>m.date===d.asAt)?[[d.asAt,fmtD(d.asAt)]]:[]).concat([["custom","Other date…"]]),d.asAt)}</select>${UI.custom?`<input type="date" data-dp="asatd" value="${esc(d.asAt)}" style="font:inherit;padding:2px 4px">`:""}</label><button class="btn sm" data-dp="cfg">${UI.cfg?"Hide":"Show"} settings and assumptions</button></div>`;
+    const host=el(); if(!host)return; const d=D(), cfg=d.cfg, st=curStage();
+    const all=d.items.map(x=>({x,r:calc(x,st),w:effW(x)})), rows=all.filter(y=>!y.r.na);
+    if(UI.sel&&!rows.some(y=>y.x.uid===UI.sel))UI.sel=null;
+    const nReg=d.items.filter(isReg).length, regRows=rows.filter(y=>y.r.reg), RS=regStages();
+    const ru=rollup(nReg?regRows:rows,cfg.method), nEx=rows.reduce((n,y)=>n+y.r.ex.length,0);
+    let h=`<p class="dp-desc"><b>Design earned progress</b><span class="dp-dev">Development line · pilot</span><br>${nReg
+      ?`Each deliverable is assessed <b>within each stage</b>, from 0 to 100%: issued at the stage (D), its submission accepted (1.0) or only submitted (${f2(cfg.sub)}) (I), and the coordination evidence for its discipline at that stage (M). Before Stage 3A coordination is each discipline's <b>sign-off of the architectural layouts</b>; from Stage 3A it is a <b>clash report</b> summary per discipline. Both are entered once per stage and discipline below.`
+      :`Each deliverable earns progress from its linked interface decisions: nothing before formal submission, ${f2(cfg.sub)} on submission and 1.0 on approval, multiplied by whether the deliverable exists (D) and its model coordination factor (M). The figures read the Interface matrix as it stands; this page never changes interface statuses.`}</p>`;
+    const sm=RS.find(m=>m.m===st);
+    h+=`<div class="dp-kpis"><div class="dp-kpi"><b>${pct(ru.head)}</b><span>${nReg?`DEP at ${esc(sm?sm.label:st)}`:"Overall DEP"} · ${cfg.method==="ceil"?"ceiling":"multiplication"}</span></div><div class="dp-kpi"><b>${pct(ru.di)}</b><span>Before coordination (D × I)</span></div>${nReg?`<div class="dp-kpi"><b>${regRows.length}</b><span>Deliverables at this stage · of ${nReg}</span></div><div class="dp-kpi"><b>${esc(engOf(st))}</b><span>ENGAGE stage · ${early(st)?"sign-off":"clash reports"}</span></div>`:`<div class="dp-kpi"><b>${pct(cfg.method==="ceil"?ru.dep:ru.ceil)}</b><span>For comparison · ${cfg.method==="ceil"?"multiplication":"ceiling"}</span></div><div class="dp-kpi"><b>${rows.length}</b><span>Deliverables · ${ru.n} assessable</span></div>`}<div class="dp-kpi"><b class="${nEx?"dp-ex":""}">${nEx}</b><span>Exceptions to review</span></div></div>`;
+    h+=`<div class="dp-bar"><button class="btn sm dp-pri" data-dp="add">＋ Add deliverable</button><button class="btn sm" data-dp="samples" title="Adds Architectural, Structural and MEP general arrangements for ground, typical and roof levels on the first asset">Add sample deliverables</button>${regSample()?(d.samples[regSample().key]?`<button class="btn sm" data-dp="rmsample" data-k="${esc(regSample().key)}" title="Removes the ${esc(regSample().name)} deliverables from this project">Remove ${esc(regSample().project)} ${esc(regSample().facility)} sample</button>`:`<button class="btn sm" data-dp="regsample" title="${esc(regSample().items.length)} deliverables from ${esc(regSample().source)}">Load ${esc(regSample().project)} ${esc(regSample().facility)} sample (${regSample().items.length})</button>`):""}<button class="btn sm" data-dp="csv">Export CSV</button><span class="sp"></span>${nReg?`<label class="sm" style="display:flex;gap:6px;align-items:center">Stage <select data-dp="stg">${opt(RS.map(m=>[m.m,`${m.label}${m.date?" · "+fmtD(m.date):""} (${engOf(m.m)})`]),st)}</select></label>`:""}<button class="btn sm" data-dp="cfg">${UI.cfg?"Hide":"Show"} settings and assumptions</button></div>`;
     if(UI.cfg)h+=cfgCard(d);
-    if(nReg&&MS.length)h+=msHtml(d,cfg);
+    if(nReg){ h+=stageMatrixHtml(d,cfg,RS); h+=coordHtml(d,cfg,st,sm) }
     const ds=[...new Set(rows.map(y=>y.x.disc).filter(Boolean))], shown=UI.disc?rows.filter(y=>y.x.disc===UI.disc):rows;
-    h+=`<div class="dp-card"><div class="dp-bar" style="margin:0 0 8px"><h3 style="margin:0">Deliverables</h3>${ds.length>1?`<select data-dp="disc" style="font:inherit;font-size:12px;padding:2px 4px">${opt([["","All disciplines ("+rows.length+")"]].concat(ds.map(x=>[x,`${x} (${rows.filter(y=>y.x.disc===x).length})`])),UI.disc)}</select>`:""}<span class="sp"></span>${nReg?`<span class="mut sm">As at ${esc(fmtD(at))}</span>`:""}</div>${rows.length?tableHtml(shown):`<p class="mut">No deliverables yet. Use <b>Add sample deliverables</b> to start with nine general arrangement layouts, or <b>Add deliverable</b>.</p>`}
+    h+=`<div class="dp-card"><div class="dp-bar" style="margin:0 0 8px"><h3 style="margin:0">Deliverables${nReg?` at ${esc(sm?sm.label:st)}`:""}</h3>${ds.length>1?`<select data-dp="disc" style="font:inherit;font-size:12px;padding:2px 4px">${opt([["","All disciplines ("+rows.length+")"]].concat(ds.map(x=>[x,`${x} (${rows.filter(y=>y.x.disc===x).length})`])),UI.disc)}</select>`:""}<span class="sp"></span>${nReg&&all.length>rows.length?`<span class="mut sm">${all.length-rows.length} not planned at this stage</span>`:""}</div>${rows.length?tableHtml(shown):`<p class="mut">No deliverables${nReg?" at this stage":" yet. Use <b>Add sample deliverables</b> to start with nine general arrangement layouts, or <b>Add deliverable</b>"}.</p>`}
       ${ru.nx?`<p class="mut sm" style="margin:8px 0 0">${ru.nx} deliverable${ru.nx===1?" is":"s are"} not assessable and left out of the overall figure.</p>`:""}</div>`;
     const sx=d.items.find(x=>x.uid===UI.sel); if(sx)h+=detailHtml(sx,rows.find(y=>y.x===sx).r);
-    if(rows.length)h+=`<div class="dp-two">${discHtml(rows,cfg)}${excHtml(rows)}</div>`;
+    if(rows.length)h+=`<div class="dp-two">${discHtml(nReg?regRows:rows,cfg)}${excHtml(rows)}</div>`;
     Object.entries(d.samples).forEach(([k,s])=>{ h+=`<div class="dp-card"><h3>${esc(s.name)}: how it was built</h3><ul class="dp-exl">${Object.entries(s.rules||{}).map(([dn,t])=>`<li><b>${esc(dn)}:</b> ${esc(t)}.</li>`).join("")}<li>Loaded ${esc(fmtDT(s.loaded))} from ${esc(s.source)}.</li></ul>${(s.notes||[]).length?`<h4>Register clean-up notes</h4><ul class="dp-exl mut">${s.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div>` });
     host.innerHTML=h;
   }
   function tableHtml(rows){
-    return `<table class="dp-t"><thead><tr><th>ID</th><th>Deliverable</th><th>Discipline</th><th>Asset · levels</th><th>Stage</th><th class="n">Weight</th><th class="n">D</th><th class="n">I</th><th class="n">M</th><th class="n">D × I</th><th class="n">DEP</th><th class="n">Ceiling</th><th class="n">Entries</th><th class="n">Exceptions</th></tr></thead><tbody>${rows.map(({x,r})=>{const a=assetOf(x);
-      return `<tr class="dp-row ${UI.sel===x.uid?"sel":""}" data-dp="sel" data-u="${x.uid}" tabindex="0"><td class="id"><b>${esc(x.id)||"<span class='mut'>–</span>"}</b></td><td>${esc(x.title)}</td><td>${esc(x.disc)}${x.sub&&x.sub!==x.disc?`<div class="mut sm">${esc(x.sub)}</div>`:""}</td><td>${r.reg?`${esc(x.fac||"–")} <span class="mut">· ${esc(x.lvc||"")}</span>`:`${a?esc(a.name):"<span class='dp-ex'>none</span>"}${x.lv.length?` <span class="mut">· ${esc(x.lv.join(", "))}</span>`:` <span class="mut">· all levels</span>`}`}</td><td>${r.reg?(r.last?`${esc(r.last.m)} <span class="mut">· ${esc(r.last.rev)}</span>`:`<span class="mut">not issued</span>`):esc(stageOf(x))}</td><td class="n">${nf(+effW(x).toFixed(3))}${x.gen?` <span class="dp-chip" title="General sheet: weighted at ${f2(D().cfg.gw*100)}% of a normal deliverable">general</span>`:""}</td><td class="n">${r.D}</td><td class="n">${r.assessable?pct(r.I):"–"}</td><td class="n">${f2(r.M)}</td><td class="n">${r.assessable?pct(r.D*r.I):"–"}</td><td class="n dp-pct">${r.assessable?pct(r.dep):`<span class="dp-na">not assessable</span>`}</td><td class="n mut">${r.assessable?pct(r.ceil):"–"}</td><td class="n">${r.reg?`${r.nacc+r.nsub+r.nawc}/${r.napp} issues`:r.napp}${r.notDue?` <span class="mut sm">+${r.notDue} not due</span>`:""}</td><td class="n ${r.ex.length?"dp-ex":"mut"}">${r.ex.length||"–"}</td></tr>`}).join("")}</tbody></table>`;
+    return `<table class="dp-t"><thead><tr><th>ID</th><th>Deliverable</th><th>Discipline</th><th>Asset · levels</th><th>Stage</th><th class="n">Weight</th><th class="n">D</th><th class="n">I</th><th class="n">M</th><th class="n">D × I</th><th class="n">DEP</th><th class="n">Ceiling</th><th class="n">Entries / submission</th><th class="n">Exceptions</th></tr></thead><tbody>${rows.map(({x,r})=>{const a=assetOf(x);
+      return `<tr class="dp-row ${UI.sel===x.uid?"sel":""}" data-dp="sel" data-u="${x.uid}" tabindex="0"><td class="id"><b>${esc(x.id)||"<span class='mut'>–</span>"}</b></td><td>${esc(x.title)}</td><td>${esc(x.disc)}${x.sub&&x.sub!==x.disc?`<div class="mut sm">${esc(x.sub)}</div>`:""}</td><td>${r.reg?`${esc(x.fac||"–")} <span class="mut">· ${esc(x.lvc||"")}</span>`:`${a?esc(a.name):"<span class='dp-ex'>none</span>"}${x.lv.length?` <span class="mut">· ${esc(x.lv.join(", "))}</span>`:` <span class="mut">· all levels</span>`}`}</td><td>${r.reg?`${esc(r.stage)} <span class="mut">· ${esc(r.iss.rev)}</span>`:esc(stageOf(x))}</td><td class="n">${nf(+effW(x).toFixed(3))}${x.gen?` <span class="dp-chip" title="General sheet: weighted at ${f2(D().cfg.gw*100)}% of a normal deliverable">general</span>`:""}</td><td class="n">${r.D}</td><td class="n">${r.assessable?pct(r.I):"–"}</td><td class="n">${f2(r.M)}</td><td class="n">${r.assessable?pct(r.D*r.I):"–"}</td><td class="n dp-pct">${r.assessable?pct(r.dep):`<span class="dp-na">not assessable</span>`}</td><td class="n mut">${r.assessable?pct(r.ceil):"–"}</td><td class="n">${r.reg?(r.iss.st?esc(ST[r.iss.st]?ST[r.iss.st].n:r.iss.st):"<span class='mut'>not issued</span>"):r.napp}${r.notDue?` <span class="mut sm">+${r.notDue} not due</span>`:""}</td><td class="n ${r.ex.length?"dp-ex":"mut"}">${r.ex.length||"–"}</td></tr>`}).join("")}</tbody></table>`;
   }
   function cfgCard(d){ const c=d.cfg;
     return `<div class="dp-card"><h3>Settings and assumptions</h3><p class="mut sm" style="margin:0 0 8px">Values marked <span class="dp-prov">PROVISIONAL</span> are pilot assumptions from the DEP specification, not settled policy.</p><div class="dp-grid">
       <label>Disciplines (comma separated)<input data-dpc="disc" value="${esc(d.disc.join(", "))}"></label>
       <label>Credit on submission <span class="dp-prov">PROVISIONAL</span><input type="number" step="0.05" min="0" max="1" data-dpc="sub" value="${c.sub}"></label>
       <label>Credit while approved with comments <span class="dp-prov">PROVISIONAL</span><input type="number" step="0.05" min="0" max="1" data-dpc="awc" value="${c.awc}"></label>
+      ${MS_ORDER.map(k=>`<label>Register stage ${k} is ENGAGE stage<select data-dpc="smap" data-k="${k}">${opt(STAGES,c.smap[k])}</select></label>`).join("")}
       <label>Weight of a general sheet (share of a normal deliverable)<input type="number" step="0.01" min="0" max="1" data-dpc="gw" value="${c.gw}"></label>
       <label>Headline method <span class="dp-prov">PROVISIONAL</span><select data-dpc="method">${opt([["mult","Multiplication D × I × M"],["ceil","Coordination ceiling D × min(I, M)"]],c.method)}</select></label>
       ${M_ST.map(([k,l])=>`<label>M when “${esc(l)}” <span class="dp-prov">PROVISIONAL</span><input type="number" step="0.05" min="0" max="1" data-dpc="m" data-k="${k}" value="${c.m[k]}"></label>`).join("")}
@@ -11711,27 +11744,23 @@ body.brief-focusmode::after{content:"";position:fixed;top:80px;right:0;bottom:0;
       <label>Weight<input type="number" min="0" step="0.5" data-dpf="w" value="${x.w}"></label>
       <label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" data-dpf="gen" ${x.gen?"checked":""}>General sheet (weighted at ${f2(cfg.gw*100)}%)</label>
       <label>Document number<input data-dpf="docNo" value="${esc(x.docNo)}"></label>
-      <label>Model coordination<select data-dpf="m.st">${opt(M_ST,x.m.st)}</select></label>
-      <label>Coordination review reference<input data-dpf="m.ref" value="${esc(x.m.ref)}"></label>
-      <label>${x.m.st==="na"?"Reason coordination is not applicable":"Coordination note"}<input data-dpf="m.note" value="${esc(x.m.note)}"></label>
     </div>`;
-    const tr=r.iss.map(e=>`<tr class="${e.s?"":"dp-x"}"><td>${esc(e.i.m)}</td><td>${esc(e.i.rev)}</td><td class="id">${esc(fmtD(e.i.date))}</td><td>${e.s?esc(ST[e.s]?ST[e.s].n:e.s):"Not issued by "+esc(fmtD(r.at))}</td><td class="n">${chip(e.s,credit(e.s,cfg),true)}</td></tr>`).join("");
+    const tr=x.iss.map(i=>{ const q=calc(x,i.m); return `<tr${i.m===r.stage?' style="background:var(--selbg)"':""}><td>${esc(i.m)} <span class="mut sm">${esc(engOf(i.m))}</span></td><td>${esc(i.rev)}</td><td class="id">${esc(fmtD(i.date))}</td><td><select data-dpi="${esc(i.m)}" style="font:inherit;font-size:12px">${opt([["","Not issued"],["SUB","Submitted"],["AWC","Approved with comments"],["APP","Accepted"]],i.st)}</select></td><td class="n">${pct(q.I)}</td><td class="n">${f2(q.M)}</td><td class="sm">${esc(q.cm.why)}</td><td class="n dp-pct">${pct(q.dep)}</td></tr>` }).join("");
     const ew=effW(x);
-    const calcTxt=`Planned issues  ${r.napp}  (stages with a revision in the register)
-Issued by date  ${r.nacc+r.nsub+r.nawc}  (accepted ${r.nacc}, submitted ${r.nsub+r.nawc}; as at ${esc(fmtD(r.at))})
-I   = ${f2(r.earned)} / ${r.napp} = ${pct(r.I)}
-D   = ${r.D}   ${r.D?"(document number, issued)":"(not issued yet)"}
-M   = ${f2(r.M)}   (${esc(M_N[x.m.st])})
+    const calcTxt=`Stage ${r.stage} (ENGAGE ${engOf(r.stage)}) · revision ${r.iss.rev}
+D   = ${r.D}   ${r.D?"(issued at this stage)":"(not issued at this stage yet)"}
+I   = ${pct(r.I)}   (${r.iss.st?(ST[r.iss.st]?ST[r.iss.st].n:r.iss.st):"not issued"})
+M   = ${f2(r.M)}   (${r.cm.meth==="signoff"?"sign-off":"clash report"}: ${r.cm.why})
 D × I = ${pct(r.D*r.I)}   (before coordination)
 DEP = D × I × M = ${r.D} × ${f2(r.I)} × ${f2(r.M)} = ${pct(r.dep)}
 Ceiling D × min(I, M) = ${pct(r.ceil)}
-Weight ${nf(x.w)}${x.gen?` × ${f2(cfg.gw)} (general sheet) = ${f2(ew)}`:""} → earned ${f2(ew*r.dep)} (D × I: ${f2(ew*r.D*r.I)})`;
+Weight ${nf(x.w)}${x.gen?` × ${f2(cfg.gw)} (general sheet) = ${f2(ew)}`:""} → earned ${f2(ew*r.dep)} at this stage`;
     const hist=d.log.filter(l=>l.uid===x.uid).slice(-6).reverse().map(l=>`<li>${esc(fmtDT(l.ts))} · ${esc(l.what)}${l.by?" · "+esc(l.by):""}</li>`).join("");
     return `<div class="dp-card"><div class="dp-bar" style="margin:0 0 6px"><h3 style="margin:0">${esc(x.id)} · ${esc(x.title||"untitled")}</h3><span class="sp"></span><button class="btn sm danger" data-dp="del">Delete deliverable</button></div>
-      <p class="mut sm" style="margin:0 0 8px">From ${s?esc(s.source):"a drawing register"}${x.src?`, ${esc(x.src)}`:""}.${s&&s.accepted?" Each issue is taken as accepted.":""}</p>${form}
-      <h4>Calculation</h4><div class="dp-calc">${calcTxt}</div>
+      <p class="mut sm" style="margin:0 0 8px">From ${s?esc(s.source):"a drawing register"}${x.src?`, ${esc(x.src)}`:""}.${s&&s.accepted?" Each issue was loaded as accepted.":""}</p>${form}
+      <h4>Calculation at ${esc(r.stage)}</h4><div class="dp-calc">${calcTxt}</div>
       ${r.ex.length?`<h4>Exceptions</h4><ul class="dp-exl">${r.ex.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
-      <h4>Calculation trace (${r.iss.length} planned issue${r.iss.length===1?"":"s"})</h4><table class="dp-t"><thead><tr><th>Stage</th><th>Revision</th><th>Milestone date</th><th>Status as at ${esc(fmtD(r.at))}</th><th class="n">Credit</th></tr></thead><tbody>${tr}</tbody></table>
+      <h4>Every planned stage (${x.iss.length} planned issue${x.iss.length===1?"":"s"})</h4><table class="dp-t"><thead><tr><th>Stage</th><th>Revision</th><th>Milestone date</th><th>Submission</th><th class="n">I</th><th class="n">M</th><th>Coordination</th><th class="n">DEP</th></tr></thead><tbody>${tr}</tbody></table>
       ${hist?`<h4>History</h4><ul class="dp-exl mut">${hist}</ul>`:""}</div>`;
   }
   function detailHtml(x,r){
@@ -11784,14 +11813,32 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
     return `${sh.map(r=>`<label><input type="checkbox" data-dpk="${esc(r.id)}" ${x.links.includes(r.id)?"checked":""}><span><b>${esc(r.id)}</b> ${esc(r.text)}<br><span class="mut sm">${esc(r.comp)} › ${esc(r.group)} · ${esc(r.owner)} · Complete by ${esc(r.cb)}</span></span></label>`).join("")||"<p class='mut' style='padding:6px 8px'>No interfaces match.</p>"}${R.length>sh.length?`<p class="mut sm" style="padding:6px 8px">Showing 150 of ${R.length}. Narrow the search to see more.</p>`:""}`; }
   function pickHtml(x){ const a=assetOf(x); if(!a)return `<p class="mut">Choose an asset first.</p>`;
     return `<div class="dp-card" style="margin:6px 0 0;background:var(--n50)"><div class="dp-bar" style="margin:0"><input data-dp="q" placeholder="Search ID, text, owner or group" value="${esc(UI.q)}" style="flex:1;min-width:220px;font:inherit;padding:4px 8px;border:1px solid var(--n400);border-radius:5px"><label class="sm" style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-dp="due" ${UI.due?"checked":""}>Only interfaces due by ${esc(stageOf(x))}</label></div><div class="dp-pick" id="dpPick">${pickList(x)}</div><p class="mut sm" style="margin:6px 0 0">Interfaces from the components set up on ${esc(a.name)}. Ticking links the interface on every level this deliverable covers.</p></div>`; }
-  /* progress at each milestone date, by discipline: D x I (issue progress) and DEP (with M) */
-  function msHtml(d,cfg){
-    const MS=milestones(), at=asAtOf(), pts=MS.slice(); if(!pts.some(m=>m.date===at))pts.push({label:"As at",date:at,cur:true}); pts.sort((a,b)=>a.date<b.date?-1:1);
-    const ds=[...new Set(d.items.map(x=>x.disc||"(no discipline)"))];
-    const cell=(L,date)=>{ const u=rollup(L.map(x=>({x,r:calc(x,date),w:effW(x)})),cfg.method); return `<td class="n dp-pct">${pct(u.di)}</td><td class="n mut">${pct(u.head)}</td>` };
-    const body=pts.map(m=>`<tr${m.date===at?' style="background:var(--selbg)"':""}><td>${esc(m.label)}${m.date===at&&!m.cur?' <span class="mut sm">(as at)</span>':""}</td><td class="id">${esc(fmtD(m.date))}</td>${ds.map(dn=>cell(d.items.filter(x=>(x.disc||"(no discipline)")===dn),m.date)).join("")}${cell(d.items,m.date)}</tr>`).join("");
-    return `<div class="dp-card"><h3>Progress by milestone</h3><table class="dp-t"><thead><tr><th rowspan="2">Milestone</th><th rowspan="2">Date</th>${ds.map(dn=>`<th colspan="2" style="text-align:center">${esc(dn)}</th>`).join("")}<th colspan="2" style="text-align:center">All disciplines</th></tr><tr>${ds.concat(["all"]).map(()=>`<th class="n">D × I</th><th class="n">DEP</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>
-      <p class="mut sm" style="margin:8px 0 0">Weighted by deliverable within each discipline (general sheets at ${f2(cfg.gw*100)}%). “All disciplines” weights every deliverable the same way, so a discipline with more deliverables counts for more. Interface-linked deliverables use today's interface statuses at every date.</p></div>`;
+  /* DEP within each stage (rows) for each discipline (columns): 0-100% of the deliverables planned at that stage */
+  function stageRoll(st,dn,cfg){ const L=D().items.filter(x=>isReg(x)&&(!dn||(x.disc||"(no discipline)")===dn)).map(x=>({x,r:calc(x,st),w:effW(x)})).filter(y=>!y.r.na); return {n:L.length,u:rollup(L,cfg.method)} }
+  function stageMatrixHtml(d,cfg,RS){
+    const ds=[...new Set(d.items.filter(isReg).map(x=>x.disc||"(no discipline)"))], cur=curStage();
+    const cell=(st,dn)=>{ const {n,u}=stageRoll(st,dn,cfg); if(!n)return `<td class="n mut">–</td>`;
+      return `<td class="n" style="cursor:pointer${st===cur&&(UI.disc||"")===(dn||"")?";outline:2px solid var(--act-navy,#0F2A30);outline-offset:-2px":""}" data-dp="cell" data-s="${esc(st)}" data-d="${esc(dn)}" title="${n} deliverable${n===1?"":"s"} · D × I ${pct(u.di)}"><b class="dp-pct">${pct(u.head)}</b><div class="mut sm">D × I ${pct(u.di)} · ${n}</div></td>` };
+    const body=RS.map(m=>`<tr${m.m===cur?' style="background:var(--selbg)"':""}><td><a href="#" data-dp="cell" data-s="${esc(m.m)}" data-d=""><b>${esc(m.label)}</b></a><div class="mut sm">${m.date?esc(fmtD(m.date))+" · ":""}${esc(engOf(m.m))} · ${early(m.m)?"sign-off":"clash reports"}</div></td>${ds.map(dn=>cell(m.m,dn)).join("")}${cell(m.m,"")}</tr>`).join("");
+    return `<div class="dp-card"><h3>DEP by stage and discipline</h3><table class="dp-t"><thead><tr><th>Stage</th>${ds.map(dn=>`<th class="n">${esc(dn)}</th>`).join("")}<th class="n">All disciplines</th></tr></thead><tbody>${body}</tbody></table>
+      <p class="mut sm" style="margin:8px 0 0">Each cell is 0–100% within that stage, over the deliverables planned at it, weighted by deliverable (general sheets at ${f2(cfg.gw*100)}%). Click a cell to work on that stage and discipline.</p></div>`;
+  }
+  /* coordination evidence and bulk submission status for one stage, one row per discipline */
+  function coordHtml(d,cfg,st,sm){
+    const ds=discAt(st); if(!ds.length)return "";
+    const rowsH=ds.map(dn=>{ const k=esc(coKey(st,dn)), o=coRec(st,dn), meth=methodOf(st,dn), cm=coordM(st,dn), {n,u}=stageRoll(st,dn,cfg);
+      const L=d.items.filter(x=>isReg(x)&&(x.disc||"(no discipline)")===dn).map(x=>x.iss.find(i=>i.m===st)).filter(Boolean);
+      const cnt=c=>L.filter(i=>i.st===c).length, nA=cnt("APP")+cnt("CLS"), nS=cnt("SUB")+cnt("AWC"), n0=cnt("");
+      const subTxt=[nA?`${nA} accepted`:"",nS?`${nS} submitted`:"",n0?`${n0} not issued`:""].filter(Boolean).join(", ");
+      const methSel=`<select data-dco="method" data-k="${k}" style="font:inherit;font-size:12px">${opt([["signoff","Sign-off of architectural layouts"],["clash","Clash report"]],meth)}</select>`;
+      let ev;
+      if(meth==="signoff"&&isArch(dn))ev=`<span class="mut">Earns the share of other disciplines that signed off its layouts.</span>`;
+      else if(meth==="signoff")ev=`<label class="sm" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" data-dco="signed" data-k="${k}" ${o.signed?"checked":""}>Signed off</label> <input data-dco="ref" data-k="${k}" value="${esc(o.ref)}" placeholder="Reference" style="width:110px;font:inherit;font-size:12px"> <input type="date" data-dco="date" data-k="${k}" value="${esc(o.date)}" style="font:inherit;font-size:12px">`;
+      else ev=`<input data-dco="ref" data-k="${k}" value="${esc(o.ref)}" placeholder="Clash report ref." style="width:120px;font:inherit;font-size:12px"> <input type="date" data-dco="date" data-k="${k}" value="${esc(o.date)}" style="font:inherit;font-size:12px"> <label class="sm">Open material <input type="number" min="0" data-dco="mat" data-k="${k}" value="${o.mat}" style="width:52px;font:inherit;font-size:12px"></label> <label class="sm">minor <input type="number" min="0" data-dco="min" data-k="${k}" value="${o.min}" style="width:52px;font:inherit;font-size:12px"></label>`;
+      return `<tr><td><b>${esc(dn)}</b><div class="mut sm">${n} deliverable${n===1?"":"s"}</div></td><td>${esc(subTxt)}<div><select data-dbulk="${k}" style="font:inherit;font-size:12px;margin-top:3px"><option value="">Set all to…</option>${opt([["APP","Accepted"],["SUB","Submitted"],["NONE","Not issued"]],"x")}</select></div></td><td>${methSel}</td><td>${ev}</td><td class="n">${f2(cm.M)}<div class="mut sm">${esc(cm.lab)}</div></td><td class="n dp-pct">${pct(u.head)}</td></tr>` }).join("");
+    return `<div class="dp-card"><h3>Coordination and submissions at ${esc(sm?sm.label:st)} <span class="mut sm" style="font-weight:400">· ENGAGE ${esc(engOf(st))}</span></h3>
+      <p class="mut sm" style="margin:0 0 8px">${early(st)?`Before Stage 3A, coordination is shown by each discipline signing off the architectural layouts. Architecture earns the share of disciplines that have signed off.`:`From Stage 3A, coordination comes from each discipline's clash report: no report gives M = ${f2(cfg.m[""])}, any open material issue ${f2(cfg.m.iss)}, only minor issues ${f2(cfg.m.minor)}, and none open ${f2(cfg.m.acc)}. A discipline without models can use sign-off instead.`} Entries apply to every deliverable of that discipline at this stage.</p>
+      <table class="dp-t"><thead><tr><th>Discipline</th><th>Submissions</th><th>Coordination evidence</th><th></th><th class="n">M</th><th class="n">DEP</th></tr></thead><tbody>${rowsH}</tbody></table></div>`;
   }
   function discHtml(rows,cfg){
     const ds=[...new Set(rows.map(y=>y.x.disc||"(no discipline)"))];
@@ -11804,9 +11851,9 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
     return `<div class="dp-card"><h3>Exception queue</h3>${L.length?L.map(({x,r})=>`<div style="margin:0 0 8px"><a href="#" data-dp="sel" data-u="${x.uid}"><b>${esc(x.id||"(no ID)")}</b></a> <span class="mut">${esc(x.title)}</span><ul class="dp-exl">${r.ex.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join(""):"<p class='mut'>Nothing to review.</p>"}</div>`;
   }
   function exportCsv(){
-    const d=D(), H=["Project","Deliverable ID","Title","Discipline","Sub-discipline","Facility","Level code","General sheet","Effective weight","As at","Issues (planned / made)","D x I","Asset","Levels","Stage","Owner","Planned issue","Weight","Document number","Revision","Suitability","D","Applicable entries","Submitted","Approved with comments","Accepted","N/A excluded","Not yet due","I","Coordination status","M","DEP","DEP (ceiling)","Weighted earned","Linked interfaces","Exceptions","Method","Submission credit","Calculated"];
+    const d=D(), H=["Project","Deliverable ID","Title","Discipline","Sub-discipline","Facility","Level code","General sheet","Effective weight","Submission at stage","Register stage","Coordination basis","D x I","Asset","Levels","Stage","Owner","Planned issue","Weight","Document number","Revision","Suitability","D","Applicable entries","Submitted","Approved with comments","Accepted","N/A excluded","Not yet due","I","Coordination status","M","DEP","DEP (ceiling)","Weighted earned","Linked interfaces","Exceptions","Method","Submission credit","Calculated"];
     const now=new Date().toISOString(), out=[H.map(csvq).join(",")];
-    d.items.forEach(x=>{const r=calc(x), a=assetOf(x); out.push([S.project,x.id,x.title,x.disc,x.sub,x.fac,x.lvc,x.gen?"Yes":"",effW(x),r.reg?r.at:"",r.reg?`${r.napp} / ${r.nacc+r.nsub+r.nawc}`:"",r.assessable?(r.D*r.I).toFixed(4):"",a?a.name:"",x.lv.join("; ")||"All",stageOf(x),x.owner,x.due,x.w,x.docNo,x.rev,x.suit,r.D,r.napp,r.nsub,r.nawc,r.nacc,r.nna,r.notDue,r.assessable?r.I.toFixed(4):"Not assessable",M_N[x.m.st],r.M,r.assessable?r.dep.toFixed(4):"Not assessable",r.assessable?r.ceil.toFixed(4):"",r.assessable?(x.w*r.dep).toFixed(4):"",x.links.join("; "),r.ex.join(" | "),d.cfg.method,d.cfg.sub,now].map(csvq).join(","))});
+    d.items.forEach(x=>{const r=calc(x), a=assetOf(x); out.push([S.project,x.id,x.title,x.disc,x.sub,x.fac,x.lvc,x.gen?"Yes":"",effW(x),r.reg?(r.na?"":(r.iss.st||"Not issued")):"",r.reg?r.stage:"",r.reg?(r.na?"Not planned at this stage":r.cm.why):"",r.assessable?(r.D*r.I).toFixed(4):"",a?a.name:"",x.lv.join("; ")||"All",stageOf(x),x.owner,x.due,x.w,x.docNo,x.rev,x.suit,r.D,r.napp,r.nsub,r.nawc,r.nacc,r.nna,r.notDue,r.assessable?r.I.toFixed(4):"Not assessable",M_N[x.m.st],r.M,r.assessable?r.dep.toFixed(4):"Not assessable",r.assessable?r.ceil.toFixed(4):"",r.assessable?(x.w*r.dep).toFixed(4):"",x.links.join("; "),r.ex.join(" | "),d.cfg.method,d.cfg.sub,now].map(csvq).join(","))});
     download(`${safe(S.project)}_design_earned_progress.csv`,"﻿"+out.join("\r\n"),"text/csv");
   }
 
@@ -11814,7 +11861,8 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
   function cur(){ return D().items.find(x=>x.uid===UI.sel) }
   function onClick(e){
     const t=e.target.closest("[data-dp]"); if(!t||!el().contains(t))return; const k=t.dataset.dp;
-    if(k==="q"||k==="due"||k==="asat"||k==="asatd"||k==="disc")return;
+    if(k==="q"||k==="due"||k==="stg"||k==="disc")return;
+    if(k==="cell"){ e.preventDefault(); D().stg=t.dataset.s; UI.disc=t.dataset.d||""; UI.sel=null; save(); return render() }
     e.preventDefault(); const d=D();
     if(k==="add"){ const a=S.assets[0]; const x={uid:uid(),id:"",title:"",disc:d.disc[0]||"",aid:a?a.id:"",lv:[],stage:"",owner:"",due:"",w:1,docNo:"",rev:"",suit:"",links:[],m:{st:"",ref:"",note:""}}; d.items.push(x); UI.sel=x.uid; UI.pick=false; logIt(x,"Deliverable added"); save(); render(); const i=el().querySelector('[data-dpf="id"]'); if(i)i.focus(); return }
     if(k==="samples")return addSamples();
@@ -11833,13 +11881,19 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
   function confirmDel(x){ const b=el().querySelector('[data-dp="del"]'); if(Date.now()-delArm<4000){delArm=0;return true} delArm=Date.now(); if(b)b.textContent="Click again to delete"; return false }
   function onChange(e){
     const t=e.target, d=D(); if(!el().contains(t))return;
-    if(t.dataset.dp==="asat"){ if(t.value==="custom"){UI.custom=true;return render()} UI.custom=false; d.asAt=t.value; save(); return render() }
-    if(t.dataset.dp==="asatd"){ if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){d.asAt=t.value; save(); render()} return }
+    if(t.dataset.dp==="stg"){ if(MS_ORDER.includes(t.value)){d.stg=t.value; save()} return render() }
+    if(t.dataset.dco){ const [st,dn]=t.dataset.k.split("|"), o=coSet(st,dn), f=t.dataset.dco;
+      if(f==="signed")o.signed=t.checked; else if(f==="mat"||f==="min")o[f]=Math.max(0,Math.round(num(t.value,0))); else if(f==="method")o.method=t.value==="signoff"||t.value==="clash"?t.value:""; else o[f]=t.value;
+      logIt(null,`Coordination ${st} · ${dn}: ${f} = ${f==="signed"?(t.checked?"yes":"no"):t.value}`); save(); return render() }
+    if(t.dataset.dbulk!==undefined){ const [st,dn]=t.dataset.dbulk.split("|"), v=t.value; if(!v)return; const to=v==="NONE"?"":v; let n=0;
+      d.items.forEach(x=>{ if(!isReg(x)||(x.disc||"(no discipline)")!==dn)return; const i=x.iss.find(y=>y.m===st); if(i){i.st=to;n++} });
+      logIt(null,`Submissions ${st} · ${dn}: ${n} set to ${to||"not issued"}`); save(); return render() }
     if(t.dataset.dp==="disc"){ UI.disc=t.value; return render() }
     if(t.dataset.dpc){ const k=t.dataset.dpc;
       if(k==="disc")d.disc=t.value.split(",").map(s=>s.trim()).filter(Boolean).filter((v,i,A)=>A.indexOf(v)===i);
       else if(k==="method")d.cfg.method=t.value==="ceil"?"ceil":"mult";
       else if(k==="m")d.cfg.m[t.dataset.k]=clamp01(num(t.value,0));
+      else if(k==="smap"){ if(STAGES.includes(t.value))d.cfg.smap[t.dataset.k]=t.value }
       else d.cfg[k]=clamp01(num(t.value,d.cfg[k]));
       logIt(null,`Setting changed: ${k}${t.dataset.k?" "+t.dataset.k:""} = ${t.value}`); save(); return render() }
     const x=cur(); if(!x)return;
@@ -11847,6 +11901,7 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
       if(f.startsWith("m."))x.m[f.slice(2)]=v; else if(f==="w")x.w=Math.max(0,num(v,1)); else if(f==="gen")x.gen=t.checked; else x[f]=v;
       if(f==="aid"){x.lv=[];x.stage=""}
       logIt(x,`${f} changed`); save(); return render() }
+    if(t.dataset.dpi){ const i=x.iss.find(y=>y.m===t.dataset.dpi); if(i){ i.st=["","SUB","AWC","APP"].includes(t.value)?t.value:i.st; logIt(x,`${i.m} submission: ${i.st||"not issued"}`); save(); return render() } }
     if(t.dataset.dpl!==undefined){ const l=t.dataset.dpl; x.lv=t.checked?[...new Set(x.lv.concat([l]))]:x.lv.filter(y=>y!==l); logIt(x,"Levels changed"); save(); return render() }
     if(t.dataset.dpk){ const id=t.dataset.dpk; x.links=t.checked?[...new Set(x.links.concat([id]))]:x.links.filter(y=>y!==id); logIt(x,`${t.checked?"Linked":"Unlinked"} ${id}`); save();
       const y=window.scrollY, sc=(document.getElementById("dpPick")||{}).scrollTop||0; render(); window.scrollTo(0,y); const p=document.getElementById("dpPick"); if(p)p.scrollTop=sc; return }
@@ -11857,7 +11912,7 @@ Weight ${nf(x.w)} → earned ${f2(x.w*r.dep)} of ${nf(x.w)}`:`Not assessable: no
   function wire(){ const h=el(); if(!h||h.dataset.dpw)return; h.dataset.dpw="1"; h.addEventListener("click",onClick); h.addEventListener("change",onChange); h.addEventListener("input",onInput); h.addEventListener("keydown",onKey) }
   function renderPage(){ wire(); render() }
 
-  window.DEP={core,credit,rollup,norm,calc,render:renderPage,exportCsv,addSamples,loadRegSample,sample:()=>DEP_SAMPLE,effW,milestones,defaults:DEP_DEF_CFG};
+  window.DEP={core,credit,rollup,norm,calc,render:renderPage,exportCsv,addSamples,loadRegSample,sample:()=>DEP_SAMPLE,effW,regStages,coordM,coSet,engOf,defaults:DEP_DEF_CFG};
   try{norm()}catch(e){console.error("ENGAGE DEP: could not prepare deliverables",e)}
   if(S.page==="dep")try{renderPage()}catch(e){console.error(e)}
 })();

@@ -133,12 +133,12 @@ after(async () => { if (shared) await shared.close(); });
 
 // ---------- the AHR Residence Tower RT0 sample, loaded from data/dep-sample.json ----------
 const SAMPLE = JSON.parse(fs.readFileSync(new URL('../data/dep-sample.json', import.meta.url), 'utf8'));
-// independent hand-check: equal weights per deliverable, general sheets at 5%, I = issued / planned
-function expectDI(disc, date, gw = 0.05) {
+// independent hand-check of D x I within a stage: equal weights, general sheets at 5%,
+// only the deliverables planned at that stage, accepted = 1, submitted = 0.8, not issued = 0
+function expectDI(disc, stage, status = () => 'APP', gw = 0.05) {
   let w = 0, e = 0;
-  SAMPLE.items.filter(x => !disc || x.disc === disc).forEach(x => {
-    const wt = x.gen ? gw : 1, made = x.iss.filter(i => i.date <= date).length;
-    w += wt; e += wt * (made ? made / x.iss.length : 0);
+  SAMPLE.items.filter(x => (!disc || x.disc === disc) && x.iss.some(i => i.m === stage)).forEach(x => {
+    const wt = x.gen ? gw : 1, st = status(x); w += wt; e += wt * (st === 'APP' ? 1 : st === 'SUB' ? 0.8 : 0);
   });
   return e / w;
 }
@@ -152,35 +152,55 @@ test('AHR RT0 sample: 30 to 50 deliverables each for Architecture, Structures an
   assert.ok(SAMPLE.items.filter(x => !x.gen && x.disc !== 'Architecture').every(x => x.fac === 'RT0'));
 });
 
-test('AHR RT0 sample loads and its milestone figures match a hand check', async () => {
+test('AHR RT0 sample: DEP is 0-100% within each stage, with stage-specific coordination', async () => {
   const a = await openApp(); const p = a.page;
   await goPage(p, 'dep');
   await p.click('[data-dp="regsample"]');
   assert.equal(await p.evaluate(() => S.dep.items.length), SAMPLE.items.length);
-  const ms = SAMPLE.milestones.map(m => m.date);
-  const got = await p.evaluate(ms => {
-    const ru = (disc, at) => DEP.rollup(S.dep.items.filter(x => !disc || x.disc === disc).map(x => ({ x, r: DEP.calc(x, at), w: DEP.effW(x) })), 'mult');
-    return ms.map(at => ['Architecture', 'Structures', 'MEP', ''].map(d => { const u = ru(d, at); return [u.di, u.dep]; }));
-  }, ms);
-  ms.forEach((date, i) => ['Architecture', 'Structures', 'MEP', ''].forEach((d, j) => {
-    near(got[i][j][0], expectDI(d, date), `${d || 'all'} D x I at ${date}`);
-    near(got[i][j][1], 0, `${d || 'all'} DEP is 0 while M is not assessed`);
-  }));
-  near(got[3][3][0], 1, 'everything issued by IFC');
-  // a general sheet weighs 5% of a normal one; the setting changes it
-  const w = await p.evaluate(() => { const g = S.dep.items.find(x => x.gen), n = S.dep.items.find(x => !x.gen); return [DEP.effW(g), DEP.effW(n)]; });
-  assert.deepEqual(w, [0.05, 1]);
-  // with coordination accepted everywhere, DEP equals D x I
-  const dd = await p.evaluate(at => { S.dep.items.forEach(x => { x.m = { st: 'acc', ref: 'R1', note: '' }; });
-    const u = DEP.rollup(S.dep.items.map(x => ({ x, r: DEP.calc(x, at), w: DEP.effW(x) })), 'mult'); return [u.dep, u.di]; }, ms[1]);
-  near(dd[0], dd[1], 'DEP = D x I when M = 1'); near(dd[1], expectDI('', ms[1]), 'D x I at DD');
-  // the page draws the milestone table, a register deliverable's trace and the as-at choice
+  const roll = (stage, disc) => p.evaluate(([stage, disc]) => {
+    const L = S.dep.items.filter(x => !disc || x.disc === disc).map(x => ({ x, r: DEP.calc(x, stage), w: DEP.effW(x) })).filter(y => !y.r.na);
+    const u = DEP.rollup(L, 'mult'); return { n: L.length, di: u.di, dep: u.dep };
+  }, [stage, disc]);
+  const D3 = ['Architecture', 'Structures', 'MEP'];
+  // every stage: only the deliverables planned at it, all accepted, D x I = 100%, DEP 0 until coordination is recorded
+  for (const st of ['SD', 'DD', 'IFT', 'IFC']) for (const d of D3) {
+    const n = SAMPLE.items.filter(x => x.disc === d && x.iss.some(i => i.m === st)).length, r = await roll(st, d);
+    assert.equal(r.n, n, `${d} at ${st}`);
+    if (n) { near(r.di, 1, `${d} D x I at ${st}`); near(r.dep, 0, `${d} DEP at ${st}`); }
+  }
+  assert.equal(await p.evaluate(() => DEP.engOf('SD') + DEP.engOf('DD')), 'S2S3A');
+  // SD (before 3A): sign-off of the architectural layouts; only Structures signs off
+  await p.selectOption('[data-dp="stg"]', 'SD');
+  await p.check('[data-dco="signed"][data-k="SD|Structures"]');
+  near((await roll('SD', 'Structures')).dep, 1, 'Structures signed off');
+  near((await roll('SD', 'MEP')).dep, 0, 'MEP not signed off');
+  near((await roll('SD', 'Architecture')).dep, 0.5, 'Architecture: 1 of 2 disciplines signed off');
+  // DD (3A): clash report summaries per discipline
+  await p.evaluate(() => {
+    Object.assign(DEP.coSet('DD', 'Architecture'), { ref: 'CR-01', mat: 2, min: 5 });
+    Object.assign(DEP.coSet('DD', 'Structures'), { ref: 'CR-02', mat: 0, min: 0 });
+    Object.assign(DEP.coSet('DD', 'MEP'), { ref: 'CR-03', mat: 0, min: 3 });
+  });
+  near((await roll('DD', 'Architecture')).dep, 0.5, 'open material issues');
+  near((await roll('DD', 'Structures')).dep, 1, 'no open issues');
+  near((await roll('DD', 'MEP')).dep, 0.8, 'minor issues only');
+  // bulk: every MEP submission at DD back to submitted only
+  await p.selectOption('[data-dp="stg"]', 'DD');
+  await p.selectOption('[data-dbulk="DD|MEP"]', 'SUB');
+  const mep = await roll('DD', 'MEP');
+  near(mep.di, 0.8, 'MEP D x I when submitted'); near(mep.dep, 0.64, 'MEP DEP = 0.8 x 0.8');
+  // one general sheet not issued: the 5% weight shows in the hand check
+  const gid = SAMPLE.items.find(x => x.disc === 'Architecture' && x.gen && x.iss.some(i => i.m === 'DD')).id;
+  await p.evaluate(id => { S.dep.items.find(x => x.id === id).iss.find(i => i.m === 'DD').st = ''; }, gid);
+  near((await roll('DD', 'Architecture')).di, expectDI('Architecture', 'DD', x => x.id === gid ? '' : 'APP'), 'Architecture D x I at DD');
+  // the page draws the stage matrix, the coordination table and a deliverable's stage trace
   await p.evaluate(() => DEP.render());
-  assert.ok(await p.isVisible('#pg-dep h3:has-text("Progress by milestone")'));
-  await p.selectOption('[data-dp="asat"]', ms[0]);
-  assert.equal(await p.evaluate(() => S.dep.asAt), ms[0]);
+  assert.ok(await p.isVisible('#pg-dep h3:has-text("DEP by stage and discipline")'));
+  assert.ok(await p.isVisible('#pg-dep h3:has-text("Coordination and submissions")'));
+  await p.click('#pg-dep td[data-dp="cell"][data-s="IFC"][data-d="Structures"]');
+  assert.deepEqual(await p.evaluate(() => S.dep.stg), 'IFC');
   await p.click('#pg-dep tr.dp-row >> nth=0');
-  assert.ok(await p.isVisible('#pg-dep h4:has-text("planned issue")'));
+  assert.ok(await p.isVisible('#pg-dep h4:has-text("Every planned stage")'));
   // loading twice adds nothing; remove takes the sample out again
   await p.evaluate(() => DEP.loadRegSample());
   assert.equal(await p.evaluate(() => S.dep.items.length), SAMPLE.items.length);
