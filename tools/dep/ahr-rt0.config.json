@@ -1,0 +1,54 @@
+{
+  "name": "AHR Residence Tower RT0 sample",
+  "facility": "RT0",
+  "project": "AHR",
+  "accepted_on_issue": true,
+  "generic_title_patterns": [
+    "COVER SHEET", "LIST OF DRAWINGS", "DRAWING LIST", "GENERAL NOTES", "LEGENDS?", "SYMBOLS",
+    "ABBREVIATIONS?", "STANDARD DETAILS?", "\\bTYPICAL\\b.*\\b(DETAILS?|BUILDUPS?)\\b"
+  ],
+  "disciplines": [
+    {
+      "name": "Architecture",
+      "tabs": ["02. ARCHITECTURE - AECOM"],
+      "types": ["DR", "SH"],
+      "exclude": ["-AR-0122\\d\\d$", "-AR-008\\d{3}$"],
+      "exclude_why": "Reflected ceiling plans (0122xx) and area/parking calculations (008xxx) left out to keep the sample at 50 or fewer",
+      "extra": [
+        "AHR-ACM-ZZZ-XX-DR-AR-000001", "AHR-ACM-ZZZ-XX-DR-AR-000002", "AHR-ACM-ZZZ-XX-DR-AR-000003",
+        "AHR-ACM-XXX-ZZ-DR-AR-060001", "AHR-ACM-XXX-ZZ-DR-AR-060002", "AHR-ACM-XXX-ZZ-DR-AR-060003",
+        "AHR-ACM-XXX-ZZ-DR-AR-060004", "AHR-ACM-XXX-ZZ-DR-AR-060005", "AHR-ACM-XXX-ZZ-DR-AR-060006",
+        "AHR-ACM-XXX-ZZ-DR-AR-060007"
+      ]
+    },
+    {
+      "name": "Structures",
+      "tabs": ["04. STRUCTURE"],
+      "types": ["DR", "SH"],
+      "extra": [
+        "AHR-ACM-XXX-XX-DR-SE-000000", "AHR-ACM-XXX-XX-DR-SE-000101", "AHR-ACM-XXX-XX-DR-SE-000102",
+        "AHR-ACM-XXX-XX-DR-SE-000103", "AHR-ACM-XXX-XX-DR-SE-000201", "AHR-ACM-XXX-XX-DR-SE-000202",
+        "AHR-ACM-XXX-XX-DR-SE-000203", "AHR-ACM-XXX-XX-DR-SE-000204", "AHR-ACM-XXX-XX-DR-SE-000205",
+        "AHR-ACM-XXX-XX-DR-SE-000206", "AHR-ACM-XXX-XX-DR-SE-000207"
+      ]
+    },
+    {
+      "name": "MEP",
+      "tabs": ["05.01 RESI - MECHANICAL", "05.02 - RESI - ELECTRICAL", "05.04 - PHE -WATER SUPPLY",
+               "05.04 PHE-DRAINAGE", "05.04 PHE-FIRE PROTECTION", "05.04 - PHE -GAS"],
+      "types": ["DR"],
+      "only": ["-RT0-(19|28|RF)-DR-", "-RT0-ZZ-DR-[A-Z]{2}-012[1-4]00$"],
+      "only_why": "Each MEP system's RT0 layouts at four representative levels: the first typical floor sheet, level 19 (4BR), level 28 (penthouse) and the roof",
+      "extra": [
+        "AHR-ACM-ZZZ-ZZ-DR-HV-000003", "AHR-ACM-ZZZ-ZZ-DR-EA-000011", "AHR-ACM-ZZZ-ZZ-DR-MW-000003",
+        "AHR-ACM-ZZZ-ZZ-DR-DR-000002", "AHR-ACM-ZZZ-ZZ-DR-MF-000003", "AHR-ACM-ZZZ-ZZ-DR-MG-000003"
+      ]
+    }
+  ],
+  "role_names": {
+    "AR": "Architecture", "SE": "Structure",
+    "HV": "HVAC", "HP": "HVAC piping",
+    "EA": "Electrical", "EL": "Lighting", "EP": "Small power", "EC": "Containment", "EE": "Earthing and lightning protection",
+    "MW": "Water supply", "DR": "Drainage", "MF": "Fire protection", "MG": "Gas"
+  }
+}
