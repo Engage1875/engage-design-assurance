@@ -168,14 +168,14 @@ test('AHR RT0 sample: DEP is 0-100% within each stage, with stage-specific coord
     assert.equal(r.n, n, `${d} at ${st}`);
     if (n) { near(r.di, 1, `${d} D x I at ${st}`); near(r.dep, 0, `${d} DEP at ${st}`); }
   }
-  assert.equal(await p.evaluate(() => DEP.engOf('SD') + DEP.engOf('DD')), 'S2S3A');
+  assert.deepEqual(await p.evaluate(() => ['SD', 'DD', 'IFT', 'IFC'].map(DEP.engOf)), ['S2', 'S3B', 'S4A', 'S4B']);
   // SD (before 3A): sign-off of the architectural layouts; only Structures signs off
   await p.selectOption('[data-dp="stg"]', 'SD');
   await p.check('[data-dco="signed"][data-k="SD|Structures"]');
   near((await roll('SD', 'Structures')).dep, 1, 'Structures signed off');
   near((await roll('SD', 'MEP')).dep, 0, 'MEP not signed off');
   near((await roll('SD', 'Architecture')).dep, 0.5, 'Architecture: 1 of 2 disciplines signed off');
-  // DD (3A): clash report summaries per discipline
+  // DD (S3B, multi-disciplinary): clash report summaries per discipline
   await p.evaluate(() => {
     Object.assign(DEP.coSet('DD', 'Architecture'), { ref: 'CR-01', mat: 2, min: 5 });
     Object.assign(DEP.coSet('DD', 'Structures'), { ref: 'CR-02', mat: 0, min: 0 });
