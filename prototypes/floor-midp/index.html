@@ -54,6 +54,14 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .k{display:inline-block;border-radius:4px;padding:1px 6px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
 .mut{color:var(--sub)}.sm{font-size:12.5px}
 .doc{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+tr.ck td{background:var(--hl)}
+td.mv{white-space:nowrap}td.mv .xh{font-size:12px;padding:4px 6px;min-height:30px}td.mv .xh:disabled{opacity:.25}
+.lvt select{min-height:32px;padding:3px 5px}
+input.n.ovr{border-color:var(--warn);background:var(--hl)}
+.batch{border:1px solid var(--lime);background:var(--hl);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.dsub{font-size:12.5px;font-weight:600;color:var(--sub);margin:10px 0 4px;border-top:1px solid var(--line);padding-top:8px}
+.dsub:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.fdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
 /* section drawing */
 .sect{width:100%;display:block}
 .sect text{font:11px "Segoe UI",Inter,sans-serif;fill:var(--sub)}
@@ -136,7 +144,10 @@ const SYS=["RC concrete","PT concrete","Precast concrete","Steelwork","Composite
 const FOUND=["Raft on piles","Pilecaps on piles","Raft on soil","Shallow footings","In podium (by others)"];
 const SHEETS={A0:[1000,700],A1:[700,480]};
 /* components that sit on floors (from the ENGAGE preset list); the rest are asset-wide */
-const LOCATED=["Residential Apartment","Hotel Guestroom","Office Floor / Workplace","Retail Unit","Parking","Terrace","Amenities","Back of House","Commercial Kitchen","Laundry","Pool","Spa","Loading / Logistics","Atria, Bridges & Links","Substructure & Basement","Structural Frame & Stability","Vertical Transportation","Façade / Building Envelope","Roof","Building Core","Entrance & Lobby","Technical Room","Corridor","Public Washrooms","Internal Walls"];
+/* main function of a floor, using the ENGAGE use list and colours */
+const FUNCS=[["V","Villa","#4f9d54","Villa"],["W","Townhouse","#b8963a","Townhouse"],["R","Residential","#7c5cbf","Residential Apartment"],["O","Office","#3f8fd2","Office Floor / Workplace"],["H","Hotel","#d6567a","Hotel Guestroom"],["T","Retail","#e8913a","Retail Unit"],["P","Parking","#6b7c85","Parking"]];
+const FN=Object.fromEntries(FUNCS.map(f=>[f[0],f])), FCOMP=Object.fromEntries(FUNCS.map(f=>[f[3],f[0]]));
+const LOCATED=["Villa","Townhouse","Residential Apartment","Hotel Guestroom","Office Floor / Workplace","Retail Unit","Parking","Terrace","Amenities","Back of House","Commercial Kitchen","Laundry","Pool","Spa","Loading / Logistics","Atria, Bridges & Links","Substructure & Basement","Structural Frame & Stability","Vertical Transportation","Façade / Building Envelope","Roof","Building Core","Entrance & Lobby","Technical Room","Corridor","Public Washrooms","Internal Walls"];
 const WIDE=["Masterplan & Site Planning","Fire Strategy","Building Services Strategy","ICT, Security & Smart Building","Sustainability & Building Physics","Acoustics & Vibration Strategy","Accessibility & Inclusive Design Strategy","Construction Logistics & Temporary Works","Commissioning, Handover & Operational Readiness","BIM, Information & Design Management","Cost, Value & Risk","Interiors & FF&E Strategy","Signage & Wayfinding","Mixed-Use Interfaces","Site Infrastructure & Utilities","External Works","Public Realm"];
 /* default placement by level kind, used by "Fill from level kinds" */
 const DEF_ON={"Residential Apartment":["T","PH"],"Parking":["B"],"Substructure & Basement":["B","G"],"Structural Frame & Stability":["B","G","MZ","P","T","S","PH","R"],"Vertical Transportation":["B","G","MZ","P","T","S","PH","R"],"Façade / Building Envelope":["G","MZ","P","T","S","PH","R"],"Roof":["R"],"Building Core":["B","G","MZ","P","T","S","PH","R"],"Entrance & Lobby":["G"],"Technical Room":["B","S","R"],"Corridor":["P","T","PH"],"Amenities":["P"],"Pool":["P"],"Terrace":["PH"],"Back of House":["B","G"],"Loading / Logistics":["G"],"Internal Walls":["G","MZ","P","T","PH"],"Retail Unit":["G"],"Public Washrooms":["G","P"]};
@@ -256,19 +267,37 @@ function mkLevels(spec){ /* spec: list of [kind, count, group, L, W, h] bottom->
   const out=[]; let b=spec.filter(s=>s[0]==="B").reduce((n,s)=>n+s[1],0), l=0, m=0;
   spec.forEach(([k,n,g,L,W,h])=>{ for(let i=0;i<n;i++){ let c;
     if(k==="B")c="B"+(b--); else if(k==="G")c="G"; else if(k==="MZ")c="M"+(++m); else if(k==="R")c="RF"; else c="L"+(++l);
-    out.push({c,k,g:k==="T"?g:"",L,W,h}) } });
+    out.push({id:uid(),c,k,g:k==="T"?g:"",f:k==="B"?"P":(k==="T"||k==="PH")?"R":"",L,W,h}) } });
   return out }
+/* level codes follow the order of the floors: B.. from ground down, G, M1.., L(start).., RF then TR for roofs.
+   Returns old code -> new code so component placements and zones follow the floor, not its old name. */
+function renumber(a){ if(a.lstart==null){ const f=a.levels.find(l=>/^L\d+$/.test(l.c)); a.lstart=f?+f.c.slice(1):1 }
+  const nb=a.levels.filter(l=>l.k==="B").length; let b=nb, g=0, m=0, n=a.lstart, rf=0; const map={};
+  a.levels.forEach(l=>{ let c; if(l.k==="B")c="B"+(b--); else if(l.k==="G")c=(++g)>1?"G"+g:"G"; else if(l.k==="MZ")c="M"+(++m); else if(l.k==="R"){rf++; c=rf===1?"RF":rf===2?"TR":"R"+rf} else c="L"+(n++);
+    if(l.c!==c)map[l.c]=c; l.c=c });
+  if(Object.keys(map).length){ const mv=x=>map[x]||x;
+    Object.keys(a.on).forEach(k=>a.on[k]=a.on[k].map(mv).sort((x,y)=>lvIdx(a,x)-lvIdx(a,y)));
+    (a.zl||[]).forEach(z=>z.levels=z.levels.map(mv)) }
+  return map }
+function fixLevels(a){ a.levels.forEach(l=>{ if(!l.id)l.id=uid(); if(l.f==null)l.f=(l.k==="T"||l.k==="PH")?"R":l.k==="B"?"P":"" }) }
 function sampleAsset(id,code,name,spec,cores,o){
   const a=Object.assign({id,code,name,stage:"S3B",sys:"PT concrete",found:"Raft on piles",exc:true,rfps:false,scale:100,sheet:"A0",fill:80,rstyle:"sep",gas:false,proj:false,fls:true,levels:Array.isArray(spec[0])?mkLevels(spec):spec,cols:[],on:{},wide:["Fire Strategy","Building Services Strategy","BIM, Information & Design Management","Sustainability & Building Physics"],zl:[],zret:[]},o||{});
   const names=["Residential Apartment","Building Core","Corridor","Parking","Substructure & Basement","Structural Frame & Stability","Façade / Building Envelope","Roof","Entrance & Lobby","Technical Room","Amenities","Pool","Vertical Transportation"];
   names.forEach(n=>{ if(n==="Building Core")cores.forEach(ci=>a.cols.push({id:uid(),c:n,i:ci})); else a.cols.push({id:uid(),c:n,i:""}) });
   fillDefaults(a); return a }
-function fillDefaults(a){ a.cols.forEach(col=>{ const ks=DEF_ON[col.c]||[]; a.on[col.id]=a.levels.filter(l=>ks.includes(l.k)).map(l=>l.c) }) }
+function fillDefaults(a){ fixLevels(a);
+  /* a floor's main function places its use component; add the column if the asset doesn't have it yet */
+  FUNCS.forEach(([fid,,,cn])=>{ if(a.levels.some(l=>l.f===fid)&&!a.cols.some(c=>c.c===cn))a.cols.unshift({id:uid(),c:cn,i:""}) });
+  a.cols.forEach(col=>{ const fid=FCOMP[col.c]; if(fid){ if(!col.i)a.on[col.id]=a.levels.filter(l=>l.f===fid).map(l=>l.c); return }
+    const ks=DEF_ON[col.c]||[]; a.on[col.id]=a.levels.filter(l=>ks.includes(l.k)).map(l=>l.c) }) }
+/* changing a floor's main function moves the floor between use components (the column is added if needed) */
+function placeFunc(a,l){ FUNCS.forEach(([fid,,,cn])=>{ a.cols.filter(c=>c.c===cn&&!c.i).forEach(col=>{ const on=a.on[col.id]||(a.on[col.id]=[]); const i=on.indexOf(l.c); if(fid!==l.f&&i>=0)on.splice(i,1) }) });
+  const f=FN[l.f]; if(!f)return; let col=a.cols.find(c=>c.c===f[3]&&!c.i); if(!col){ col={id:uid(),c:f[3],i:""}; a.cols.unshift(col); a.on[col.id]=[] } const on=a.on[col.id]||(a.on[col.id]=[]); if(!on.includes(l.c)){ on.push(l.c); on.sort((x,y)=>lvIdx(a,x)-lvIdx(a,y)) } }
 /* AHR Residence Tower RT0 floors as the register groups them (architectural plan types). Plate size assumed 50 x 30 m. */
-function rt0Levels(){ const out=[{c:"L3",k:"P",g:"",L:50,W:30,h:4.5}], g={4:"A",5:"B",7:"E",18:"C",19:"F",21:"H",23:"D"};
-  for(let i=4;i<=27;i++){ let gr=g[i]; if(!gr)gr=i<18?(i%2?"B":"A"):(i%2?"D":"C"); out.push({c:"L"+i,k:"T",g:gr,L:50,W:30,h:3.5}) }
-  [[28,"PH"],[29,"PH"],[30,"S"],[31,"PH"],[32,"S"]].forEach(([i,k])=>out.push({c:"L"+i,k,g:"",L:50,W:30,h:k==="S"?3:4}));
-  out.push({c:"RF",k:"R",g:"",L:50,W:30,h:3},{c:"TR",k:"R",g:"",L:30,W:20,h:3}); return out }
+function rt0Levels(){ const out=[{id:uid(),c:"L3",k:"P",g:"",f:"",L:50,W:30,h:4.5}], g={4:"A",5:"B",7:"E",18:"C",19:"F",21:"H",23:"D"};
+  for(let i=4;i<=27;i++){ let gr=g[i]; if(!gr)gr=i<18?(i%2?"B":"A"):(i%2?"D":"C"); out.push({id:uid(),c:"L"+i,k:"T",g:gr,f:"R",L:50,W:30,h:3.5}) }
+  [[28,"PH"],[29,"PH"],[30,"S"],[31,"PH"],[32,"S"]].forEach(([i,k])=>out.push({id:uid(),c:"L"+i,k,g:"",f:k==="PH"?"R":"",L:50,W:30,h:k==="S"?3:4}));
+  out.push({id:uid(),c:"RF",k:"R",g:"",f:"",L:50,W:30,h:3},{id:uid(),c:"TR",k:"R",g:"",f:"",L:30,W:20,h:3}); return out }
 /* actual RT0 drawing and schedule counts from the AHR register (7 Dec upload), mapped to the reference-list rules */
 const CAL={A:[["General arrangement plans",14,["A01"]],["Partial (enlarged) plans",14,["A19"]],["Reflected ceiling plans",13,["A02"]],["Elevations",3,["A03"]],["Sections",1,["A04"]],["Stair and lift details",2,["A05","A06"]],["Area and parking calculations",4,["A15"]],["Schedules: doors, windows, railings, curtain system",18,["A13","A14","A20","A21"]]],
  S:[["General arrangement plans",15,["S32"]],["Columns and walls setting-out plan",1,["S33"]],["Additional top and bottom reinforcement",4,["S34"]],["Loading plans and loading schedule",9,["S04","S35"]]],
@@ -281,7 +310,7 @@ function sample(){
   const B=sampleAsset("TB","TB","Tower B",[["B",1,"",90,70,4.5],["G",1,"",60,45,6],["P",2,"",60,45,4.5],["T",18,"A",40,28,3.4],["R",1,"",40,28,3]],["Core 2"],{scale:100});
   /* Tower B has no pool */
   const pc=B.cols.find(c=>c.c==="Pool"); B.on[pc.id]=[];
-  const RT=sampleAsset("RT0","RT0","AHR RT0 (check)",rt0Levels(),["Core 1"],{stage:"S4B",sys:"RC concrete",found:"In podium (by others)",exc:false,rstyle:"ga",gas:true,fls:false,cal:true});
+  const RT=sampleAsset("RT0","RT0","AHR RT0 (check)",rt0Levels(),["Core 1"],{stage:"S4B",sys:"RC concrete",found:"In podium (by others)",exc:false,rstyle:"ga",gas:true,fls:false,cal:true,lstart:3});
   ["Parking","Substructure & Basement","Entrance & Lobby","Amenities","Pool"].forEach(n=>{ const c=RT.cols.find(x=>x.c===n); if(c){ RT.cols=RT.cols.filter(x=>x!==c); delete RT.on[c.id] } });
   const tr=RT.cols.find(x=>x.c==="Technical Room"); RT.on[tr.id]=["L19","L30","L32"];
   const ra=RT.cols.find(x=>x.c==="Residential Apartment"); RT.on[ra.id]=RT.levels.filter(l=>l.k==="T"||l.k==="PH").map(l=>l.c);
@@ -309,9 +338,9 @@ function isoLv(c){ if(c==="G")return "GF"; if(c==="RF")return "RF"; const m=c.ma
 function rangeTxt(cs){ return cs.length===1?cs[0]:cs[0]+"–"+cs[cs.length-1] }
 /* unique plans: each typical group is one plan; every other level is its own plan */
 function plans(a){ const P=[], seen={}, ord={};
-  a.levels.forEach(l=>{ if(l.k==="T"&&l.g){ const key="T"+l.g; if(seen[key]){ const p=seen[key]; p.levels.push(l.c); p.L=Math.max(p.L,l.L); p.W=Math.max(p.W,l.W); return }
-      const p={key,k:"T",levels:[l.c],L:l.L,W:l.W,g:l.g}; seen[key]=p; P.push(p) }
-    else{ ord[l.k]=(ord[l.k]||0)+1; P.push({key:(l.k==="B"||l.k==="G"||l.k==="R")?l.c:l.k+ord[l.k],k:l.k,levels:[l.c],L:l.L,W:l.W}) } });
+  a.levels.forEach(l=>{ if(l.k==="T"&&l.g){ const key="T"+l.g; if(seen[key]){ const p=seen[key]; p.levels.push(l.c); p.L=Math.max(p.L,l.L); p.W=Math.max(p.W,l.W); p.sp=Math.max(p.sp,+l.sp||0); return }
+      const p={key,k:"T",levels:[l.c],L:l.L,W:l.W,g:l.g,sp:+l.sp||0}; seen[key]=p; P.push(p) }
+    else{ ord[l.k]=(ord[l.k]||0)+1; P.push({key:(l.k==="B"||l.k==="G"||l.k==="R")?l.c:l.k+ord[l.k],k:l.k,levels:[l.c],L:l.L,W:l.W,sp:+l.sp||0}) } });
   P.forEach(p=>p.label=p.k==="T"?`Typical ${p.g} (${rangeTxt(p.levels)})`:`${KINDS[p.k][0]} ${p.levels[0]}`);
   return P }
 function cap(a){ const s=SHEETS[a.sheet]||SHEETS.A0, f=(a.fill||80)/100; return [s[0]*a.scale/1000*f, s[1]*a.scale/1000*f] }
@@ -326,9 +355,9 @@ function expand(a,r,P){ const out=[]; if(!r.on||!condOk(a,r))return {items:out,w
   const ks=r.k, mp=P.filter(p=>!ks||ks.includes(p.k)); let why="";
   const add=(key,title,levels,extra)=>out.push(Object.assign({key:r.id+"|"+key,rule:r.id,d:r.d,t:r.t,title,levels,comps:levels.length?compsOn(a,levels):[],from:r.from},extra||{}));
   if(r.basis==="fixed"){ for(let i=1;i<=r.n;i++)add("x"+i,r.title+(r.n>1?` – ${i} of ${r.n}`:""),[]); why=`${r.n} per asset` }
-  else if(r.basis==="plan"){ let t=0; mp.forEach(p=>{ const n=r.sheets===false?1:tiles(a,p.L,p.W)*r.n; t+=n; for(let i=1;i<=n;i++)add(p.key+"|"+i,`${r.title} – ${p.label}${n>1?` (part ${i} of ${n})`:""}`,p.levels.slice(),{plan:p.key}) });
+  else if(r.basis==="plan"){ let t=0; mp.forEach(p=>{ const n=r.sheets===false?1:(p.sp||tiles(a,p.L,p.W))*r.n; t+=n; for(let i=1;i<=n;i++)add(p.key+"|"+i,`${r.title} – ${p.label}${n>1?` (part ${i} of ${n})`:""}`,p.levels.slice(),{plan:p.key}) });
     why=r.sheets===false?`${mp.length} unique plan${mp.length===1?"":"s"} × 1`:`${mp.length} unique plan${mp.length===1?"":"s"}, ${t} sheet${t===1?"":"s"} at 1:${a.scale} on ${a.sheet}` }
-  else if(r.basis==="found"){ const l=r.top?a.levels[a.levels.length-1]:a.levels[0]; if(l){ const n=tiles(a,l.L,l.W); for(let i=1;i<=n;i++)add(l.c+"|"+i,`${r.title}${n>1?` (part ${i} of ${n})`:""}`,[l.c],{plan:l.c}); why=`${r.top?"top":"lowest"} level ${l.c}, ${n} sheet${n===1?"":"s"}` } }
+  else if(r.basis==="found"){ const l=r.top?a.levels[a.levels.length-1]:a.levels[0]; if(l){ const n=+l.sp||tiles(a,l.L,l.W); for(let i=1;i<=n;i++)add(l.c+"|"+i,`${r.title}${n>1?` (part ${i} of ${n})`:""}`,[l.c],{plan:l.c}); why=`${r.top?"top":"lowest"} level ${l.c}, ${n} sheet${n===1?"":"s"}` } }
   else if(r.basis==="group"){ const n=Math.ceil(mp.length/(r.per||4)); for(let i=1;i<=n;i++)add("g"+i,`${r.title.replace(/\s*\(.*\)$/,"")} – sheet ${i} of ${n}`,[]); why=`${mp.length} plans ÷ ${r.per} per sheet` }
   else if(r.basis==="elev"){ const H=a.levels.reduce((s,l)=>s+(+l.h||0),0), Lm=Math.max(...a.levels.map(l=>+l.L||0)), [cl,cw]=cap(Object.assign({},a,{scale:Math.max(200,a.scale)})), per=Math.max(1,Math.ceil(H/cl)*Math.ceil(Lm/cw));
     ["North","East","South","West"].forEach(e=>{ for(let i=1;i<=per;i++)add(e+"|"+i,`${r.title} – ${e}${per>1?` (part ${i} of ${per})`:""}`,[]) }); why=`4 elevations × ${per} sheet${per===1?"":"s"} at 1:${Math.max(200,a.scale)} (${Math.round(H)} m high)` }
@@ -379,7 +408,8 @@ function section(a,opt){ opt=opt||{}; const L=a.levels.slice().reverse(), maxL=M
   let lastY=-99;
   L.forEach((l,i)=>{ const y=top+i*rowH, bw=(w-labW-10)*(+l.L||1)/maxL, x=labW+((w-labW-10)-bw)/2, col=KINDS[l.k][1];
     const fill=opt.fill?opt.fill(l):col, op=opt.fill?1:(l.k==="T"?({A:.95,B:.75,C:.55}[l.g]||.7):.9);
-    s+=`<rect x="${x.toFixed(1)}" y="${y+1}" width="${bw.toFixed(1)}" height="${rowH-2}" rx="1.5" fill="${fill}" fill-opacity="${op}"><title>${esc(l.c)} · ${KINDS[l.k][0]}${l.g?" "+l.g:""} · ${l.L}×${l.W} m</title></rect>`;
+    s+=`<rect x="${x.toFixed(1)}" y="${y+1}" width="${bw.toFixed(1)}" height="${rowH-2}" rx="1.5" fill="${fill}" fill-opacity="${op}"><title>${esc(l.c)} · ${KINDS[l.k][0]}${l.g?" "+l.g:""}${l.f&&FN[l.f]?" · "+FN[l.f][1]:""} · ${l.L}×${l.W} m</title></rect>`;
+    if(!opt.fill&&l.f&&FN[l.f])s+=`<rect x="${(x-6).toFixed(1)}" y="${y+1}" width="4" height="${rowH-2}" rx="1" fill="${FN[l.f][2]}"/>`;
     const grpStart=l.k!=="T"||!L[i-1]||L[i-1].g!==l.g||L[i-1].k!=="T";
     if((rowH>=12||grpStart||l.k!=="T")&&y+rowH-lastY>=11){ lastY=y+rowH; s+=`<text x="${labW-6}" y="${y+rowH-3}" text-anchor="end">${esc(l.c)}</text>` }
     if(l.k==="T"&&grpStart){ let n=0; for(let j=i;j<L.length&&L[j].k==="T"&&L[j].g===l.g;j++)n++; s+=`<text x="${w-2}" y="${y+Math.min(n*rowH/2+4,n*rowH-2)}" text-anchor="end">Typ ${esc(l.g)} ×${n}</text>` }
@@ -388,13 +418,27 @@ function section(a,opt){ opt=opt||{}; const L=a.levels.slice().reverse(), maxL=M
   return s+"</svg>" }
 
 /* ---- tab 1 ---- */
-function vLevels(){ const a=A(), P=plans(a), [cl,cw]=cap(a);
-  const kopt=k=>Object.entries(KINDS).map(([x,[n]])=>`<option value="${x}" ${x===k?"selected":""}>${n}</option>`).join("");
-  const rows=a.levels.slice().reverse().map(l=>`<tr><td><b>${esc(l.c)}</b></td><td><select data-lv="k" data-c="${esc(l.c)}" aria-label="Kind of ${esc(l.c)}">${kopt(l.k)}</select></td><td>${l.k==="T"?`<input type="text" style="width:46px" data-lv="g" data-c="${esc(l.c)}" value="${esc(l.g)}" aria-label="Typical group of ${esc(l.c)}">`:`<span class="mut">–</span>`}</td><td><input type="number" class="n" data-lv="L" data-c="${esc(l.c)}" value="${l.L}" aria-label="Plate length ${esc(l.c)}"></td><td><input type="number" class="n" data-lv="W" data-c="${esc(l.c)}" value="${l.W}" aria-label="Plate width ${esc(l.c)}"></td><td><input type="number" class="n" step="0.1" data-lv="h" data-c="${esc(l.c)}" value="${l.h}" aria-label="Floor height ${esc(l.c)}"></td><td class="num">${tiles(a,l.L,l.W)}</td></tr>`).join("");
-  const qs=quickSpec(a);
-  return `<h2>${esc(a.name)}: levels and floor plates</h2><p class="lead">Define the floors once. Typical floors that share a plan carry the same group letter, so they count as one plan for drawings. Plate size, GA scale and sheet size decide how many sheets each plan needs.</p>
+function vLevels(){ const a=A(), P=plans(a), [cl,cw]=cap(a), sel=UI.lsel||(UI.lsel=new Set());
+  [...sel].forEach(id=>{ if(!a.levels.some(l=>l.id===id))sel.delete(id) });
+  const kopt=(k,blank)=>(blank?`<option value="">Keep</option>`:"")+Object.entries(KINDS).map(([x,[n]])=>`<option value="${x}" ${x===k?"selected":""}>${n}</option>`).join("");
+  const fopt=(f,blank)=>(blank?`<option value="*">Keep</option>`:"")+`<option value="" ${!f&&!blank?"selected":""}>None</option>`+FUNCS.map(([x,n])=>`<option value="${x}" ${x===f?"selected":""}>${n}</option>`).join("");
+  const yn=(id,v,yes,no)=>`<select id="${id}"><option value="1" ${v?"selected":""}>${yes||"Yes"}</option><option value="0" ${v?"":"selected"}>${no||"No"}</option></select>`;
+  const L=a.levels.slice().reverse(), top=a.levels.length-1;
+  const rows=L.map(l=>{ const i=lvIdx(a,l.c), auto=tiles(a,l.L,l.W);
+    return `<tr class="${sel.has(l.id)?"ck":""}"><td><input type="checkbox" data-ls="${l.id}" ${sel.has(l.id)?"checked":""} aria-label="Select ${esc(l.c)}"></td><td><b>${esc(l.c)}</b></td>
+    <td class="mv"><button class="xh" data-a="lvmv" data-id="${l.id}" data-d="1" ${i===top?"disabled":""} title="Move up one floor" aria-label="Move ${esc(l.c)} up">▲</button><button class="xh" data-a="lvmv" data-id="${l.id}" data-d="-1" ${i===0?"disabled":""} title="Move down one floor" aria-label="Move ${esc(l.c)} down">▼</button></td>
+    <td><select data-lv="k" data-id="${l.id}" aria-label="Kind of ${esc(l.c)}">${kopt(l.k)}</select></td>
+    <td><select data-lv="f" data-id="${l.id}" aria-label="Main function of ${esc(l.c)}">${fopt(l.f)}</select></td>
+    <td>${l.k==="T"?`<input type="text" style="width:46px" data-lv="g" data-id="${l.id}" value="${esc(l.g)}" aria-label="Typical group of ${esc(l.c)}">`:`<span class="mut">–</span>`}</td>
+    <td><input type="number" class="n" data-lv="L" data-id="${l.id}" value="${l.L}" aria-label="Plate length ${esc(l.c)}"></td><td><input type="number" class="n" data-lv="W" data-id="${l.id}" value="${l.W}" aria-label="Plate width ${esc(l.c)}"></td><td><input type="number" class="n" step="0.1" data-lv="h" data-id="${l.id}" value="${l.h}" aria-label="Floor height ${esc(l.c)}"></td>
+    <td><input type="number" class="n ${l.sp?"ovr":""}" min="1" data-lv="sp" data-id="${l.id}" value="${l.sp||""}" placeholder="${auto}" aria-label="Sheets per plan ${esc(l.c)} (blank = from plate size)"></td></tr>` }).join("");
+  const qs=quickSpec(a), uses=FUNCS.filter(f=>a.levels.some(l=>l.f===f[0]));
+  const groups=[...new Set(a.levels.filter(l=>l.k==="T").map(l=>l.g))];
+  const pickOpts=`<option value="">Select floors…</option><option value="all">All floors</option><option value="none">Clear selection</option><optgroup label="By kind">${Object.entries(KINDS).filter(([k])=>a.levels.some(l=>l.k===k)).map(([k,[n]])=>`<option value="k:${k}">${n}</option>`).join("")}</optgroup>${groups.length?`<optgroup label="By typical group">${groups.map(g=>`<option value="g:${esc(g)}">Typical ${esc(g)}</option>`).join("")}</optgroup>`:""}${uses.length?`<optgroup label="By function">${uses.map(f=>`<option value="f:${f[0]}">${f[1]}</option>`).join("")}</optgroup>`:""}`;
+  return `<h2>${esc(a.name)}: levels and floor plates</h2><p class="lead">Define the floors once. Typical floors that share a plan carry the same group letter, so they count as one plan for drawings. Plate size, GA scale and sheet size decide how many sheets each plan needs; type a number in Sheets per plan to override it.</p>
   <div class="grid2"><div class="card pan">${section(a)}<div class="sm mut" style="margin-top:6px">${a.levels.length} levels · ${P.length} unique plans · ${Math.round(a.levels.reduce((s,l)=>s+(+l.h||0),0))} m high</div>
-    <div style="margin-top:8px">${Object.entries(KINDS).filter(([k])=>a.levels.some(l=>l.k===k)).map(([k,[n,c]])=>`<span class="k" style="background:${c}">${n}</span> `).join("")}</div></div>
+    <div style="margin-top:8px">${Object.entries(KINDS).filter(([k])=>a.levels.some(l=>l.k===k)).map(([k,[n,c]])=>`<span class="k" style="background:${c}">${n}</span> `).join("")}</div>
+    <div class="sm" style="margin-top:8px"><b>Uses in this asset:</b> ${uses.length?uses.map(f=>`<span class="tag"><span class="fdot" style="background:${f[2]}"></span>${f[1]} ×${a.levels.filter(l=>l.f===f[0]).length}</span>`).join(""):`<span class="mut">none set</span>`}<div class="mut">Taken from each floor's main function; these drive the ENGAGE component presets.</div></div></div>
   <div><div class="card"><h3 style="margin-top:0">Quick setup</h3><div class="fgrid">
     <label class="f">Basements<input type="number" id="q-b" min="0" max="8" value="${qs.b}"></label>
     <label class="f">Mezzanines<input type="number" id="q-m" min="0" max="3" value="${qs.m}"></label>
@@ -402,22 +446,37 @@ function vLevels(){ const a=A(), P=plans(a), [cl,cw]=cap(a);
     <label class="f">Typical floors per group<input type="text" id="q-t" value="${esc(qs.t)}" placeholder="e.g. 13, 15, 10"></label>
     <label class="f">Service / plant levels<input type="number" id="q-s" min="0" max="5" value="${qs.s}"></label>
     <label class="f">Penthouse levels<input type="number" id="q-ph" min="0" max="6" value="${qs.ph}"></label></div>
-    <div class="bar" style="margin:10px 0 0"><button class="btn pri" data-a="quick">Rebuild levels</button><span class="sm mut">Keeps plate sizes by kind and re-places components by level kind.</span></div></div>
-  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Drawing basis</h3><div class="fgrid">
-    <label class="f">Structural system<select id="s-sys">${SYS.map(x=>`<option ${x===a.sys?"selected":""}>${x}</option>`).join("")}</select></label>
-    <label class="f">Foundations<select id="s-found">${FOUND.map(x=>`<option ${x===a.found?"selected":""}>${x}</option>`).join("")}</select></label>
+    <div class="bar" style="margin:10px 0 0"><button class="btn pri" data-a="quick">Rebuild levels</button><span class="sm mut">Keeps plate sizes by kind and re-places components by level kind and function.</span></div></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Drawing basis: all disciplines</h3><div class="fgrid">
     <label class="f">GA scale<select id="s-scale">${[100,150,200].map(x=>`<option value="${x}" ${x==a.scale?"selected":""}>1:${x}</option>`).join("")}</select></label>
     <label class="f">Sheet size<select id="s-sheet">${Object.keys(SHEETS).map(x=>`<option ${x===a.sheet?"selected":""}>${x}</option>`).join("")}</select></label>
     <label class="f">Plan fill of drawing area (%)<input type="number" id="s-fill" min="40" max="100" value="${a.fill}"></label>
     <label class="f">Current stage<select id="s-stage">${STAGES.map(x=>`<option ${x===a.stage?"selected":""}>${x}</option>`).join("")}</select></label>
-    <label class="f"><span>Excavation and shoring</span><select id="s-exc"><option value="1" ${a.exc?"selected":""}>Yes</option><option value="0" ${a.exc?"":"selected"}>No</option></select></label>
-    <label class="f"><span>Roof feature structure</span><select id="s-rfps"><option value="1" ${a.rfps?"selected":""}>Yes</option><option value="0" ${a.rfps?"":"selected"}>No</option></select></label>
-    <label class="f"><span>Structural reinforcement shown as</span><select id="s-rstyle"><option value="sep" ${a.rstyle!=="ga"?"selected":""}>Top and bottom plans per floor type</option><option value="ga" ${a.rstyle==="ga"?"selected":""}>GA plans + additional reinforcement</option></select></label>
-    <label class="f"><span>Gas supply</span><select id="s-gas"><option value="1" ${a.gas?"selected":""}>Yes</option><option value="0" ${a.gas?"":"selected"}>No</option></select></label>
-    <label class="f"><span>Fire strategy plans by this team</span><select id="s-fls"><option value="1" ${a.fls!==false?"selected":""}>Yes</option><option value="0" ${a.fls!==false?"":"selected"}>No, by a fire consultant</option></select></label>
-    <label class="f"><span>Carries project-wide deliverables</span><select id="s-proj"><option value="1" ${a.proj?"selected":""}>Yes (notes, schematics, reports, specs)</option><option value="0" ${a.proj?"":"selected"}>No</option></select></label></div>
-    <p class="sm mut" style="margin:8px 0 0">One ${a.sheet} sheet at 1:${a.scale} holds about ${Math.round(cl)} × ${Math.round(cw)} m of plan.</p></div>
-  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Levels</h3><div class="scroll" style="max-height:52vh;overflow:auto"><table><thead><tr><th>Level</th><th>Kind</th><th>Typ. group</th><th class="num">Plate L (m)</th><th class="num">Plate W (m)</th><th class="num">Height (m)</th><th class="num">Sheets per plan</th></tr></thead><tbody>${rows}</tbody></table></div></div></div></div>` }
+    <label class="f"><span>Carries project-wide deliverables</span>${yn("s-proj",a.proj,"Yes (notes, schematics, reports, specs)","No")}</label></div>
+    <p class="sm mut" style="margin:8px 0 0">One ${a.sheet} sheet at 1:${a.scale} holds about ${Math.round(cl)} × ${Math.round(cw)} m of plan. Elevations are drawn at 1:200 or smaller.</p></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Drawing basis: by discipline</h3>
+    <div class="dsub">Structure</div><div class="fgrid">
+    <label class="f">Structural system<select id="s-sys">${SYS.map(x=>`<option ${x===a.sys?"selected":""}>${x}</option>`).join("")}</select></label>
+    <label class="f">Foundations<select id="s-found">${FOUND.map(x=>`<option ${x===a.found?"selected":""}>${x}</option>`).join("")}</select></label>
+    <label class="f"><span>Excavation and shoring</span>${yn("s-exc",a.exc)}</label>
+    <label class="f"><span>Roof feature structure</span>${yn("s-rfps",a.rfps)}</label>
+    <label class="f"><span>Reinforcement shown as</span><select id="s-rstyle"><option value="sep" ${a.rstyle!=="ga"?"selected":""}>Top and bottom plans per floor type</option><option value="ga" ${a.rstyle==="ga"?"selected":""}>GA plans + additional reinforcement</option></select></label></div>
+    <div class="dsub">Public health</div><div class="fgrid"><label class="f"><span>Gas supply</span>${yn("s-gas",a.gas)}</label></div>
+    <div class="dsub">Fire protection</div><div class="fgrid"><label class="f"><span>Fire strategy plans by this team</span>${yn("s-fls",a.fls!==false,"Yes","No, by a fire consultant")}</label></div>
+    <p class="sm mut" style="margin:8px 0 0">Architecture and MEP use the common basis only for now.</p></div></div></div>
+  <div class="card" style="margin-top:14px"><div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Levels</h3><span class="sp"></span><select id="lpick" aria-label="Select floors">${pickOpts}</select><span class="sm mut">${sel.size} selected</span></div>
+    ${sel.size?`<div class="batch"><b>Change ${sel.size} selected floor${sel.size===1?"":"s"}</b><span class="sm mut">Blank fields are left as they are.</span>
+      <div class="fgrid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:6px">
+      <label class="f">Kind<select id="b-k">${kopt("",true)}</select></label>
+      <label class="f">Main function<select id="b-f">${fopt("",true)}</select></label>
+      <label class="f">Typical group<input type="text" id="b-g" placeholder="Keep"></label>
+      <label class="f">Plate L (m)<input type="number" id="b-L" placeholder="Keep"></label>
+      <label class="f">Plate W (m)<input type="number" id="b-W" placeholder="Keep"></label>
+      <label class="f">Height (m)<input type="number" step="0.1" id="b-h" placeholder="Keep"></label>
+      <label class="f">Sheets per plan<input type="text" id="b-sp" placeholder="Keep (auto = from plate)"></label></div>
+      <div class="bar" style="margin:8px 0 0"><button class="btn pri" data-a="batch">Apply to selected</button>
+      <span class="sp"></span><label class="sm" for="b-to">Move selected to sit above</label><select id="b-to">${`<option value="-1">the bottom (below ${esc(a.levels[0].c)})</option>`+a.levels.filter(l=>!sel.has(l.id)).slice().reverse().map(l=>`<option value="${l.id}">${esc(l.c)}${l.k!=="T"?" · "+KINDS[l.k][0]:""}</option>`).join("")}</select><button class="btn" data-a="lvto">Move</button></div></div>`:`<p class="sm mut" style="margin:0 0 6px">Tick floors (or use Select floors) to change several at once or move them as a block. ▲ ▼ move a single floor. Floors are renumbered and their components and zones move with them.</p>`}
+    <div class="scroll" style="max-height:60vh;overflow:auto"><table class="lvt"><thead><tr><th></th><th>Level</th><th>Move</th><th>Kind</th><th>Main function</th><th>Typ. group</th><th class="num">Plate L (m)</th><th class="num">Plate W (m)</th><th class="num">Height (m)</th><th class="num">Sheets per plan</th></tr></thead><tbody>${rows}</tbody></table></div></div>` }
 function quickSpec(a){ const c=k=>a.levels.filter(l=>l.k===k).length; const g=[]; a.levels.forEach(l=>{ if(l.k==="T"){ const last=g[g.length-1]; if(last&&last.g===l.g)last.n++; else g.push({g:l.g,n:1}) } });
   return {b:c("B"),m:c("MZ"),p:c("P"),t:g.map(x=>x.n).join(", "),s:c("S"),ph:c("PH")} }
 function quickRebuild(a){ const v=id=>document.getElementById(id).value; const pick=k=>a.levels.find(l=>l.k===k)||a.levels.find(l=>l.k==="T")||{L:45,W:30,h:3.4};
@@ -429,7 +488,7 @@ function quickRebuild(a){ const v=id=>document.getElementById(id).value; const p
   ts.forEach((n,i)=>{ const g=String.fromCharCode(65+i); spec.push(["T",n,g,...tsz(g)]); if(s&&i===half-1)spec.push(["S",1,"",...sz("S")]) });
   if(s>1)spec.push(["S",s-1,"",...sz("S")]); if(!ts.length&&s)spec.push(["S",s,"",...sz("S")]);
   if(ph)spec.push(["PH",ph,"",...sz("PH")]); spec.push(["R",1,"",...sz("R")]);
-  const before=a.levels.length; a.levels=mkLevels(spec); fillDefaults(a);
+  const before=a.levels.length; a.levels=mkLevels(spec); renumber(a); fillDefaults(a);
   logPush(`${a.name}: levels rebuilt (${before} → ${a.levels.length}). Components re-placed by level kind; zones re-derived.`) }
 
 /* ---- tab 2 ---- */
@@ -439,7 +498,7 @@ function vComponents(){ const a=A(), L=a.levels.slice().reverse();
   const avail=LOCATED.filter(c=>!a.cols.some(x=>x.c===c)), multi=["Building Core","Residential Apartment","Retail Unit","Technical Room","Amenities"].filter(c=>a.cols.some(x=>x.c===c));
   return `<h2>${esc(a.name)}: components on levels</h2><p class="lead">Instead of typing level ranges for each component, paint each component onto the floors it occupies. Click a cell, or press and drag down a column. A component that occurs more than once (for example two cores) gets one column per instance.</p>
   <div class="bar"><select id="addc" aria-label="Add a component"><option value="">+ Add component…</option>${avail.map(c=>`<option>${esc(c)}</option>`).join("")}${multi.length?`<optgroup label="Another instance of">${multi.map(c=>`<option value="+${esc(c)}">${esc(c)}</option>`).join("")}</optgroup>`:""}</select>
-    <button class="btn" data-a="filldef">Fill from level kinds</button><span class="sp"></span><span class="sm mut">${a.cols.length} placed components · ${a.levels.length} levels</span></div>
+    <button class="btn" data-a="filldef">Fill from level kinds and functions</button><span class="sp"></span><span class="sm mut">${a.cols.length} placed components · ${a.levels.length} levels</span></div>
   <div class="pgw" id="pgw"><table class="pg"><thead><tr><th class="lv">Level</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
   <h3>Asset-wide components (no floors)</h3><p class="sm mut" style="margin:0 0 6px">Strategies and project-wide topics apply to the whole asset. They feed interfaces and reports, not floor plans.</p>
   <div>${WIDE.map(c=>`<button class="chipb ${a.wide.includes(c)?"on":""}" data-a="wide" data-c="${esc(c)}" aria-pressed="${a.wide.includes(c)}">${esc(c)}</button>`).join("")}</div>` }
@@ -583,7 +642,7 @@ function render(){ const main=document.getElementById("main"), y=scrollY, pg=doc
   const pg2=document.getElementById("pgw"); if(pg2&&pgs){pg2.scrollTop=pgs[0];pg2.scrollLeft=pgs[1]}
   if(fid&&fid.startsWith("mf-q")){ const e=document.getElementById(fid); if(e){e.focus(); e.setSelectionRange(e.value.length,e.value.length)} }
   scrollTo(0,y); window.claude?.hot?.snapshot?.(()=>({S,tab})) }
-function boot(d){ S=load(d&&d.S)||sample(); if(!S.midp||!Object.keys(S.midp).length){ S.assets.forEach(a=>{ S.midp[a.id]=[]; generate(a).items.forEach(i=>S.midp[a.id].push(mkRow(a,i))); seedStatus(a) }); ensureZids(); logPush("Sample MIDP generated for Tower A and Tower B from floors and the reference list.") }
+function boot(d){ S=load(d&&d.S)||sample(); S.assets.forEach(fixLevels); if(!S.midp||!Object.keys(S.midp).length){ S.assets.forEach(a=>{ S.midp[a.id]=[]; generate(a).items.forEach(i=>S.midp[a.id].push(mkRow(a,i))); seedStatus(a) }); ensureZids(); logPush("Sample MIDP generated for Tower A and Tower B from floors and the reference list.") }
   addEventListener("hashchange",route); route() }
 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(!b)return; const a=A(), act=b.dataset.a;
@@ -591,7 +650,16 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(
   else if(act==="undo"){ if(UNDO.length){ REDO.push(JSON.stringify(S)); S=JSON.parse(UNDO.pop()); save(); render() } }
   else if(act==="reset"){ change(()=>{ const keep=UNDO; S=sample(); S.assets.forEach(x=>{ S.midp[x.id]=[]; generate(x).items.forEach(i=>S.midp[x.id].push(mkRow(x,i))); seedStatus(x) }); ensureZids(); logPush("Sample reset.") }) }
   else if(act==="quick")change(()=>quickRebuild(a));
-  else if(act==="filldef")change(()=>{ fillDefaults(a); logPush(`${a.name}: components re-placed from level kinds.`) });
+  else if(act==="lvmv")change(()=>{ const i=a.levels.findIndex(l=>l.id===b.dataset.id), j=i+(+b.dataset.d); if(j<0||j>=a.levels.length)return; const L=a.levels, x=L[i], was=x.c; L[i]=L[j]; L[j]=x; renumber(a); logPush(`${a.name}: floor ${was} moved ${+b.dataset.d>0?"up":"down"} to ${x.c}; floors renumbered, components and zones moved with it.`) });
+  else if(act==="lvto")change(()=>{ const to=document.getElementById("b-to").value, S2=UI.lsel, mv=a.levels.filter(l=>S2.has(l.id)), rest=a.levels.filter(l=>!S2.has(l.id)); if(!mv.length)return;
+    const was=mv.map(l=>l.c); const at=to==="-1"?0:rest.findIndex(l=>l.id===to)+1; a.levels=rest.slice(0,at).concat(mv,rest.slice(at)); renumber(a);
+    logPush(`${a.name}: ${was.length===1?"floor "+was[0]:was.length+" floors ("+rangeTxt(was)+")"} moved to ${rangeTxt(mv.map(l=>l.c))}; floors renumbered, components and zones moved with them.`) });
+  else if(act==="batch")change(()=>{ const v=id=>document.getElementById(id).value, ids=UI.lsel, n0=a.levels.filter(l=>ids.has(l.id)); let kindChanged=false;
+    n0.forEach(l=>{ if(v("b-k")){ l.k=v("b-k"); l.g=l.k==="T"?(l.g||"A"):""; kindChanged=true } if(v("b-f")!=="*"){ l.f=v("b-f") } if(v("b-g").trim()&&l.k==="T")l.g=v("b-g").trim().toUpperCase().slice(0,2);
+      ["L","W","h"].forEach(k=>{ if(v("b-"+k)!=="")l[k]=Math.max(0,+v("b-"+k)||0) }); const sp=v("b-sp").trim(); if(sp!==""){ l.sp=/^a/i.test(sp)?0:Math.max(1,+sp||1) } });
+    if(kindChanged)renumber(a); if(v("b-f")!=="*")n0.forEach(l=>placeFunc(a,l));
+    logPush(`${a.name}: ${n0.length} floors updated in one go.`) });
+  else if(act==="filldef")change(()=>{ fillDefaults(a); logPush(`${a.name}: components re-placed from level kinds and main functions.`) });
   else if(act==="colrm")change(()=>{ const c=a.cols.find(x=>x.id===b.dataset.id); a.cols=a.cols.filter(x=>x.id!==b.dataset.id); delete a.on[b.dataset.id]; logPush(`${a.name}: ${c.c}${c.i?" · "+c.i:""} removed from floors.`) });
   else if(act==="wide")change(()=>{ const c=b.dataset.c; a.wide=a.wide.includes(c)?a.wide.filter(x=>x!==c):a.wide.concat(c) });
   else if(act==="ed"){ UI.ed=b.dataset.d; render() }
@@ -605,7 +673,9 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(
     navigator.clipboard.writeText(csv).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy as CSV",1500)},()=>{b.textContent="Copy blocked";setTimeout(()=>b.textContent="Copy as CSV",1500)}) }
 });
 document.addEventListener("change",e=>{ const t=e.target, a=A();
-  if(t.dataset.lv)change(()=>{ const l=a.levels.find(x=>x.c===t.dataset.c); const f=t.dataset.lv; if(f==="k"){ l.k=t.value; l.g=t.value==="T"?(l.g||"A"):"" } else if(f==="g")l.g=t.value.trim().toUpperCase().slice(0,2)||"A"; else l[f]=Math.max(0,+t.value||0) });
+  if(t.dataset.lv)change(()=>{ const l=a.levels.find(x=>x.id===t.dataset.id); const f=t.dataset.lv; if(f==="k"){ l.k=t.value; l.g=t.value==="T"?(l.g||"A"):""; renumber(a) } else if(f==="g")l.g=t.value.trim().toUpperCase().slice(0,2)||"A"; else if(f==="f"){ l.f=t.value; placeFunc(a,l) } else if(f==="sp")l.sp=t.value===""?0:Math.max(1,+t.value||1); else l[f]=Math.max(0,+t.value||0) });
+  else if(t.dataset.ls){ const s=UI.lsel; t.checked?s.add(t.dataset.ls):s.delete(t.dataset.ls); render() }
+  else if(t.id==="lpick"){ const v=t.value, s=UI.lsel; if(v==="all")a.levels.forEach(l=>s.add(l.id)); else if(v==="none")s.clear(); else if(v){ const [k,x]=[v.slice(0,1),v.slice(2)]; a.levels.forEach(l=>{ if((k==="k"&&l.k===x)||(k==="g"&&l.k==="T"&&l.g===x)||(k==="f"&&l.f===x))s.add(l.id) }) } render() }
   else if(t.id&&t.id.startsWith("s-"))change(()=>{ const k=t.id.slice(2); a[k]=k==="scale"||k==="fill"?+t.value:["exc","rfps","gas","fls","proj"].includes(k)?t.value==="1":t.value; if(k==="scale"||k==="sheet")logPush(`${a.name}: GA basis now 1:${a.scale} on ${a.sheet}.`) });
   else if(t.id==="addc"&&t.value)change(()=>{ let c=t.value, inst=""; if(c.startsWith("+")){ c=c.slice(1); const n=a.cols.filter(x=>x.c===c).length+1; inst=(c==="Building Core"?"Core ":"Instance ")+n; a.cols.filter(x=>x.c===c&&!x.i).forEach((x,i)=>x.i=(c==="Building Core"?"Core ":"Instance ")+(i+1)) }
     const col={id:uid(),c,i:inst}; a.cols.push(col); const ks=DEF_ON[c]||[]; a.on[col.id]=inst?[]:a.levels.filter(l=>ks.includes(l.k)).map(l=>l.c); logPush(`${a.name}: ${c}${inst?" · "+inst:""} added.`) });
