@@ -25,14 +25,21 @@ export async function openApp({ storage, beforeLoad } = {}) {
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss().catch(() => {}); });
-  if (storage) {
-    await context.addInitScript(s => { if (!sessionStorage.getItem('__seeded')) { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.setItem('__seeded', '1'); } }, storage);
+  if (storage) { // set from another file:// page (they share storage). An init script is not safe here: on reload it can see storage as empty and seed again over the saved project
+    await page.goto(pathToFileURL(path.join(ROOT, 'VERSION')).href);
+    await page.evaluate(s => { for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }, storage);
   }
   if (beforeLoad) await beforeLoad(page, context);
   await page.goto(APP_URL);
   await page.waitForFunction(() => typeof window.renderAll === 'function' && document.querySelector('.ptab[data-p]'));
   await page.waitForTimeout(300);
   return { page, context, errors, close: () => context.close() };
+}
+
+/** Reload and wait for the app to start again. */
+export async function reload(page) {
+  await page.waitForTimeout(500); await page.reload();
+  await page.waitForFunction(() => typeof window.renderAll === 'function' && window.MIDP);
 }
 
 export async function pages(page) {

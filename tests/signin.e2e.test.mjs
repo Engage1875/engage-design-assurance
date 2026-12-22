@@ -58,6 +58,7 @@ test('an administrator signs in with an emailed code, opens ENGAGE and approves 
   await page.fill('#newUser', 'colleague@example.com');
   await page.click('#fAddUser button');
   await page.waitForFunction(() => document.getElementById('users').textContent.includes('colleague@example.com'));
+  await page.waitForFunction(() => document.getElementById('audit').textContent.trim()); // the audit list loads after the user list
   assert.match(await page.textContent('#audit'), /approve/);
   assert.deepEqual(errors, []);
 

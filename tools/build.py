@@ -6,6 +6,8 @@ Inputs
   src/ProjectBrief.html  the Project brief app (shown inside the main app)
   data/register.json     the interface register   (REG_PACK)
   data/statutory.json    the statutory approvals  (SAD)
+  data/dep-sample.json   DEP sample deliverables from a real register (DEP_SAMPLE);
+                         made by tools/dep/import_register.py
   VERSION                version label and build date (the app's ENGAGE_BUILD)
 
 Output
@@ -54,7 +56,7 @@ def build(data_dir: pathlib.Path) -> bytes:
     if main.count(BRIEF_MARK) != 1:
         sys.exit("build: src/Engage.html must contain @@BRIEF_BASE64@@ exactly once")
     names = DATA_RE.findall(main)
-    if sorted(names) != [b"register.json", b"statutory.json"]:
+    if sorted(names) != [b"dep-sample.json", b"register.json", b"statutory.json"]:
         sys.exit(f"build: unexpected data placeholders {names}")
 
     version, built = read_version()

@@ -13,6 +13,8 @@ browser's storage and in saved project files.
 | `src/ProjectBrief.html` | The Project brief app, shown inside the main app |
 | `data/register.json` | The interface component register (47 components, 3,074 interfaces) |
 | `data/statutory.json` | The statutory approvals register (233 approvals) |
+| `data/dep-sample.json` | Design earned progress sample: AHR Residence Tower RT0 deliverables, made by `tools/dep/import_register.py` |
+| `tools/dep/` | Drawing register (MIDP) import for the DEP sample, and its selection rules (`ahr-rt0.config.json`) |
 | `VERSION` | Version label and build date (the app's single version constant) |
 | `tools/build.py` | Joins the above into one file, `dist/Engage.html` |
 | `tools/dev_server.js` | Runs the whole site locally, sign-in included |
@@ -29,6 +31,20 @@ python3 tools/build.py
 
 Open `dist/Engage.html` in a browser. Never edit `dist/` by hand; edit `src/` or
 `data/` and rebuild.
+
+### Rebuilding the DEP sample from a register
+
+```
+pip install openpyxl
+python3 tools/dep/import_register.py "path/to/Drawing Register - MIDP.xlsx"
+python3 tools/build.py
+```
+
+The script reads each discipline tab, picks the deliverables set out in
+`tools/dep/ahr-rt0.config.json` (facility, sheet types, patterns and named general
+sheets), records the planned SD / DD / IFT / IFC issues, marks general sheets, prints
+what it cleaned up, and writes `data/dep-sample.json`. The workbook is not kept in the
+repository. Change the config to choose a different building or set of sheets.
 
 ## Test
 
