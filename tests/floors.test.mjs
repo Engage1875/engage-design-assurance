@@ -1,7 +1,7 @@
 // Floors (v135.3): existing projects convert without losing anything, and records follow their floors.
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { openApp, goPage, closeBrowser } from './helpers.mjs';
+import { openApp, goPage, reload, closeBrowser } from './helpers.mjs';
 after(closeBrowser);
 
 const KEY = 'aptInterfaceTool.v1';
@@ -35,7 +35,7 @@ test('an older project converts: same ranges and columns, records follow the tid
   assert.equal(r.lv, false); assert.deepEqual(r.uses, ['R']); assert.equal(r.f, 10);
   // a second load changes nothing
   const before = await page.evaluate(() => { save(); return JSON.stringify(S.assets) });
-  await page.reload(); await page.waitForFunction(() => typeof renderAll === 'function');
+  await reload(page);
   assert.equal(await page.evaluate(() => JSON.stringify(S.assets)), before);
   assert.deepEqual(errors, []); await close();
 });
