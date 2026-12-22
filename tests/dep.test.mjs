@@ -104,7 +104,7 @@ test('deliverables survive save, reload and an older project without them', asyn
   await p.click('[data-dp="add"]');
   await p.fill('[data-dpf="id"]', 'ZZ-001'); await p.press('[data-dpf="id"]', 'Tab');
   const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('aptInterfaceTool.v1')));
-  assert.equal(stored.dep.items[0].id, 'ZZ-001'); assert.equal(stored.version, 57);
+  assert.equal(stored.dep.items[0].id, 'ZZ-001'); assert.equal(stored.version, 58);
   await a.close();
   // a v134 project (no dep section) opens with an empty deliverables list
   const old = JSON.parse(JSON.stringify(stored)); delete old.dep; old.version = 56;
