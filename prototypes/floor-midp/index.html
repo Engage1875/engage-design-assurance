@@ -44,7 +44,8 @@ label.f select,label.f input{font-size:15px;color:var(--ink)}
 input[type=text],input[type=number],select{border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--bg);min-height:36px}
 input.n{width:72px;text-align:right;font-variant-numeric:tabular-nums}
 input.t{width:100%}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:end}
+label.f>span:first-child,label.f{white-space:normal}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 th{font-size:12px;color:var(--sub);font-weight:600;text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}
@@ -450,9 +451,9 @@ function vLevels(){ const a=A(), P=plans(a), [cl,cw]=cap(a), sel=UI.lsel||(UI.ls
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Drawing basis: all disciplines</h3><div class="fgrid">
     <label class="f">GA scale<select id="s-scale">${[100,150,200].map(x=>`<option value="${x}" ${x==a.scale?"selected":""}>1:${x}</option>`).join("")}</select></label>
     <label class="f">Sheet size<select id="s-sheet">${Object.keys(SHEETS).map(x=>`<option ${x===a.sheet?"selected":""}>${x}</option>`).join("")}</select></label>
-    <label class="f">Plan fill of drawing area (%)<input type="number" id="s-fill" min="40" max="100" value="${a.fill}"></label>
+    <label class="f"><span style="white-space:nowrap" title="Share of the drawing area the plan fills">Plan fill (%)</span><input type="number" id="s-fill" min="40" max="100" value="${a.fill}"></label>
     <label class="f">Current stage<select id="s-stage">${STAGES.map(x=>`<option ${x===a.stage?"selected":""}>${x}</option>`).join("")}</select></label>
-    <label class="f"><span>Carries project-wide deliverables</span>${yn("s-proj",a.proj,"Yes (notes, schematics, reports, specs)","No")}</label></div>
+    <label class="f" title="Notes, schematics, calculations, reports and specifications counted once for the project"><span style="white-space:nowrap">Project-wide deliverables</span>${yn("s-proj",a.proj,"Carried here","Not here")}</label></div>
     <p class="sm mut" style="margin:8px 0 0">One ${a.sheet} sheet at 1:${a.scale} holds about ${Math.round(cl)} × ${Math.round(cw)} m of plan. Elevations are drawn at 1:200 or smaller.</p></div>
   <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Drawing basis: by discipline</h3>
     <div class="dsub">Structure</div><div class="fgrid">
@@ -464,7 +465,7 @@ function vLevels(){ const a=A(), P=plans(a), [cl,cw]=cap(a), sel=UI.lsel||(UI.ls
     <div class="dsub">Public health</div><div class="fgrid"><label class="f"><span>Gas supply</span>${yn("s-gas",a.gas)}</label></div>
     <div class="dsub">Fire protection</div><div class="fgrid"><label class="f"><span>Fire strategy plans by this team</span>${yn("s-fls",a.fls!==false,"Yes","No, by a fire consultant")}</label></div>
     <p class="sm mut" style="margin:8px 0 0">Architecture and MEP use the common basis only for now.</p></div></div></div>
-  <div class="card" style="margin-top:14px"><div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Levels</h3><span class="sp"></span><select id="lpick" aria-label="Select floors">${pickOpts}</select><span class="sm mut">${sel.size} selected</span></div>
+  <div class="card" style="margin-top:14px"><div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Levels</h3><span class="sp"></span><select id="lpick" aria-label="Select floors">${pickOpts}</select><span class="sm mut">${sel.size} selected</span><button class="btn sm" data-a="lclr" ${sel.size?"":"disabled"}>Clear selection</button></div>
     ${sel.size?`<div class="batch"><b>Change ${sel.size} selected floor${sel.size===1?"":"s"}</b><span class="sm mut">Blank fields are left as they are.</span>
       <div class="fgrid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:6px">
       <label class="f">Kind<select id="b-k">${kopt("",true)}</select></label>
@@ -476,7 +477,7 @@ function vLevels(){ const a=A(), P=plans(a), [cl,cw]=cap(a), sel=UI.lsel||(UI.ls
       <label class="f">Sheets per plan<input type="text" id="b-sp" placeholder="Keep (auto = from plate)"></label></div>
       <div class="bar" style="margin:8px 0 0"><button class="btn pri" data-a="batch">Apply to selected</button>
       <span class="sp"></span><label class="sm" for="b-to">Move selected to sit above</label><select id="b-to">${`<option value="-1">the bottom (below ${esc(a.levels[0].c)})</option>`+a.levels.filter(l=>!sel.has(l.id)).slice().reverse().map(l=>`<option value="${l.id}">${esc(l.c)}${l.k!=="T"?" · "+KINDS[l.k][0]:""}</option>`).join("")}</select><button class="btn" data-a="lvto">Move</button></div></div>`:`<p class="sm mut" style="margin:0 0 6px">Tick floors (or use Select floors) to change several at once or move them as a block. ▲ ▼ move a single floor. Floors are renumbered and their components and zones move with them.</p>`}
-    <div class="scroll" style="max-height:60vh;overflow:auto"><table class="lvt"><thead><tr><th></th><th>Level</th><th>Move</th><th>Kind</th><th>Main function</th><th>Typ. group</th><th class="num">Plate L (m)</th><th class="num">Plate W (m)</th><th class="num">Height (m)</th><th class="num">Sheets per plan</th></tr></thead><tbody>${rows}</tbody></table></div></div>` }
+    <div class="scroll" id="lvw" style="max-height:60vh;overflow:auto"><table class="lvt"><thead><tr><th></th><th>Level</th><th>Move</th><th>Kind</th><th>Main function</th><th>Typ. group</th><th class="num">Plate L (m)</th><th class="num">Plate W (m)</th><th class="num">Height (m)</th><th class="num">Sheets per plan</th></tr></thead><tbody>${rows}</tbody></table></div></div>` }
 function quickSpec(a){ const c=k=>a.levels.filter(l=>l.k===k).length; const g=[]; a.levels.forEach(l=>{ if(l.k==="T"){ const last=g[g.length-1]; if(last&&last.g===l.g)last.n++; else g.push({g:l.g,n:1}) } });
   return {b:c("B"),m:c("MZ"),p:c("P"),t:g.map(x=>x.n).join(", "),s:c("S"),ph:c("PH")} }
 function quickRebuild(a){ const v=id=>document.getElementById(id).value; const pick=k=>a.levels.find(l=>l.k===k)||a.levels.find(l=>l.k==="T")||{L:45,W:30,h:3.4};
@@ -637,9 +638,9 @@ function vIdeas(){ return `<h2>What this opens up</h2><p class="lead">Notes for 
 
 /* ================= render & events ================= */
 const VIEWS={levels:vLevels,components:vComponents,zones:vZones,library:vLibrary,estimate:vEstimate,midp:vMidp,dep:vDep,check:vCheck,ideas:vIdeas};
-function render(){ const main=document.getElementById("main"), y=scrollY, pg=document.getElementById("pgw"), pgs=pg?[pg.scrollTop,pg.scrollLeft]:null, fid=document.activeElement&&document.activeElement.id;
+function render(){ const main=document.getElementById("main"), y=scrollY, keep=["pgw","lvw"].map(id=>{const e=document.getElementById(id);return e?[id,e.scrollTop,e.scrollLeft]:null}).filter(Boolean), pg=null, pgs=null, fid=document.activeElement&&document.activeElement.id;
   head(); main.innerHTML=VIEWS[tab]();
-  const pg2=document.getElementById("pgw"); if(pg2&&pgs){pg2.scrollTop=pgs[0];pg2.scrollLeft=pgs[1]}
+  keep.forEach(([id,t,l])=>{ const e=document.getElementById(id); if(e){e.scrollTop=t;e.scrollLeft=l} });
   if(fid&&fid.startsWith("mf-q")){ const e=document.getElementById(fid); if(e){e.focus(); e.setSelectionRange(e.value.length,e.value.length)} }
   scrollTo(0,y); window.claude?.hot?.snapshot?.(()=>({S,tab})) }
 function boot(d){ S=load(d&&d.S)||sample(); S.assets.forEach(fixLevels); if(!S.midp||!Object.keys(S.midp).length){ S.assets.forEach(a=>{ S.midp[a.id]=[]; generate(a).items.forEach(i=>S.midp[a.id].push(mkRow(a,i))); seedStatus(a) }); ensureZids(); logPush("Sample MIDP generated for Tower A and Tower B from floors and the reference list.") }
@@ -650,6 +651,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-a]"); if(
   else if(act==="undo"){ if(UNDO.length){ REDO.push(JSON.stringify(S)); S=JSON.parse(UNDO.pop()); save(); render() } }
   else if(act==="reset"){ change(()=>{ const keep=UNDO; S=sample(); S.assets.forEach(x=>{ S.midp[x.id]=[]; generate(x).items.forEach(i=>S.midp[x.id].push(mkRow(x,i))); seedStatus(x) }); ensureZids(); logPush("Sample reset.") }) }
   else if(act==="quick")change(()=>quickRebuild(a));
+  else if(act==="lclr"){ UI.lsel.clear(); render() }
   else if(act==="lvmv")change(()=>{ const i=a.levels.findIndex(l=>l.id===b.dataset.id), j=i+(+b.dataset.d); if(j<0||j>=a.levels.length)return; const L=a.levels, x=L[i], was=x.c; L[i]=L[j]; L[j]=x; renumber(a); logPush(`${a.name}: floor ${was} moved ${+b.dataset.d>0?"up":"down"} to ${x.c}; floors renumbered, components and zones moved with it.`) });
   else if(act==="lvto")change(()=>{ const to=document.getElementById("b-to").value, S2=UI.lsel, mv=a.levels.filter(l=>S2.has(l.id)), rest=a.levels.filter(l=>!S2.has(l.id)); if(!mv.length)return;
     const was=mv.map(l=>l.c); const at=to==="-1"?0:rest.findIndex(l=>l.id===to)+1; a.levels=rest.slice(0,at).concat(mv,rest.slice(at)); renumber(a);
